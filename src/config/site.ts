@@ -11,6 +11,6 @@ export const siteConfig = {
         "Landing page",
     nav: [] as NavItem[],
     links: {
-        github: "https://instagram.com/cawd",
+        github: "https://github.com/cawd",
     },
 }
