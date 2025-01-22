@@ -17,6 +17,11 @@ interface Project {
 
 const projects: Project[] = [
   {
+    name: "CodeWrap",
+    description: "View your local code stats. Free & Open Source.",
+    contentLink: "https://codewrap.dev",
+  },
+  {
     name: "MLXChat",
     description: "Chat with your documents. On your machine.",
     githubLink: "https://github.com/mlx-chat/mlx-chat-app",
