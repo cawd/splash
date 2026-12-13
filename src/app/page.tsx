@@ -1,23 +1,49 @@
-import Projects from "./_components/projects";
+const organization = "https://github.com/cawd";
+
+const projects = [
+  { name: "CodeWrap", repo: "codewrap-cli" },
+  { name: "MLX Chat", repo: "chat-with-mlx" },
+  { name: "Just Push", repo: "justpush" },
+];
+
+function Arrow() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="1em"
+      height="1em"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+    >
+      <path d="M3.5 16.5 16 4M4 4h12v12" />
+    </svg>
+  );
+}
 
 export default function Home() {
   return (
-    <main className="flex flex-grow items-center justify-center">
-      <div className="text-center">
-        <h1 className="text-6xl font-bold tracking-tight mb-2">
-          <span
-            className="
-            relative bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent
-            before:content-[''] before:absolute before:inset-0
-            before:-z-10 before:bg-gradient-to-br before:from-blue-600 before:to-purple-600 
-            before:blur-lg before:opacity-10"
-          >
-            cawd
-          </span>
+    <div className="poster">
+      <header className="wordmark">CAWD</header>
+
+      <main>
+        <h1>
+          Creativity <span>first.</span>
         </h1>
-        <p className="text-xl text-muted-foreground pl-2">creativity first.</p>
-        <Projects />
-      </div>
-    </main>
+        <nav aria-label="Projects">
+          <ul>
+            {projects.map(({ name, repo }) => (
+              <li key={repo}>
+                <a href={`${organization}/${repo}`}>
+                  {name} <Arrow />
+                </a>
+              </li>
+            ))}
+            <li className="soon">Coming soon</li>
+          </ul>
+        </nav>
+      </main>
+    </div>
   );
 }

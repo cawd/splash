@@ -1,44 +1,33 @@
-import { ThemeProvider } from "@/components/theme-provider";
-
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const dmSans = localFont({
+  src: "./dm-sans-latin.woff2",
+  weight: "100 1000",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "cawd",
-  description: "Easton Stock, owner and operator of StockScapesLLC.",
+  metadataBase: new URL("https://www.cawd.dev"),
+  title: "CAWD — Creativity first.",
+  description: "Explore CodeWrap, MLX Chat, and Just Push from CAWD.",
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: "CAWD", url: "/" },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#fcf5e9",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <div className="flex min-h-dvh flex-col">
-            {/* <Header /> */}
-            <div className="flex-1 flex container mx-auto px-4 max-w-5xl flex-grow">
-              {children}
-            </div>
-            {/* <Footer /> */}
-          </div>
-        </ThemeProvider>
-      </body>
+    <html lang="en">
+      <body className={dmSans.className}>{children}</body>
     </html>
   );
 }
