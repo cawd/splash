@@ -25,11 +25,12 @@ export default function Signal() {
         </nav>
       </main>
       <div className={s.mark} role="img" aria-label="CAWD">
-        <svg className={s.wide} viewBox="55 -699 3795 711" aria-hidden="true">
-          <text x="0" y="0" dx="0 12 0 -47">CAWD</text>
+        <svg className={s.wide} viewBox="55 -699 3760 711" aria-hidden="true">
+          <text x="0" y="0" dx="0 -40 -35 5">CAWD</text>
         </svg>
-        <svg className={s.narrow} viewBox="31 -703 2126 719" preserveAspectRatio="none" aria-hidden="true">
-          <text x="0" y="0">CAWD</text>
+        <svg className={s.narrow} viewBox="0 -699 1788 1462" aria-hidden="true">
+          <text x="-56" y="0" dx="0 -40" textLength="1872" lengthAdjust="spacingAndGlyphs">CA</text>
+          <text x="-8" y="763" className={s.second} textLength="1848" lengthAdjust="spacingAndGlyphs">WD</text>
         </svg>
       </div>
     </div>

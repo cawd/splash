@@ -19,7 +19,7 @@ export const variations: {
   {
     slug: "horizon",
     name: "Horizon",
-    summary: "A broad vermilion hill rising over a ruled row of projects.",
+    summary: "A broad vermilion arc rising over a ruled row of projects.",
     background: "#f7f6f2",
     dock: "top-right",
     mobileDock: "below-brand",

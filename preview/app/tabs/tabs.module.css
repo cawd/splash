@@ -6,8 +6,8 @@
   --ground: #f1ece2;
   --ink: #2a2018;
   --pad: clamp(20px, 3.6vw, 60px);
-  --tab: clamp(56px, 10.5dvh, 108px);
-  --r: 22px;
+  --tab: clamp(54px, 9dvh, 92px);
+  --r: 20px;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -45,20 +45,21 @@
   font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0;
   line-height: 0.95;
   letter-spacing: -0.035em;
+  font-feature-settings: "liga" 1, "clig" 1;
   animation: fade 900ms ease-out both;
 }
 
 .list {
   position: relative;
   isolation: isolate;
-  height: calc(var(--tab) * 4.7);
+  height: calc(var(--tab) * 4.35);
   font-size: clamp(19px, min(2.1vw, 3.6dvh), 32px);
   font-weight: 500;
   letter-spacing: -0.015em;
 }
 
 .list li {
-  --bg: #2b211a;
+  --bg: #5a4636;
   --fg: #f6efe2;
   position: absolute;
   inset: calc(var(--i) * var(--tab)) 0 -40px 0;
@@ -76,12 +77,12 @@
   --fg: #2a2018;
 }
 .list li:nth-child(4) {
-  --bg: #d8ccb6;
+  --bg: #dccfb8;
   --fg: #5a4c3a;
 }
 
 .list li:has(a:hover, a:focus-visible) {
-  translate: 0 -14px;
+  translate: 0 -10px;
 }
 
 .sheet {
@@ -90,7 +91,6 @@
   border-radius: var(--r) var(--r) 0 0;
   background: var(--bg);
   color: var(--fg);
-  box-shadow: 0 -6px 20px rgb(60 40 20 / 10%);
   pointer-events: auto;
 }
 
@@ -107,10 +107,12 @@
 
 .tab {
   position: absolute;
-  bottom: calc(100% - 1px);
+  /* Overlaps the sheet so no seam shows between the two. */
+  bottom: calc(100% - var(--r));
   left: calc(var(--i) * 25%);
   width: 25%;
-  height: calc(var(--tab) + 1px);
+  height: calc(var(--tab) + var(--r));
+  padding-bottom: var(--r);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -125,7 +127,7 @@
 .tab::after {
   content: "";
   position: absolute;
-  bottom: 0;
+  bottom: calc(var(--r) - 1px);
   width: var(--r);
   height: var(--r);
 }
@@ -159,7 +161,7 @@ a:hover .arrow {
 
 @media (max-width: 860px), (max-aspect-ratio: 1/1) {
   .page {
-    --tab: clamp(60px, 10dvh, 110px);
+    --tab: clamp(60px, 12dvh, 130px);
     --r: 18px;
     --pad: 16px;
   }
@@ -167,13 +169,21 @@ a:hover .arrow {
     padding-inline: 8px;
     font-size: 19px;
   }
+  .main::before {
+    content: "";
+    flex: 1;
+  }
+  .main {
+    justify-content: flex-start;
+  }
   .title {
     max-width: 6em;
-    padding-inline: 8px;
-    font-size: min(21.5vw, 11.5dvh);
+    margin: 0;
+    padding: 0.3em 8px clamp(28px, 5dvh, 64px);
+    font-size: min(22.5vw, 12dvh);
   }
   .list {
-    height: calc(var(--tab) * 4.5);
+    height: calc(var(--tab) * 4.6);
     font-size: 22px;
   }
   .tab {
