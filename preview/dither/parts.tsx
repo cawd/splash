@@ -25,6 +25,11 @@ export function Links({ className }: { className?: string }) {
         {projects.map((p) => (
           <li key={p.repo}>
             <a href={p.href}>
+              <span className={s.sweep} aria-hidden="true">
+                <span className={s.window}>
+                  <span className={s.ramp} />
+                </span>
+              </span>
               <span className={s.label}>{p.name}</span>
               <span className={s.go}>
                 <PixelArrow />

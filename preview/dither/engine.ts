@@ -30,6 +30,8 @@ export const smooth = (a: number, b: number, v: number) => {
 
 export type Mark = { lines: string[]; stretch?: CanvasFontStretch; weight?: number; track?: number; lead?: number };
 
+export type Glyph = { ch: string; x: number; y: number; line: number; font: (ctx: CanvasRenderingContext2D) => void };
+
 // Draws the wordmark so its ink exactly fills the box width, aligned inside the box.
 export function drawMark(
   ctx: CanvasRenderingContext2D,
@@ -38,6 +40,7 @@ export function drawMark(
   { lines, stretch = "expanded", weight = 800, track = -0.02, lead = 0.12 }: Mark,
   align: { x?: number; y?: number } = {},
   outline = 0,
+  glyphs?: Glyph[],
 ) {
   const set = (size: number) => {
     ctx.font = `${weight} ${size}px ${family}`;
@@ -70,6 +73,17 @@ export function drawMark(
       ctx.strokeText(l, bx, by);
     }
     ctx.fillText(l, bx, by);
+    if (glyphs)
+      [...l].forEach((ch, k) => {
+        // Measuring with the next glyph included keeps kerning in the offset.
+        const off = k ? ctx.measureText(l.slice(0, k + 1)).width - ctx.measureText(ch).width : 0;
+        glyphs.push({ ch, x: bx + off, y: by, line: i, font: (c) => {
+          c.font = `${weight} ${size}px ${family}`;
+          c.fontStretch = stretch;
+          c.letterSpacing = `${track * size}px`;
+          c.textBaseline = "alphabetic";
+        } });
+      });
   });
   return { x: left, y: top, w: right - left, h, size };
 }
@@ -221,6 +235,36 @@ export function render(canvas: HTMLCanvasElement, scene: Scene, g: Grid, dpr: nu
     scene.solid(ctx, g);
     ctx.restore();
   }
+}
+
+// Shows a finished frame through a bitmap canvas. Unlike a live 2D canvas, it
+// costs nothing to keep on screen while the rest of the page animates.
+const latest = new WeakMap<HTMLCanvasElement, number>();
+export function present(canvas: HTMLCanvasElement, frame: HTMLCanvasElement, done?: () => void) {
+  const id = (latest.get(canvas) ?? 0) + 1;
+  latest.set(canvas, id);
+  const { width, height } = frame;
+  const fit = () => {
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    canvas.style.width = frame.style.width;
+    canvas.style.height = frame.style.height;
+  };
+  const out = typeof createImageBitmap === "function" ? canvas.getContext("bitmaprenderer") : null;
+  if (!out) {
+    fit();
+    const ctx = canvas.getContext("2d")!;
+    ctx.clearRect(0, 0, width, height);
+    ctx.drawImage(frame, 0, 0);
+    done?.();
+    return;
+  }
+  createImageBitmap(frame).then((bm) => {
+    if (latest.get(canvas) !== id) return bm.close();
+    fit();
+    out.transferFromImageBitmap(bm);
+    done?.();
+  });
 }
 
 // A small tileable dither swatch for CSS backgrounds.

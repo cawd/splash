@@ -39,22 +39,26 @@ function Thumb({ href, mode, background }: { href: string; mode: Mode; backgroun
   );
 }
 
-export function Overview({ original = false }: { original?: boolean }) {
-  const { base, variations } = sets[original ? 1 : 0];
+const names: Record<string, string> = { "": "Easter eggs", "/round-2": "Dithered set", "/round-1": "Original five" };
+
+export function Overview({ base = "" }: { base?: string }) {
+  const { title, intro, variations } = sets.find((set) => set.base === base)!;
   const [mode, setMode] = useState<Mode>("desktop");
 
   return (
     <div className={s.page}>
       <header className={s.head}>
         <div>
-          <h1>{original ? "CAWD landing variations, round 1" : "CAWD landing variations"}</h1>
-          <p>
-            {original
-              ? `The ${variations.length} original directions for cawd.dev.`
-              : `${variations.length} dithered takes on Signal. Open one to explore it and change its color.`}{" "}
-            <Link href={original ? "/" : "/round-1"} className={s.other}>
-              {original ? "Back to the new set" : "See the original five"}
-            </Link>
+          <h1>{title}</h1>
+          <p>{intro}</p>
+          <p className={s.others}>
+            {sets
+              .filter((set) => set.base !== base)
+              .map((set) => (
+                <Link key={set.base} href={set.base || "/"} className={s.other}>
+                  {names[set.base]}
+                </Link>
+              ))}
           </p>
         </div>
         <div className={s.toggle} role="group" aria-label="Preview size">

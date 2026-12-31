@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { normalize, palette, type Palette } from "./color";
-import { Grid, ramp, render, tile, type Box } from "./engine";
+import { Grid, present, ramp, render, tile, type Box } from "./engine";
 import { Picker } from "./picker";
 import { NARROW, scenes, type SceneName } from "./scenes";
 import s from "./stage.module.css";
@@ -78,6 +78,7 @@ export function Stage({
   useEffect(() => {
     const el = root.current!;
     const cv = canvas.current!;
+    const still = document.createElement("canvas");
     const scene = scenes[name];
     const p = palette(color);
     const family = getComputedStyle(el).fontFamily;
@@ -100,8 +101,8 @@ export function Stage({
       });
       const g = new Grid(Math.ceil(r.width / cell), Math.ceil(r.height / cell), cell, r.width, r.height, narrow, boxes, family, p);
       scene.paint(g);
-      render(cv, scene, g, dpr, dev);
-      setReady(true);
+      render(still, scene, g, dpr, dev);
+      present(cv, still, () => alive && setReady(true));
     };
     const queue = () => {
       cancelAnimationFrame(frame);
@@ -109,7 +110,8 @@ export function Stage({
     };
 
     const dpr = window.devicePixelRatio || 1;
-    const size = `${(8 * Math.max(1, Math.round(2 * dpr))) / dpr}px`;
+    const px = Math.max(1, Math.round(2 * dpr));
+    const size = `${(8 * px) / dpr}px`;
     setSwatches({
       "--tile": size,
       "--dots-ink": tile(p.ink, 0.5),

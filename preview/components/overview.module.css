@@ -199,3 +199,8 @@
   text-underline-offset: 3px;
   white-space: nowrap;
 }
+
+.others {
+  display: flex;
+  gap: 16px;
+}

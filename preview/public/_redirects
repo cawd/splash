@@ -3,3 +3,8 @@
 /tabs /round-1/tabs 302
 /horizon /round-1/horizon 302
 /signal /round-1/signal 302
+/cutout /round-2/cutout 302
+/orb /round-2/orb 302
+/mirror /round-2/mirror 302
+/cast /round-2/cast 302
+/echo /round-2/echo 302

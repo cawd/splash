@@ -18,6 +18,44 @@ export type Variation = {
 
 export const variations: Variation[] = [
   {
+    slug: "sundial",
+    name: "Sundial",
+    summary: "Move across the letters and their shadows follow your light.",
+    background: "#3550e8",
+    dock: "top-right",
+  },
+  {
+    slug: "burst",
+    name: "Burst",
+    summary: "Click or tap a letter, then stir up the pieces.",
+    background: "#3550e8",
+    dock: "top-right",
+  },
+  {
+    slug: "tug",
+    name: "Tug",
+    summary: "Grab a letter, pull it away, and let go.",
+    background: "#3550e8",
+    dock: "top-right",
+  },
+  {
+    slug: "pulse",
+    name: "Pulse",
+    summary: "Press and hold a letter, and keep holding as you move.",
+    background: "#3550e8",
+    dock: "top-right",
+  },
+  {
+    slug: "tumble",
+    name: "Tumble",
+    summary: "Double-click or double-tap the letters, then knock them around.",
+    background: "#3550e8",
+    dock: "top-right",
+  },
+];
+
+export const dithered: Variation[] = [
+  {
     slug: "cutout",
     name: "Cutout",
     summary: "The wordmark reverses as it crosses a hard diagonal edge.",
@@ -93,8 +131,14 @@ export const originals: Variation[] = [
 ];
 
 export const sets = [
-  { base: "", variations },
-  { base: "/round-1", variations: originals },
+  {
+    base: "",
+    title: "CAWD easter eggs",
+    intro: "Five copies of Cast, each hiding something in the wordmark. Open one to try it.",
+    variations,
+  },
+  { base: "/round-2", title: "CAWD landing variations, round 2", intro: "The five dithered takes on Signal.", variations: dithered },
+  { base: "/round-1", title: "CAWD landing variations, round 1", intro: "The five original directions for cawd.dev.", variations: originals },
 ];
 
-export const colorOf = (slug: string) => variations.find((v) => v.slug === slug)!.background;
+export const colorOf = (slug: string) => dithered.find((v) => v.slug === slug)!.background;

@@ -1,4 +1,4 @@
-import { clamp, diffuse, drawMark, smooth, type Box, type Grid, type Mark, type Scene } from "./engine";
+import { clamp, diffuse, drawMark, smooth, type Box, type Glyph, type Grid, type Mark, type Scene } from "./engine";
 
 export const NARROW = "(max-width: 760px), (max-aspect-ratio: 1/1)";
 
@@ -70,6 +70,14 @@ const cast: Scene = {
   },
   ...faces((g) => ({ box: castBox(g), align: castAlign(g), m: castMark(g) }), 0.6),
 };
+
+// The same geometry, exposed for the interactive versions of Cast.
+export function castLayout(g: Grid) {
+  const glyphs: Glyph[] = [];
+  const ctx = document.createElement("canvas").getContext("2d")!;
+  const box = drawMark(ctx, g.family, castBox(g), castMark(g), castAlign(g), 0, glyphs);
+  return { glyphs, box, len: castLen(g) / g.cell, gap: (g.narrow ? 4 : Math.max(5, g.w / 220)) * 0.6 };
+}
 
 // A lit sphere rendered in diffused dots, behind solid letters.
 function orbPlace(g: Grid) {
