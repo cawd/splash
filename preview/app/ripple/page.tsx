@@ -10,14 +10,14 @@ export const metadata: Metadata = { title: "CAWD — Ripple" };
 export default function Page() {
   return (
     <Stage name="ripple" initial={colorOf("ripple")} className={`${s.page} ${archivo.className}`}>
-      <div className={s.lead}>
-        <Title />
-        <PickerSlot />
-      </div>
-      <Wordmark className={s.mark} />
       <main className={s.main}>
-        <Links className={s.links} />
+        <Title />
+        <div className={s.side}>
+          <Links className={s.links} />
+          <PickerSlot className={s.pick} />
+        </div>
       </main>
+      <Wordmark className={s.mark} />
     </Stage>
   );
 }

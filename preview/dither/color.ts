@@ -93,24 +93,27 @@ function inkFor(bg: string): { ink: string; dir: 1 | -1 } {
 export function palette(bg: string): Palette {
   const [L, C, H] = toLch(bg);
   const { ink, dir } = inkFor(bg);
-  const grey = C < 0.03;
+  const grey = C < (L > 0.88 ? 0.012 : 0.03);
   // Neutrals borrow Signal's vermilion so the accent still reads as a color.
   const hue = grey ? 32 : H;
-  const chroma = grey ? 0.19 : Math.max(C, 0.13);
+  const chroma = grey ? 0.14 : Math.max(C, 0.12);
 
   const [iL] = toLch(ink);
-  const mute = reach(bg, [L + (iL - L) * 0.62, Math.min(C, 0.2) * 0.4, H], Math.min(4.6, contrast(ink, bg)), dir);
+  const room = contrast(ink, bg);
+  const mute = reach(bg, [L + (iL - L) * 0.62, Math.min(C, 0.2) * 0.4, H], Math.min(4.6, room), dir);
 
   // The accent leans the same way as the ink, with a small hue turn.
-  const accentL = dir < 0 ? Math.min(0.6, Math.max(0.38, L - 0.26)) : Math.max(0.66, Math.min(0.84, L + 0.26));
   // Darkened yellows turn muddy, so warm hues swing toward orange and red.
   const warm = hue > 55 && hue < 125;
   const turn = grey ? 0 : dir < 0 ? (warm ? -45 : -16) : warm ? 0 : 20;
-  const accentC = Math.min(0.24, chroma * 1.2);
-  const room = contrast(ink, bg);
-  let accent = reach(bg, [accentL, accentC, hue + turn], Math.min(2.1, room / 2.2), dir);
+  const light = Math.min(1, Math.max(0, (L - 0.85) / 0.1));
+  const accentL = dir < 0 ? Math.min(0.6, Math.max(0.38, L - 0.26)) + light * 0.04 : Math.max(0.66, Math.min(0.8, L + 0.26));
+  // Very light fields get a softer accent so it supports the lettering.
+  const accentC = Math.min(0.24, chroma * 1.2) * (1 - light * 0.35);
+  const floor = Math.min(2.1, room / 2.5);
+  let accent = reach(bg, [accentL, accentC, hue + turn], floor, dir);
   // Pull the accent back toward the field until solid ink stays distinct on top of it.
-  for (let l = toLch(accent)[0]; contrast(ink, accent) < 2.2 && contrast(accent, bg) > 1.7; l -= dir * 0.01)
+  for (let l = toLch(accent)[0]; contrast(ink, accent) < 2.5 && contrast(accent, bg) > floor; l -= dir * 0.01)
     accent = fromLch([l, accentC, hue + turn]);
   const onAccent = inkFor(accent).ink;
 

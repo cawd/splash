@@ -13,38 +13,35 @@
   gap: 32px;
 }
 
-.lead {
+.side {
   display: grid;
-  gap: 28px;
-  justify-items: start;
+  gap: 20px;
+  justify-items: end;
 }
 
 .mark {
   flex: 1;
   min-height: 160px;
-  margin-bottom: 8px;
 }
 
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .page {
-    gap: 40px;
+    gap: 24px;
     padding-top: 28px;
+    padding-bottom: 26px;
   }
 
-  .main {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 28px;
-  }
-
-  .lead {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
+  .main, .side {
+    display: contents;
   }
 
   .mark {
-    margin-bottom: 16px;
+    margin-block: 16px;
+  }
+
+  .page .pick {
+    order: 3;
+    align-self: flex-start;
   }
 }
 

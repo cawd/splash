@@ -11,16 +11,14 @@ export default function Page() {
   return (
     <Stage name="orb" initial={colorOf("orb")} className={`${s.page} ${archivo.className}`}>
       <main className={s.main}>
-        <div className={s.lead}>
-          <Title className={s.title} />
-          <PickerSlot />
-        </div>
+        <Title className={s.title} />
         <Links />
       </main>
       <div className={s.art}>
         <div className={s.orb} data-box="orb" />
         <Wordmark className={s.mark} />
       </div>
+      <PickerSlot className={s.pick} />
     </Stage>
   );
 }

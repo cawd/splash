@@ -52,6 +52,20 @@ export const variations: Variation[] = [
     background: "#2e9e6b",
     dock: "top",
   },
+  {
+    slug: "mirror",
+    name: "Mirror",
+    summary: "The wordmark stands on a waterline above a dithered reflection.",
+    background: "#7cc4e8",
+    dock: "top",
+  },
+  {
+    slug: "echo",
+    name: "Echo",
+    summary: "Three dithered copies of the wordmark recede behind the solid one.",
+    background: "#1c1b22",
+    dock: "top",
+  },
 ];
 
 export const originals: Variation[] = [

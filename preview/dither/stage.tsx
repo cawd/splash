@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { normalize, palette, type Palette } from "./color";
-import { Grid, render, tile, type Box } from "./engine";
+import { Grid, ramp, render, tile, type Box } from "./engine";
 import { Picker } from "./picker";
 import { NARROW, scenes, type SceneName } from "./scenes";
 import s from "./stage.module.css";
@@ -113,7 +113,11 @@ export function Stage({
     setSwatches({
       "--tile": size,
       "--dots-ink": tile(p.ink, 0.5),
-      "--dots-ink-soft": tile(p.ink, 0.25),
+      "--cell": `${parseFloat(size) / 8}px`,
+      "--ramp-ink": ramp(p.ink, 192, 2, 1, 0.06, 0.12),
+      "--ramp-hover": ramp(p.accent, 192, 32, 0, 0.75, 0.5),
+      "--ramp-chip": ramp(p.ink, 16, 8, 1, 0.1, 0.3),
+      "--ramp-chip-on": ramp(p.bg, 16, 8, 1, 0.1, 0.3),
     } as CSSProperties);
 
     const ro = new ResizeObserver(queue);

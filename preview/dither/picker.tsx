@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { normalize } from "./color";
+import type { CSSProperties } from "react";
+import { luminance, normalize } from "./color";
 import s from "./stage.module.css";
 
 const PRESETS: [string, string][] = [
   ["#ee5c43", "Vermilion"],
   ["#f4c430", "Marigold"],
   ["#2e9e6b", "Jade"],
+  ["#7cc4e8", "Sky"],
   ["#3550e8", "Cobalt"],
   ["#f3b6cf", "Blossom"],
   ["#1c1b22", "Ink"],
@@ -20,7 +22,8 @@ export function Picker({ color, initial, onChange }: { color: string; initial: s
   const [left, setLeft] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const presets = PRESETS.some(([c]) => c === initial) ? PRESETS : [[initial, "Default"] as [string, string], ...PRESETS.slice(0, 5)];
-  const custom = !presets.some(([c]) => c === color);
+  const current = presets.find(([c]) => c === color);
+  const custom = !current;
 
   useEffect(() => {
     if (!open) return;
@@ -44,8 +47,8 @@ export function Picker({ color, initial, onChange }: { color: string; initial: s
 
   const toggle = () => {
     const r = ref.current!.getBoundingClientRect();
-    setUp(r.bottom + 190 > innerHeight);
-    setLeft(r.left + 250 < innerWidth);
+    setUp(r.bottom + 220 > innerHeight);
+    setLeft(r.left + 280 < innerWidth);
     setDraft(null);
     setOpen(!open);
   };
@@ -55,16 +58,20 @@ export function Picker({ color, initial, onChange }: { color: string; initial: s
       <button type="button" className={s.trigger} aria-expanded={open} aria-haspopup="dialog" aria-label="Choose main color" onClick={toggle}>
         <span className={s.chip} aria-hidden="true" />
         Color
+        <span className={s.value}>{color.slice(1)}</span>
       </button>
       {open && (
         <div className={s.panel} role="dialog" aria-label="Main color" data-up={up || undefined} data-left={left || undefined}>
+          <div className={s.head}>
+            Main color <span>{current?.[1] ?? "Custom"}</span>
+          </div>
           <div className={s.swatches}>
             {presets.map(([c, label]) => (
               <button
                 key={c}
                 type="button"
                 className={s.swatch}
-                style={{ background: c }}
+                style={{ background: c, "--swatch-ink": luminance(c) > 0.18 ? "#000" : "#fff" } as CSSProperties}
                 aria-label={label}
                 title={label}
                 aria-pressed={c === color}
@@ -75,6 +82,7 @@ export function Picker({ color, initial, onChange }: { color: string; initial: s
               />
             ))}
           </div>
+          <div className={s.rule} />
           <div className={s.custom}>
             <label className={s.well} data-on={custom || undefined} title="Pick any color">
               <input type="color" value={color} aria-label="Custom color" onChange={(e) => {

@@ -11,11 +11,11 @@ export default function Page() {
   return (
     <Stage name="cutout" initial={colorOf("cutout")} className={`${s.page} ${archivo.className}`}>
       <main className={s.main}>
-        <div className={s.lead}>
-          <Title />
-          <PickerSlot />
+        <Title />
+        <div className={s.foot}>
+          <Links className={s.links} />
+          <PickerSlot className={s.pick} />
         </div>
-        <Links className={s.links} />
       </main>
       <div className={s.panel} data-box="panel" role="img" aria-label="CAWD" />
     </Stage>

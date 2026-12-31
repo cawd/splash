@@ -37,6 +37,7 @@ export function drawMark(
   box: Box,
   { lines, stretch = "expanded", weight = 800, track = -0.02, lead = 0.12 }: Mark,
   align: { x?: number; y?: number } = {},
+  outline = 0,
 ) {
   const set = (size: number) => {
     ctx.font = `${weight} ${size}px ${family}`;
@@ -61,7 +62,14 @@ export function drawMark(
     const x = box.x + (box.w - w) * (align.x ?? 0);
     left = Math.min(left, x);
     right = Math.max(right, x + w);
-    ctx.fillText(l, x + m.actualBoundingBoxLeft, top + cap * size * (1 + i * (1 + lead)));
+    const bx = x + m.actualBoundingBoxLeft;
+    const by = top + cap * size * (1 + i * (1 + lead));
+    if (outline) {
+      ctx.lineJoin = "round";
+      ctx.lineWidth = outline * 2;
+      ctx.strokeText(l, bx, by);
+    }
+    ctx.fillText(l, bx, by);
   });
   return { x: left, y: top, w: right - left, h, size };
 }
@@ -75,6 +83,9 @@ export type Scene = {
   paint: (g: Grid) => void;
   // Smooth solid shapes drawn above the dots, in CSS pixels.
   solid?: (ctx: CanvasRenderingContext2D, g: Grid) => void;
+  // Outlines the solid lettering so the dots behind it are cleared away,
+  // which keeps the wordmark separate from its backdrop in any palette.
+  clear?: (ctx: CanvasRenderingContext2D, g: Grid, gap: number) => void;
 };
 
 export class Grid {
@@ -197,6 +208,13 @@ export function render(canvas: HTMLCanvasElement, scene: Scene, g: Grid, dpr: nu
   ctx.clearRect(0, 0, W, H);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(small, 0, 0, W, H);
+  if (scene.clear) {
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = "destination-out";
+    scene.clear(ctx, g, g.narrow ? 4 : Math.max(5, g.w / 220));
+    ctx.restore();
+  }
   if (scene.solid) {
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -212,5 +230,20 @@ export function tile(color: string, level: number): string {
   const ctx = c.getContext("2d")!;
   ctx.fillStyle = color;
   for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if (bayer(x, y) < level) ctx.fillRect(x, y, 1, 1);
+  return `url(${c.toDataURL()})`;
+}
+
+// A dither ramp that runs from solid to empty, used for rules and hover fills.
+export function ramp(color: string, cols: number, rows: number, from = 1, to = 0, hold = 0): string {
+  const c = document.createElement("canvas");
+  c.width = cols;
+  c.height = rows;
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = color;
+  for (let y = 0; y < rows; y++)
+    for (let x = 0; x < cols; x++) {
+      const u = clamp((x / (cols - 1) - hold) / (1 - hold));
+      if (bayer(x, y) < from + (to - from) * u) ctx.fillRect(x, y, 1, 1);
+    }
   return `url(${c.toDataURL()})`;
 }

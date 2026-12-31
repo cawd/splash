@@ -1,6 +1,8 @@
 .page {
   display: grid;
-  grid-template-columns: minmax(340px, 42fr) 58fr;
+  grid-template-columns: minmax(320px, 40fr) 60fr;
+  gap: 40px;
+  padding: var(--pad);
 }
 
 .main {
@@ -8,42 +10,45 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 40px;
-  padding: var(--pad);
 }
 
-.lead {
+.foot {
   display: grid;
-  gap: 28px;
+  gap: 20px;
   justify-items: start;
+  padding-bottom: 4px;
 }
 
 .page .links {
   width: 100%;
-  max-width: 420px;
+  max-width: 400px;
+}
+
+.panel {
+  margin-top: 12dvh;
 }
 
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .page {
     display: flex;
     flex-direction: column;
+    gap: 28px;
+    padding-top: 56px;
   }
 
   .panel {
     order: -1;
-    min-height: 260px;
+    min-height: 220px;
     flex: 1;
+    margin-top: 0;
   }
 
   .main {
     gap: 24px;
-    padding-top: 12px;
-    padding-bottom: 8px;
   }
 
-  .lead {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
+  .foot {
+    gap: 12px;
   }
 
   .page .links {

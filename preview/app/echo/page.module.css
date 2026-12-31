@@ -1,0 +1,57 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: var(--pad);
+}
+
+.main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.side {
+  display: grid;
+  gap: 20px;
+  justify-items: end;
+}
+
+.page .pick {
+  margin-right: 4px;
+}
+
+.mark {
+  flex: 1;
+  min-height: 160px;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .page {
+    gap: 24px;
+    padding-top: 28px;
+    padding-bottom: 26px;
+  }
+
+  .main, .side {
+    display: contents;
+  }
+
+  .mark {
+    margin-block: 16px;
+  }
+
+  .page .pick {
+    order: 3;
+    align-self: flex-start;
+    margin: 0;
+  }
+}
+
+@media (min-width: 761px) and (min-height: 501px) and (max-aspect-ratio: 1/1) {
+  :global(html:not([data-switcher])) .page {
+    padding-top: 76px;
+  }
+}

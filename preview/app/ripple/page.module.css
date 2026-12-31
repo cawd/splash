@@ -1,109 +1,48 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  justify-content: space-between;
+  gap: 48px;
   padding: var(--pad);
 }
 
-.lead {
+.main {
   display: grid;
-  gap: 24px;
+  gap: 32px;
+  justify-items: start;
+}
+
+.side {
+  display: grid;
+  gap: 16px;
   justify-items: start;
 }
 
 .mark {
-  flex: 1;
-  min-height: 140px;
-  max-width: 78%;
-}
-
-.page .links {
-  width: 100%;
-}
-
-.page .links ul {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-
-.page .links li {
-  border: 0;
-}
-
-.page .links li::before {
-  display: none;
-}
-
-.page .links a, .page .links li > span {
-  padding: 0 18px;
-  min-height: 2.8em;
-}
-
-.page .links a {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-.page .links a:hover, .page .links a:focus-visible {
-  background: var(--accent);
-  color: var(--on-accent);
-  padding-inline: 18px;
-}
-
-.page .links li > span {
-  position: relative;
-  isolation: isolate;
-  color: var(--ink);
-  background: var(--bg);
-}
-
-.page .links li > span::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--dots-ink) 0 0 / var(--tile) var(--tile);
-  image-rendering: pixelated;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  padding: 4px;
-  mask-composite: exclude;
-  -webkit-mask-composite: xor;
+  height: min(18vw, 30dvh);
 }
 
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .page {
     gap: 24px;
-    padding-top: 56px;
+    padding-top: 64px;
+    padding-bottom: 26px;
   }
 
-  .lead {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
+  .main, .side {
+    display: contents;
   }
 
   .mark {
     order: -1;
-    min-height: 170px;
-    max-width: 86%;
+    flex: 1;
+    min-height: 180px;
+    height: auto;
   }
 
-  .page .links {
-    font-size: 19px;
-  }
-
-  .page .links ul {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-
-  .page .links a, .page .links li > span {
-    min-height: clamp(44px, 5.8dvh, 56px);
-    padding: 0 16px;
-  }
-
-  .page .links a:hover, .page .links a:focus-visible {
-    padding-inline: 16px;
+  .page .pick {
+    order: 3;
+    align-self: flex-start;
+    margin: -8px 0 0;
   }
 }

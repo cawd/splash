@@ -11,11 +11,11 @@ export default function Page() {
   return (
     <Stage name="dissolve" initial={colorOf("dissolve")} className={`${s.page} ${archivo.className}`}>
       <main className={s.main}>
-        <div className={s.lead}>
-          <Title />
-          <PickerSlot />
+        <Title />
+        <div className={s.side}>
+          <Links />
+          <PickerSlot className={s.pick} />
         </div>
-        <Links />
       </main>
       <Wordmark className={s.mark} />
     </Stage>
