@@ -1,0 +1,70 @@
+.page {
+  --bg: #f4f6fb;
+  --ink: #111a33;
+  --mute: #566079;
+  --accent: #2456f5;
+  --pad: clamp(28px, 4.6vw, 72px);
+  position: relative;
+  min-height: 100dvh;
+  overflow: clip;
+  padding: var(--pad);
+  background: var(--bg);
+  color: var(--ink);
+  font-feature-settings: "liga" 1, "clig" 1;
+}
+.brand { font-size: clamp(26px, 2.4vw, 36px); font-weight: 700; letter-spacing: 0.04em; line-height: 1; }
+.title { font-size: clamp(56px, min(8.6vw, 14dvh), 150px); font-weight: 600; line-height: 1; letter-spacing: -0.02em; word-spacing: 0.04em; }
+.item { display: flex; align-items: center; }
+.label { display: inline-flex; align-items: center; gap: 0.4em; font-size: clamp(20px, min(1.9vw, 3.2dvh), 30px); font-weight: 500; line-height: 1.2; white-space: nowrap; transition: color 0.2s; }
+.arrow { width: 0.7em; height: 0.7em; flex: none; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+a.item:hover .arrow { transform: translate(3px, -3px); }
+.soon .label { color: var(--mute); }
+
+.page { display: flex; flex-direction: column; justify-content: space-evenly; gap: 32px; }
+.title { font-size: clamp(56px, min(9.6vw, 16dvh), 170px); font-weight: 650; }
+.br { display: none; }
+.brand { display: flex; align-items: center; gap: 0.4em; margin-bottom: 18px; color: var(--accent); font-size: clamp(28px, 2.6vw, 40px); }
+.brand svg { width: 0.9em; height: 0.9em; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; }
+.nav { position: relative; border: 2px solid var(--accent); background: #fff; padding: clamp(20px, 2.2vw, 36px); }
+.h { position: absolute; width: 14px; height: 14px; background: #fff; border: 2px solid var(--accent); }
+.h:nth-child(1) { left: -8px; top: -8px; }
+.h:nth-child(2) { right: -8px; top: -8px; }
+.h:nth-child(3) { left: -8px; bottom: -8px; }
+.h:nth-child(4) { right: -8px; bottom: -8px; }
+.list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 24px); }
+.item { position: relative; height: clamp(110px, 22dvh, 220px); padding: clamp(14px, 1.6vw, 26px); align-items: flex-end; background: #2456f5; color: #fff; transition: background 0.2s; }
+li:nth-child(2) .item { background: #c9d7ff; color: var(--ink); }
+li:nth-child(3) .item { background: #ffd84d; color: var(--ink); }
+li:nth-child(1) a.item:hover { background: #1742d1; }
+li:nth-child(2) a.item:hover { background: #b3c6ff; }
+li:nth-child(3) a.item:hover { background: #ffcd1f; }
+.soon .item { --c: #7d88a6; --k: 22px; background: none; outline: 1.5px dashed #b4bcd2; outline-offset: -1.5px; }
+.corners { pointer-events: none; position: absolute; inset: 0; --g: linear-gradient(var(--c), var(--c)); background:
+  var(--g) left top / var(--k) 3px, var(--g) left top / 3px var(--k),
+  var(--g) right top / var(--k) 3px, var(--g) right top / 3px var(--k),
+  var(--g) left bottom / var(--k) 3px, var(--g) left bottom / 3px var(--k),
+  var(--g) right bottom / var(--k) 3px, var(--g) right bottom / 3px var(--k); background-repeat: no-repeat; }
+.pointer { position: absolute; right: -14px; bottom: -16px; width: 34px; height: 34px; fill: var(--ink); stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
+.label { font-size: clamp(17px, min(1.8vw, 3.2dvh), 30px); font-weight: 600; }
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  .page { --pad: 26px; justify-content: space-evenly; gap: 28px; }
+  .title { font-size: min(17vw, 9.4dvh); }
+  .br { display: inline; }
+  .brand { font-size: 26px; margin-bottom: 14px; }
+  .nav { padding: 16px; }
+  .h { width: 12px; height: 12px; }
+  .h:nth-child(odd) { left: -7px; }
+  .h:nth-child(even) { right: -7px; }
+  .h:nth-child(-n+2) { top: -7px; }
+  .h:nth-child(n+3) { bottom: -7px; }
+  .list { grid-template-columns: 1fr; gap: 10px; }
+  .item { height: clamp(54px, 8.6dvh, 100px); align-items: center; padding: 0 18px; }
+  .soon .item { --k: 16px; }
+  .pointer { width: 28px; height: 28px; right: -10px; bottom: -12px; }
+  .label { font-size: 21px; }
+}
+
+/* Leave room for the preview switcher when it is shown. */
+@media (max-width: 760px) {
+  :global(html:not([data-switcher="off"])) .page { padding-bottom: 60px; }
+}

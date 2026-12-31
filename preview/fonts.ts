@@ -9,21 +9,11 @@ export const archivo = localFont({
   preload: false,
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
-export const newsreader = localFont({
-  src: [
-    { path: "./fonts/newsreader.woff2", weight: "200 800", style: "normal" },
-    { path: "./fonts/newsreader-italic.woff2", weight: "200 800", style: "italic" },
-  ],
-  preload: false,
-  adjustFontFallback: "Times New Roman",
-});
-export const mona = localFont({
-  src: "./fonts/mona-sans.woff2",
-  weight: "200 900",
-  preload: false,
-  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
-});
 export const funnel = localFont({ src: "./fonts/funnel.woff2", weight: "300 800", preload: false });
+export const familjen = localFont({ src: "./fonts/familjen.woff2", weight: "400 700", preload: false });
+export const host = localFont({ src: "./fonts/host.woff2", weight: "300 800", preload: false });
+export const bricolage = localFont({ src: "./fonts/bricolage.woff2", weight: "200 800", preload: false });
+export const mono = localFont({ src: "./fonts/geist-mono.woff2", weight: "100 900", preload: false, variable: "--mono" });
 export const fraunces = localFont({
   src: "./fonts/fraunces.woff2",
   weight: "100 900",
@@ -35,6 +25,12 @@ export const instrumentSerif = localFont({
     { path: "./fonts/instrument-serif.woff2", weight: "400", style: "normal" },
     { path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" },
   ],
+  preload: false,
+  adjustFontFallback: "Times New Roman",
+});
+export const newsreader = localFont({
+  src: "./fonts/newsreader.woff2",
+  weight: "200 800",
   preload: false,
   adjustFontFallback: "Times New Roman",
 });

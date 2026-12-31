@@ -1,6 +1,6 @@
 import { Arrow } from "@/components/arrow";
 import { projects, soon } from "@/content";
-import { hanken, instrumentSerif } from "@/fonts";
+import { hanken, instrumentSerif, newsreader } from "@/fonts";
 import { Line } from "./line";
 import s from "./thread.module.css";
 
@@ -14,7 +14,7 @@ export default function Thread() {
         </h1>
         <nav className={s.nav} aria-label="Projects">
           <Line />
-          <ul className={s.list}>
+          <ul className={`${s.list} ${newsreader.className}`}>
             {projects.map((p) => (
               <li key={p.repo}>
                 <a href={p.href}>

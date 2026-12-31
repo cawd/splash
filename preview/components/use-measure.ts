@@ -7,7 +7,7 @@ export type Measure = {
   h: number;
   left: number;
   viewport: number;
-  rows: { top: number; height: number; width: number }[];
+  rows: { left: number; top: number; height: number; width: number }[];
   narrow: boolean;
   origin: number;
 };
@@ -24,7 +24,7 @@ export function useMeasure<T extends Element>(query: string) {
       const box = host.getBoundingClientRect();
       const rows = [...host.querySelectorAll("li")].map((li) => {
         const r = li.getBoundingClientRect();
-        return { top: r.top - box.top, height: r.height, width: r.width };
+        return { left: r.left - box.left, top: r.top - box.top, height: r.height, width: r.width };
       });
       const origin = host.parentElement!.querySelector("[data-origin]")?.getBoundingClientRect();
       setM({

@@ -6,7 +6,7 @@ export const projects = [
 
 export const soon = "Coming soon";
 
-export type Dock = "bottom" | "top" | "bottom-left" | "top-right" | "below-top" | "middle-right" | "below-brand" | "beside-title" | "under-title";
+export type Dock = "bottom" | "bottom-left" | "top-right" | "below-top" | "under-title";
 
 export const variations: {
   slug: string;
@@ -17,46 +17,6 @@ export const variations: {
   mobileDock: Dock;
 }[] = [
   {
-    slug: "horizon",
-    name: "Horizon",
-    summary: "A broad vermilion arc rising over a ruled row of projects.",
-    background: "#f7f6f2",
-    dock: "top-right",
-    mobileDock: "below-brand",
-  },
-  {
-    slug: "folio",
-    name: "Folio",
-    summary: "An editorial page set in serif.",
-    background: "#f3efe6",
-    dock: "bottom",
-    mobileDock: "below-top",
-  },
-  {
-    slug: "signal",
-    name: "Signal",
-    summary: "A full vermilion field and an oversized wordmark.",
-    background: "#ee5c43",
-    dock: "top",
-    mobileDock: "beside-title",
-  },
-  {
-    slug: "drift",
-    name: "Drift",
-    summary: "Fine moving lines on charcoal.",
-    background: "#121211",
-    dock: "top",
-    mobileDock: "top-right",
-  },
-  {
-    slug: "halftone",
-    name: "Halftone",
-    summary: "A crisp Swiss grid above a responsive field of dots.",
-    background: "#ffffff",
-    dock: "bottom-left",
-    mobileDock: "top-right",
-  },
-  {
     slug: "branch",
     name: "Branch",
     summary: "One line leaves the headline and forks into the projects.",
@@ -65,18 +25,50 @@ export const variations: {
     mobileDock: "below-top",
   },
   {
-    slug: "steps",
-    name: "Steps",
-    summary: "The projects form a staircase under the headline.",
-    background: "#ffd23f",
-    dock: "top",
-    mobileDock: "below-top",
+    slug: "balance",
+    name: "Balance",
+    summary: "The projects hang from CAWD like a balanced mobile.",
+    background: "#fbf3e4",
+    dock: "bottom-left",
+    mobileDock: "bottom",
+  },
+  {
+    slug: "layers",
+    name: "Layers",
+    summary: "The projects stack as layers of one body of work.",
+    background: "#eaf5f3",
+    dock: "top-right",
+    mobileDock: "bottom",
+  },
+  {
+    slug: "braces",
+    name: "Braces",
+    summary: "CAWD holds the projects inside a pair of code braces.",
+    background: "#2b1230",
+    dock: "top-right",
+    mobileDock: "bottom",
+  },
+  {
+    slug: "frame",
+    name: "Frame",
+    summary: "The projects sit inside a design-tool frame named CAWD.",
+    background: "#f4f6fb",
+    dock: "top-right",
+    mobileDock: "bottom",
+  },
+  {
+    slug: "quarters",
+    name: "Quarters",
+    summary: "Four quarters of one shape, with the last still open.",
+    background: "#1d2a9e",
+    dock: "top-right",
+    mobileDock: "bottom",
   },
   {
     slug: "tabs",
     name: "Tabs",
     summary: "Layered folder tabs in a soft serif.",
-    background: "#f1ece2",
+    background: "#f3f5f8",
     dock: "top-right",
     mobileDock: "below-top",
   },
