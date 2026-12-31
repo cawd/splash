@@ -8,3 +8,8 @@
 /mirror /round-2/mirror 302
 /cast /round-2/cast 302
 /echo /round-2/echo 302
+/sundial /round-3/sundial 302
+/burst /round-3/burst 302
+/tug /round-3/tug 302
+/pulse /round-3/pulse 302
+/tumble /round-3/tumble 302

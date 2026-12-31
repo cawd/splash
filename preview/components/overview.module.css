@@ -202,5 +202,6 @@
 
 .others {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 4px 16px;
 }

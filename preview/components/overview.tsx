@@ -39,7 +39,7 @@ function Thumb({ href, mode, background }: { href: string; mode: Mode; backgroun
   );
 }
 
-const names: Record<string, string> = { "": "Easter eggs", "/round-2": "Dithered set", "/round-1": "Original five" };
+const names: Record<string, string> = { "": "Hover effects", "/round-3": "Easter eggs", "/round-2": "Dithered set", "/round-1": "Original five" };
 
 export function Overview({ base = "" }: { base?: string }) {
   const { title, intro, variations } = sets.find((set) => set.base === base)!;

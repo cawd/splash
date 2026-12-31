@@ -32,7 +32,7 @@ The TypeScript 7 CLI runs the type check. TypeScript 6 provides the compiler API
 
 ## Landing variations preview
 
-[preview/](preview) is a separate static Next.js app with alternative homepage designs. The root route shows five versions of the Cast design, each with a hidden interaction in the wordmark. The earlier dithered variations live under `/round-2` and the five original designs under `/round-1`. Every page is marked `noindex`.
+[preview/](preview) is a separate static Next.js app with alternative homepage designs. The root route shows five versions of the Cast design, each with a different hover effect on the wordmark. The earlier easter egg interactions live under `/round-3`, the dithered variations under `/round-2` and the five original designs under `/round-1`. Every page is marked `noindex`.
 
 ```sh
 npm run preview:dev
@@ -41,7 +41,7 @@ npm run preview:build
 
 Press `1`–`5`, the arrow keys, or `J` and `L` to switch designs, `H` to hide or show the switcher, and `Esc`, `0`, or `O` to return to the overview. Add `?clean` to any route to omit the switcher. Content and the list of designs live in [preview/content.ts](preview/content.ts).
 
-The Cast versions share one fixed cobalt palette. Their interactions live in [preview/eggs/effects.ts](preview/eggs/effects.ts), and with reduced motion they show a brief still highlight.
+The Cast versions share one fixed cobalt palette. The hover effects live in [preview/riffs/riffs.ts](preview/riffs/riffs.ts) and the earlier interactions in [preview/eggs/effects.ts](preview/eggs/effects.ts). Both respect reduced motion.
 
 Each dithered variation under `/round-2` has a **Color** picker. The chosen color is remembered in the browser and added to the URL as `?color=rrggbb`. [preview/dither/color.ts](preview/dither/color.ts) derives readable text and accent colors from it, and [preview/dither/scenes.ts](preview/dither/scenes.ts) draws each design.
 

@@ -18,6 +18,44 @@ export type Variation = {
 
 export const variations: Variation[] = [
   {
+    slug: "digits",
+    name: "Digits",
+    summary: "Hover a letter to fill it with white digits on black.",
+    background: "#3550e8",
+    dock: "top-right",
+  },
+  {
+    slug: "ascii",
+    name: "ASCII",
+    summary: "Hover the wordmark to redraw its shadow in ASCII characters.",
+    background: "#3550e8",
+    dock: "top-right",
+  },
+  {
+    slug: "binary",
+    name: "Binary",
+    summary: "Move over the letters to see binary digits under the pointer.",
+    background: "#3550e8",
+    dock: "top-right",
+  },
+  {
+    slug: "code",
+    name: "Code",
+    summary: "Move over the wordmark to reveal lines of code behind the letters.",
+    background: "#3550e8",
+    dock: "top-right",
+  },
+  {
+    slug: "halftone",
+    name: "Halftone",
+    summary: "Move over the shadow to open it into halftone dots.",
+    background: "#3550e8",
+    dock: "top-right",
+  },
+];
+
+export const eggs: Variation[] = [
+  {
     slug: "sundial",
     name: "Sundial",
     summary: "Move across the letters and their shadows follow your light.",
@@ -133,10 +171,11 @@ export const originals: Variation[] = [
 export const sets = [
   {
     base: "",
-    title: "CAWD easter eggs",
-    intro: "Five copies of Cast, each hiding something in the wordmark. Open one to try it.",
+    title: "CAWD hover effects",
+    intro: "Five hover effects for the Cast wordmark. Open one and move over the letters, or touch them on a phone.",
     variations,
   },
+  { base: "/round-3", title: "CAWD easter eggs, round 3", intro: "Five copies of Cast, each hiding something in the wordmark.", variations: eggs },
   { base: "/round-2", title: "CAWD landing variations, round 2", intro: "The five dithered takes on Signal.", variations: dithered },
   { base: "/round-1", title: "CAWD landing variations, round 1", intro: "The five original directions for cawd.dev.", variations: originals },
 ];
