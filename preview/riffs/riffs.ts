@@ -391,13 +391,13 @@ function binary(s: Scene, host: HTMLElement, still: boolean): Riff {
   const [cw, ch] = [Math.round(size * 0.68), size];
   const a = new Atlas("01", [BLACK, s.g.pal.bg], size * s.dpr);
   return field(s, host, still, {
-    cw, ch, R: clamp(s.H * 0.31, 42, 80), core: 0.4, fade: 0.22, cool: 0.2, rate: 16, inside: true,
+    cw, ch, R: clamp(s.H * 0.155, 24, 40), core: 0.5, fade: 0.22, cool: 0.2, rate: 16, inside: true,
     fill: touches(s, cw, ch),
     paint(ctx, f) {
       for (const k of f.lit) {
         const l = f.level[k];
         ctx.globalAlpha = Math.min(1, l * 2.2);
-        a.draw(ctx, f.gen[k] & 1, f.heat[k] > 0.55 ? 1 : 0, f.cx(k), f.cy(k), l >= 1 ? 1 : 0.55 + 0.45 * Math.sqrt(l));
+        a.draw(ctx, f.gen[k] & 1, f.heat[k] > 0.55 ? 1 : 0, f.cx(k), f.cy(k), l >= 1 ? 1 : 0.7 + 0.3 * Math.sqrt(l));
       }
     },
   });

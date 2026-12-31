@@ -19,7 +19,7 @@ const vars = {
   colorScheme: "dark",
 } as CSSProperties;
 
-export function RiffStage({ riff, className, children }: { riff: RiffName; className: string; children: ReactNode }) {
+export function RiffStage({ riff, compact, className, children }: { riff: RiffName; compact?: boolean; className: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const still = useRef<HTMLCanvasElement>(null);
   const live = useRef<HTMLDivElement>(null);
@@ -155,7 +155,7 @@ export function RiffStage({ riff, className, children }: { riff: RiffName; class
     setSwatches({
       "--cell": `${px / ratio}px`,
       "--ramp-ink": ramp(pal.ink, 192, 2, 1, 0.06, 0.12),
-      "--ramp-hover": ramp(pal.accent, 192, 32, 0, 0.75, 0.5),
+      "--ramp-hover": ramp(pal.accent, compact ? 112 : 192, 32, 0, 0.75, 0.5),
     } as CSSProperties);
 
     const ro = new ResizeObserver(() => {
@@ -183,7 +183,7 @@ export function RiffStage({ riff, className, children }: { riff: RiffName; class
       halt();
       document.body.style.background = "";
     };
-  }, [riff]);
+  }, [riff, compact]);
 
   return (
     <div

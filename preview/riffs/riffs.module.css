@@ -1,0 +1,41 @@
+/* Compact project list. */
+nav.compact {
+  width: clamp(176px, 14vw, 220px);
+  font-size: clamp(13px, 1vw, 15px);
+  letter-spacing: 0;
+}
+nav.compact a,
+nav.compact li > span {
+  min-height: 2.3em;
+}
+nav.compact a > span:nth-child(2) > span {
+  width: calc(var(--cell, 2px) * 112);
+}
+nav.compact a > span:nth-child(2) > span > span {
+  background-size: calc(var(--cell, 2px) * 112) calc(var(--cell, 2px) * 32);
+}
+nav.compact a:hover > span:last-child,
+nav.compact a:focus-visible > span:last-child {
+  transform: translateX(-8px);
+}
+nav.compact svg {
+  width: 10px;
+  height: 10px;
+  shape-rendering: geometricPrecision;
+}
+nav.compact li:last-child::before {
+  height: 2px;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  nav.compact {
+    width: min(100%, 220px);
+    font-size: 15px;
+  }
+  nav.compact a {
+    min-height: 44px;
+  }
+  nav.compact li > span {
+    min-height: 36px;
+  }
+}
