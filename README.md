@@ -32,7 +32,7 @@ The TypeScript 7 CLI runs the type check. TypeScript 6 provides the compiler API
 
 ## Landing variations preview
 
-[preview/](preview) is a separate static Next.js app with alternative homepage designs. The root route shows five versions of the Cast design, each with a different hover effect on the wordmark. The earlier easter egg interactions live under `/round-3`, the dithered variations under `/round-2` and the five original designs under `/round-1`. Every page is marked `noindex`.
+[preview/](preview) is a separate static Next.js app with alternative homepage designs. The root route shows five versions of the Cast design, each with a different hover effect that follows the pointer across the wordmark. The earlier easter egg interactions live under `/round-3`, the dithered variations under `/round-2` and the five original designs under `/round-1`. Every page is marked `noindex`.
 
 ```sh
 npm run preview:dev

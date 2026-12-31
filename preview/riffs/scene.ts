@@ -1,5 +1,5 @@
-import { render, type Grid } from "@/dither/engine";
-import { castLayout, scenes } from "@/dither/scenes";
+import type { Grid } from "@/dither/engine";
+import { castLayout } from "@/dither/scenes";
 
 export const MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
 
@@ -17,7 +17,6 @@ export const hash = (a: number, b: number, c = 0) => {
 };
 
 export type Glyph = {
-  i: number;
   // Bounds in CSS pixels relative to the region.
   x: number;
   y: number;
@@ -26,7 +25,7 @@ export type Glyph = {
   draw: (ctx: CanvasRenderingContext2D, outline?: number) => void;
 };
 
-// The Cast wordmark split into layers, cropped to the area around it.
+// The geometry of the Cast wordmark, cropped to the area around it.
 export class Scene {
   // Region origin in page CSS pixels, and size.
   ox: number;
@@ -44,14 +43,10 @@ export class Scene {
   shade: Float32Array;
   owner: Int8Array;
   inside: Int8Array;
-  // Resting shadow with the gap around letters removed, and the faces alone.
-  shadow: HTMLCanvasElement;
-  faces: HTMLCanvasElement;
 
   constructor(
     public g: Grid,
     public dpr: number,
-    dev: number,
   ) {
     const { glyphs, box, len, gap } = castLayout(g);
     const cell = (this.cell = g.cell);
@@ -97,7 +92,6 @@ export class Scene {
       }
       lines.push(gl.line);
       return {
-        i,
         x: x0 * cell,
         y: y0 * cell,
         w: (x1 - x0) * cell,
@@ -134,15 +128,6 @@ export class Scene {
           }
         }
       }
-
-    const full = canvas(1, 1);
-    render(full, { ...scenes.cast, solid: undefined }, g, dpr, dev);
-    this.shadow = this.layer();
-    this.shadow.getContext("2d")!.drawImage(full, -c0 * dev, -r0 * dev);
-    this.faces = this.layer((ctx) => {
-      ctx.fillStyle = g.pal.ink;
-      this.glyphs.forEach((gl) => gl.draw(ctx));
-    });
   }
 
   // A transparent layer covering the region, drawn in CSS pixels.
@@ -180,37 +165,7 @@ export class Scene {
     return own ? sum / n : 0;
   }
 
-  // The letter under a point. With `shadow`, its shadow counts too.
-  pick(x: number, y: number, shadow = false, slack = 6): number {
-    const k = this.at(x, y);
-    if (k >= 0 && this.inside[k] >= 0) return this.inside[k];
-    let best = -1;
-    let bd = Infinity;
-    for (const g of this.glyphs) {
-      const d = Math.hypot(Math.max(g.x - x, 0, x - g.x - g.w), Math.max(g.y - y, 0, y - g.y - g.h));
-      if (d <= slack && d < bd) {
-        bd = d;
-        best = g.i;
-      }
-    }
-    if (best < 0 && shadow && k >= 0 && this.shade[k] > 0.1) return this.owner[k];
-    return best;
-  }
-
   near(x: number, y: number, slack: number) {
     return this.glyphs.some((g) => x > g.x - slack && x < g.x + g.w + slack && y > g.y - slack && y < g.y + g.h + slack);
-  }
-
-  // Removes the gap around every letter from a background layer.
-  knockout(ctx: CanvasRenderingContext2D) {
-    ctx.save();
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = ctx.strokeStyle = "#000";
-    for (const g of this.glyphs) {
-      g.draw(ctx, this.gap);
-      g.draw(ctx);
-    }
-    ctx.restore();
   }
 }

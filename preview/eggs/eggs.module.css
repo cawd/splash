@@ -62,6 +62,9 @@
   will-change: auto;
   overflow: hidden;
 }
+.stage:not([data-live]) .riff {
+  display: none;
+}
 .live.riff > canvas {
   image-rendering: auto;
 }

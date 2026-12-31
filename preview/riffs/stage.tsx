@@ -39,21 +39,20 @@ export function RiffStage({ riff, className, children }: { riff: RiffName; class
     let alive = true;
     let grid: Grid | null = null;
     let dpr = 1;
-    let dev = 1;
     let scene: Scene | null = null;
     let fx: Riff | null = null;
     let raf = 0;
     let redraw = 0;
     let idle = 0;
-    let slow = 0;
     let linger = 0;
     let last = 0;
     let touch: number | null = null;
+    let from = [0, 0];
+    let dragged = false;
 
     const halt = () => {
       cancelAnimationFrame(raf);
-      clearTimeout(slow);
-      raf = slow = 0;
+      raf = 0;
     };
     const tick = () => {
       halt();
@@ -63,7 +62,6 @@ export function RiffStage({ riff, className, children }: { riff: RiffName; class
       const state = fx!.frame(dt);
       el.toggleAttribute("data-live", state !== "rest");
       if (state === "busy") raf = requestAnimationFrame(tick);
-      else if (state === "tick") slow = window.setTimeout(tick, 200);
     };
     const wake = () => {
       if (raf) return;
@@ -72,7 +70,7 @@ export function RiffStage({ riff, className, children }: { riff: RiffName; class
     };
     const build = () => {
       if (!scene && grid) {
-        scene = new Scene(grid, dpr, dev);
+        scene = new Scene(grid, dpr);
         host.replaceChildren();
         fx = riffs[riff](scene, host, calm.matches);
         const x0 = Math.min(...scene.glyphs.map((g) => g.x)) - 16;
@@ -93,7 +91,7 @@ export function RiffStage({ riff, className, children }: { riff: RiffName; class
       touch = null;
       dpr = window.devicePixelRatio || 1;
       const narrow = matchMedia(NARROW).matches;
-      dev = Math.max(1, Math.round(((narrow && base.narrowCell) || base.cell) * dpr));
+      const dev = Math.max(1, Math.round(((narrow && base.narrowCell) || base.cell) * dpr));
       const cell = dev / dpr;
       const r = el.getBoundingClientRect();
       const boxes: Record<string, Box> = {};
@@ -130,6 +128,7 @@ export function RiffStage({ riff, className, children }: { riff: RiffName; class
     const onMove = (ev: PointerEvent) => {
       if (ev.pointerType === "mouse" ? touch !== null : ev.pointerId !== touch) return;
       if ((ev.target as Element).closest?.("a, nav")) return leave();
+      if (touch !== null && Math.hypot(ev.clientX - from[0], ev.clientY - from[1]) > 12) dragged = true;
       if (build()) aim(ev);
     };
     // On touch, a finger on the wordmark stands in for hover.
@@ -137,13 +136,16 @@ export function RiffStage({ riff, className, children }: { riff: RiffName; class
       if (ev.pointerType === "mouse" || ev.target !== hit || !build()) return;
       clearTimeout(linger);
       touch = ev.pointerId;
+      from = [ev.clientX, ev.clientY];
+      dragged = false;
       aim(ev);
     };
     const onUp = (ev: PointerEvent) => {
       if (ev.pointerId !== touch) return;
       touch = null;
       // Hold briefly after a tap so the effect can be seen.
-      linger = window.setTimeout(leave, 1400);
+      if (dragged) leave();
+      else linger = window.setTimeout(leave, 1000);
     };
 
     const ratio = window.devicePixelRatio || 1;
@@ -189,7 +191,7 @@ export function RiffStage({ riff, className, children }: { riff: RiffName; class
       className={`${s.stage} ${e.stage} ${className}`}
       style={{ ...vars, ...swatches }}
       data-ready={ready || undefined}
-      data-overlay={riff !== "ascii" || undefined}
+      data-overlay
     >
       <canvas ref={still} className={`${s.canvas} ${e.still}`} aria-hidden="true" />
       <div ref={live} className={`${e.live} ${e.riff}`} aria-hidden="true" />
