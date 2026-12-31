@@ -1,0 +1,53 @@
+.page {
+  --bg: #f6eee3;
+  --ink: #3a1511;
+  --mute: #8a6a5f;
+  --accent: #c2452a;
+  --pad: clamp(28px, 4.8vw, 80px);
+  position: relative;
+  min-height: 100dvh;
+  overflow: clip;
+  padding: var(--pad);
+  background: var(--bg);
+  color: var(--ink);
+  font-feature-settings: "liga" 1, "clig" 1;
+}
+.page ::selection { background: var(--ink); color: var(--bg); }
+.title { font-weight: 400; line-height: 1; letter-spacing: -0.02em; }
+.title em { font-style: italic; }
+.nav { position: relative; }
+.lines { position: absolute; inset: 0; overflow: visible; pointer-events: none; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: fade 1s 0.2s ease-out both; }
+.lines .dotted { stroke-dasharray: 0.1 8; stroke-width: 2.5; }
+.lines .node { fill: var(--accent); }
+.lines .hollow { fill: var(--bg); }
+.list { position: relative; }
+.item { display: flex; align-items: center; height: var(--row); }
+.label { display: inline-flex; align-items: center; gap: 0.4em; font-size: clamp(22px, min(2.3vw, 3.8dvh), 36px); line-height: 1.2; white-space: nowrap; transition: color 0.2s; }
+.arrow { width: 0.6em; height: 0.6em; flex: none; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+a.item:is(:hover, :focus-visible) .label { color: var(--accent); }
+a.item:hover .arrow { transform: translate(3px, -3px); }
+.soon .label { color: var(--mute); }
+@keyframes fade { from { opacity: 0; } }
+
+.page { --row: clamp(70px, 12.5dvh, 130px); display: flex; flex-direction: column; }
+.brand { font-size: clamp(26px, 2.3vw, 36px); letter-spacing: 0.06em; line-height: 1; }
+.body { flex: 1; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.title { font-size: clamp(60px, min(10vw, 17dvh), 200px); line-height: 1.02; align-self: start; margin-top: clamp(16px, 6dvh, 90px); position: relative; z-index: 1; }
+.origin { display: inline-block; width: 0; height: 0; }
+.nav { align-self: end; margin-bottom: 2dvh; }
+.list { margin-left: max(180px, calc(100% - 400px)); }
+.item { align-items: flex-end; padding-bottom: 14px; }
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  .page { --pad: 24px; --row: clamp(64px, 10.5dvh, 120px); }
+  .brand { font-size: 26px; }
+  .body { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: clamp(64px, 9dvh, 100px); }
+  .title { font-size: min(18.5vw, 10.5dvh); margin: 0; }
+  .nav { align-self: stretch; margin: 0; }
+  .list { margin-left: 96px; }
+  .label { font-size: 25px; }
+}
+
+/* Leave room for the preview switcher when it is shown. */
+@media (max-width: 760px) {
+  :global(html:not([data-switcher="off"])) .page { padding-bottom: 64px; }
+}

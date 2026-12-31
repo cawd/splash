@@ -20,33 +20,31 @@
 a.item:hover .arrow { transform: translate(3px, -3px); }
 .soon .label { color: var(--mute); }
 
-.page { --row: clamp(84px, 13.5dvh, 140px); --pw: calc(var(--row) * 2.6); display: flex; flex-direction: column; }
+.page { --row: clamp(96px, 16dvh, 170px); --pw: calc(var(--row) * 1.78); display: flex; flex-direction: column; }
 .brand { font-size: clamp(30px, 2.8vw, 42px); font-weight: 750; color: var(--accent); }
 .body { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
-.title { font-size: clamp(52px, min(7.6vw, 13dvh), 140px); }
-.nav { padding-block: calc(var(--row) * 0.3) calc(var(--row) * 0.5); margin-right: 2vw; }
+.title { font-size: clamp(60px, min(10.4vw, 17dvh), 190px); letter-spacing: -0.025em; }
+.nav { margin-top: -28px; }
 .list { display: flex; flex-direction: column; }
 .list li { position: relative; z-index: calc(10 - var(--i)); height: var(--row); }
-.item { --lead: calc(var(--pw) * 0.16); height: 100%; gap: calc(var(--lead) + 14px); }
+.item { --lead: calc(var(--pw) * 0.18); height: 100%; gap: calc(var(--lead) + 14px); }
 .label { position: relative; }
 .label::before { content: ""; position: absolute; right: calc(100% + 14px); top: 50%; width: calc(var(--lead) + 4px); height: 2px; margin-top: -1px; background: var(--ink); }
-.plate { width: var(--pw); height: auto; flex: none; overflow: visible; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); pointer-events: none; }
+.plate { width: var(--pw); height: auto; flex: none; overflow: visible; stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); pointer-events: none; }
 .side { fill: var(--accent); }
-.soon .plate { stroke: var(--mute); stroke-dasharray: 9 9; }
-.soon .side { fill: var(--bg); }
-a.item:hover .plate { transform: translateY(-8px); }
-a.item:hover .label { color: var(--accent); }
+.soon .plate { stroke: var(--mute); fill: none; stroke-linecap: butt; }
+a.item:is(:hover, :focus-visible) .plate { transform: translateY(-8px); }
+a.item:is(:hover, :focus-visible) .label { color: var(--accent); }
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
-  .page { --pad: 24px; --row: clamp(76px, 12dvh, 130px); --pw: min(calc(var(--row) * 1.75), 42vw); padding-top: 32px; padding-bottom: 28px; }
+  .page { --pad: 24px; --row: clamp(80px, 12.5dvh, 140px); --pw: min(calc(var(--row) * 1.75), 42vw); padding-top: 32px; padding-bottom: 28px; }
   .brand { font-size: 28px; }
   .brand { font-size: clamp(30px, 2.8vw, 42px); font-weight: 750; color: var(--accent); }
-.body { flex-direction: column; align-items: stretch; justify-content: space-evenly; gap: 24px; }
+.body { flex-direction: column; align-items: stretch; justify-content: center; gap: clamp(24px, 5dvh, 56px); }
   .title { font-size: min(16.5vw, 8.6dvh); }
-  .nav { margin: 0; align-self: center; padding-block: calc(var(--pw) * 0.25 - var(--row) / 2 + 8px) calc(var(--pw) * 0.32 - var(--row) / 2 + 8px); }
+  .nav { margin: 0; align-self: center; padding: 0; }
   .item { --lead: 16px; gap: 26px; }
   .label::before { right: calc(100% + 10px); }
-  .plate { stroke-width: 4; }
-  .soon .plate { stroke-dasharray: 12 12; }
+  .plate { stroke-width: 4.5; }
   .label { font-size: 20px; }
 }
 

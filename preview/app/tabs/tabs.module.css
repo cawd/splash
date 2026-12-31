@@ -1,13 +1,13 @@
 :global(body):has(.page) {
-  background: #f3f5f8;
+  background: #f1ece2;
 }
 
 .page {
-  --ground: #f3f5f8;
-  --ink: #17233b;
+  --ground: #f1ece2;
+  --ink: #2a2018;
   --pad: clamp(20px, 3.6vw, 60px);
-  --tab: clamp(52px, 8dvh, 80px);
-  --step: calc(var(--tab) * 0.5);
+  --tab: clamp(56px, 10dvh, 104px);
+  --inset: clamp(16px, 2.1vw, 34px);
   --r: 20px;
   min-height: 100dvh;
   display: flex;
@@ -41,12 +41,12 @@
   margin: auto 0;
   padding-block: 0.2em 0.28em;
   margin-left: -0.04em;
-  font-size: min(13.2vw, 23dvh);
+  font-size: min(13.4vw, 22dvh);
   font-weight: 420;
   font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0;
   line-height: 0.95;
-  letter-spacing: -0.018em;
-  word-spacing: 0.1em;
+  letter-spacing: -0.022em;
+  word-spacing: 0.08em;
   font-feature-settings: "liga" 1, "clig" 1;
   animation: fade 900ms ease-out both;
 }
@@ -54,33 +54,34 @@
 .list {
   position: relative;
   isolation: isolate;
-  height: calc(var(--tab) + var(--step) * 3 + var(--tab) * 0.9);
-  font-size: clamp(18px, min(1.9vw, 3.3dvh), 30px);
+  /* Each step is a full tab tall, so no slivers of earlier sheets show above a tab. */
+  height: calc(var(--tab) * 4);
+  font-size: clamp(18px, min(2vw, 3.5dvh), 32px);
   font-weight: 500;
-  letter-spacing: 0;
+  letter-spacing: -0.005em;
 }
 
 .list li {
-  --bg: #9db8ff;
-  --fg: #17233b;
+  --bg: #3b2c21;
+  --fg: #f6efe2;
   position: absolute;
-  inset: calc(var(--i) * var(--step)) 0 -40px 0;
+  inset: calc(var(--i) * var(--tab)) 0 -40px 0;
   pointer-events: none;
   animation: up 900ms calc(var(--i) * 100ms) cubic-bezier(0.16, 1, 0.3, 1) both;
   transition: translate 350ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .list li:nth-child(2) {
-  --bg: #ffc9a8;
-  --fg: #17233b;
+  --bg: #e9a93a;
+  --fg: #2a2018;
 }
 .list li:nth-child(3) {
-  --bg: #c4e6d8;
-  --fg: #17233b;
+  --bg: #fffaf0;
+  --fg: #2a2018;
 }
 .list li:nth-child(4) {
-  --bg: #e1e6ee;
-  --fg: #525d74;
+  --bg: #e0d5c1;
+  --fg: #5a4c3a;
 }
 
 .list li:has(a:hover, a:focus-visible) {
@@ -111,15 +112,16 @@
   position: absolute;
   /* Overlaps the sheet so no seam shows between the two. */
   bottom: calc(100% - var(--r));
-  left: calc(var(--i) * 25%);
-  width: 25%;
+  /* A gap of one radius between tabs gives each concave join room. */
+  left: calc(var(--i) * (25% + var(--r) / 4));
+  width: calc(25% - var(--r) * 0.75);
   height: calc(var(--tab) + var(--r));
   padding-bottom: var(--r);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-inline: clamp(16px, 2.2vw, 36px);
+  padding-inline: var(--inset);
   border-radius: var(--r) var(--r) 0 0;
   background: var(--bg);
   white-space: nowrap;
@@ -141,10 +143,6 @@
   left: 100%;
   background: radial-gradient(circle at 100% 0, transparent calc(var(--r) - 0.5px), var(--bg) var(--r));
 }
-/* On desktop each tab abuts the one before it, so the left fillet is dropped. */
-.list li .tab::before {
-  display: none;
-}
 .list li:first-child .tab::before,
 .list li:last-child .tab::after {
   display: none;
@@ -161,54 +159,46 @@ a:hover .arrow {
   transform: translate(3px, -3px);
 }
 
+/* A lower tab and a short front sheet leave the room to the live projects. */
 .soon .tab {
-  font-size: 0.78em;
+  left: auto;
+  right: 0;
+  height: calc(var(--tab) * 0.72 + var(--r));
+  font-size: 0.8em;
   font-weight: 400;
 }
 
 @media (max-width: 860px), (max-aspect-ratio: 1/1) {
   .page {
-    --tab: clamp(58px, 10.5dvh, 120px);
-    --step: var(--tab);
+    --tab: clamp(58px, 11.5dvh, 128px);
+    --inset: 20px;
     --r: 18px;
-    --pad: 16px;
+    --pad: 24px;
   }
   .brand {
-    padding-inline: 8px;
     font-size: 22px;
   }
-  .main::before {
-    content: "";
-    flex: 1;
-  }
   .main {
-    justify-content: flex-start;
+    justify-content: space-between;
   }
   .title {
     max-width: 6em;
     margin: 0;
-    padding: 0.3em 8px clamp(28px, 5dvh, 64px);
-    font-size: min(22.5vw, 12dvh);
+    padding: clamp(24px, 9dvh, 110px) 0 24px;
+    font-size: min(20.5vw, 11.5dvh);
   }
   .list {
-    height: calc(var(--tab) * 4.4);
+    height: calc(var(--tab) * 4.2);
     font-size: 22px;
   }
   .tab {
-    --tw: 64%;
-    width: var(--tw);
+    width: 64%;
     left: calc(var(--i) * 12%);
-    padding-inline: 22px;
-  }
-  .list li:not(:first-child) .tab::before {
-    display: block;
   }
   .soon .tab {
-    left: auto;
-    right: 0;
-    justify-content: center;
-    width: 46%;
-    height: calc(var(--tab) * 0.78 + var(--r));
+    left: 36%;
+    width: 64%;
+    height: calc(var(--tab) * 0.8 + var(--r));
   }
 }
 

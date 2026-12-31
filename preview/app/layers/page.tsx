@@ -2,14 +2,26 @@ import { ProjectList } from "@/components/project-list";
 import { host } from "@/fonts";
 import s from "./page.module.css";
 
-const faces = ["#5cc6b8", "#8fd8cd", "#bfe8e1", "var(--bg)"];
+const faces = ["#5cc6b8", "#8fd8cd", "#bfe8e1"];
+
+// Each edge of the unbuilt plate is drawn once, with a whole number of dashes.
+const open = ["M160 0L320 70", "M320 70L160 140", "M160 140L0 70", "M0 70L160 0", "M0 70V90", "M320 70V90", "M160 140V160", "M0 90L160 160", "M160 160L320 90"];
 
 function plate(i: number) {
+  if (i === 3) {
+    return (
+      <svg className={s.plate} viewBox="0 -30 320 200" aria-hidden="true">
+        {open.map((d, k) => (
+          <path key={d} d={d} pathLength={k >= 4 && k <= 6 ? 3 : 25} strokeDasharray="1 1" />
+        ))}
+      </svg>
+    );
+  }
   return (
-    <svg className={s.plate} viewBox="0 -30 320 220" aria-hidden="true">
-      <path d="M0 80V104L160 184L320 104V80L160 160Z" className={s.side} />
-      <path d="M160 160V184" />
-      <path d="M160 0L320 80L160 160L0 80Z" fill={faces[i]} />
+    <svg className={s.plate} viewBox="0 -30 320 200" aria-hidden="true">
+      <path d="M0 70V90L160 160L320 90V70L160 140Z" className={s.side} />
+      <path d="M160 140V160" />
+      <path d="M160 0L320 70L160 140L0 70Z" fill={faces[i]} />
     </svg>
   );
 }

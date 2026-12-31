@@ -10,6 +10,7 @@ export type Measure = {
   rows: { left: number; top: number; height: number; width: number }[];
   narrow: boolean;
   origin: number;
+  originY: number;
 };
 
 // Measures the parent of the referenced element and the list rows inside it.
@@ -29,6 +30,7 @@ export function useMeasure<T extends Element>(query: string) {
       const origin = host.parentElement!.querySelector("[data-origin]")?.getBoundingClientRect();
       setM({
         origin: origin ? origin.left - box.left : 0,
+        originY: origin ? origin.top - box.top : 0,
         w: box.width,
         h: box.height,
         left: box.left,

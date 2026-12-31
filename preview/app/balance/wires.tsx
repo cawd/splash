@@ -23,29 +23,24 @@ export function Wires() {
     const { w, h, rows } = m;
     const cx = w / 2;
     if (m.narrow) {
-      // On narrow screens the mobile cascades: each bar holds one project and the bar below.
-      const side = (i: number) => (i === 0 || i === 2 ? rows[i].left + r : rows[i].left + rows[i].width - r);
-      pts = rows.map((row, i) => [side(i), row.top + row.height / 2]);
-      const xs = pts.map((p) => p[0]);
+      // On narrow screens the sculpture cascades down a narrow column and every label shares one axis.
+      const xs = [18, 140, 62, 124];
+      pts = rows.map((row, i) => [xs[i], row.top + row.height / 2]);
       const gap = rows[1].top - rows[0].top;
-      const y3 = pts[2][1] - gap * 0.44;
-      const y2 = pts[1][1] - gap * 0.44;
-      const y1 = pts[0][1] - gap * 0.44;
-      const h3 = xs[2] + (xs[3] - xs[2]) * 0.42;
+      const y1 = pts[0][1] - gap * 0.5;
+      const y2 = pts[1][1] - gap * 0.5;
+      const y3 = pts[2][1] - gap * 0.5;
+      const h3 = (xs[2] + xs[3]) / 2;
       const h2 = (h3 + xs[1]) / 2;
       const h1 = (xs[0] + h2) / 2;
-      const crest = (x0: number, x1: number, x: number, y: number) => {
-        const t = (x - x0) / (x1 - x0);
-        return y - bowOf(x0, x1) * 4 * t * (1 - t);
-      };
       solid.push(
-        `M${h1} 0V${crest(xs[0], h2, h1, y1)}`,
+        `M${h1} 0V${y1 - bowOf(xs[0], h2)}`,
         bar(xs[0], h2, y1),
         `M${xs[0]} ${y1}V${pts[0][1]}`,
-        `M${h2} ${y1}V${crest(h3, xs[1], h2, y2)}`,
+        `M${h2} ${y1}V${y2 - bowOf(h3, xs[1])}`,
         bar(h3, xs[1], y2),
         `M${xs[1]} ${y2}V${pts[1][1]}`,
-        `M${h3} ${y2}V${crest(xs[2], xs[3], h3, y3)}`,
+        `M${h3} ${y2}V${y3 - bowOf(xs[2], xs[3])}`,
         bar(xs[2], xs[3], y3),
         `M${xs[2]} ${y3}V${pts[2][1]}`,
       );
@@ -55,7 +50,7 @@ export function Wires() {
       const xs = pts.map((p) => p[0]);
       const a = (xs[0] + xs[1]) / 2;
       const b = (xs[2] + xs[3]) / 2;
-      const y1 = h * 0.14;
+      const y1 = h * 0.13;
       const ya = h * 0.3;
       const yb = h * 0.4;
       solid.push(

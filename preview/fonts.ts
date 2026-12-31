@@ -1,19 +1,9 @@
 import localFont from "next/font/local";
 
 export const hanken = localFont({ src: "./fonts/hanken.woff2", weight: "100 900", preload: false });
-export const schibsted = localFont({ src: "./fonts/schibsted.woff2", weight: "400 900", preload: false });
-export const instrument = localFont({ src: "./fonts/instrument-sans.woff2", weight: "400 700", preload: false });
-export const archivo = localFont({
-  src: "./fonts/archivo.woff2",
-  weight: "100 900",
-  preload: false,
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
-});
 export const funnel = localFont({ src: "./fonts/funnel.woff2", weight: "300 800", preload: false });
 export const familjen = localFont({ src: "./fonts/familjen.woff2", weight: "400 700", preload: false });
 export const host = localFont({ src: "./fonts/host.woff2", weight: "300 800", preload: false });
-export const bricolage = localFont({ src: "./fonts/bricolage.woff2", weight: "200 800", preload: false });
-export const mono = localFont({ src: "./fonts/geist-mono.woff2", weight: "100 900", preload: false, variable: "--mono" });
 export const fraunces = localFont({
   src: "./fonts/fraunces.woff2",
   weight: "100 900",
@@ -34,3 +24,21 @@ export const newsreader = localFont({
   preload: false,
   adjustFontFallback: "Times New Roman",
 });
+export const bodoni = localFont({
+  src: [
+    { path: "./fonts/bodoni.woff2", weight: "400 900", style: "normal" },
+    { path: "./fonts/bodoni-italic.woff2", weight: "400 900", style: "italic" },
+  ],
+  preload: false,
+  adjustFontFallback: "Times New Roman",
+});
+export const notoDisplay = localFont({
+  src: [
+    { path: "./fonts/noto-display.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/noto-display-italic.woff2", weight: "100 900", style: "italic" },
+  ],
+  preload: false,
+  adjustFontFallback: "Times New Roman",
+  declarations: [{ prop: "font-stretch", value: "62.5% 100%" }],
+});
+export const gloock = localFont({ src: "./fonts/gloock.woff2", weight: "400", preload: false, adjustFontFallback: "Times New Roman" });
