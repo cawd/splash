@@ -1,11 +1,11 @@
 import { Arrow } from "@/components/arrow";
 import { projects, soon } from "@/content";
-import { hanken } from "@/fonts";
+import { mona } from "@/fonts";
 import s from "./horizon.module.css";
 
 export default function Horizon() {
   return (
-    <div className={`${s.page} ${hanken.className}`}>
+    <div className={`${s.page} ${mona.className}`}>
       <header className={s.brand}>CAWD</header>
       <main className={s.main}>
         <div className={s.sky}>

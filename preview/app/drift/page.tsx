@@ -1,14 +1,16 @@
 import { Arrow } from "@/components/arrow";
 import { projects, soon } from "@/content";
-import { instrument, mono } from "@/fonts";
+import { instrument } from "@/fonts";
 import { Lines } from "./lines";
 import s from "./drift.module.css";
 
 export default function Drift() {
   return (
-    <div className={`${s.page} ${instrument.className} ${mono.variable}`}>
-      <Lines className={s.lines} />
+    <div className={`${s.page} ${instrument.className}`}>
       <header className={s.brand}>CAWD</header>
+      <div className={s.stage}>
+        <Lines className={s.lines} />
+      </div>
       <main className={s.main}>
         <h1 className={s.title}>
           Creativity <span>first.</span>

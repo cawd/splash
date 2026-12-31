@@ -21,33 +21,49 @@ export function Dots({ className }: { className?: string }) {
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      const target = w < 600 ? 13 : 18;
-      const cols = Math.max(2, Math.round(w / target));
+      const mobile = innerWidth <= 760;
+      const pitch = mobile ? 12 : 18;
+      const cols = Math.max(2, Math.round(w / pitch));
       const gap = w / cols;
-      const rows = Math.max(2, Math.floor(h / gap));
+      const rows = Math.max(2, Math.round(h / gap));
+      const rowGap = h / rows;
       const ox = gap / 2;
-      const oy = h - rows * gap + gap / 2;
-      const wide = innerWidth > 760 && w > h * 1.3;
-      const cx = wide ? w * 0.68 : w * 0.5;
-      const cy = h - (rows * gap) / 2;
-      const R = wide ? Math.min(h * 0.44, w * 0.22) : Math.min(w * 0.4, h * 0.44);
+      const oy = rowGap / 2;
+
+      // On wide screens the disc runs from the headline's left edge to the list's left edge.
+      let cells = Math.max(4, Math.min(rows - 2, Math.floor((w * 0.9) / gap)));
+      if ((cols - cells) % 2) cells -= 1;
+      let firstCol = (cols - cells) / 2;
+      const grid = canvas.closest("[data-grid]");
+      const title = grid?.querySelector("h1");
+      const nav = grid?.querySelector("nav");
+      if (!mobile && title && nav) {
+        const left = canvas.getBoundingClientRect().left;
+        firstCol = Math.round((title.getBoundingClientRect().left - left) / gap);
+        const end = Math.round((nav.getBoundingClientRect().left - left) / gap);
+        cells = Math.max(4, Math.min(rows, end - firstCol));
+      }
+      const R = (cells * gap) / 2;
+      const firstRow = Math.floor((rows - cells) / 2);
+      const cx = (firstCol + cells / 2) * gap;
+      const cy = (firstRow + cells / 2) * rowGap;
       const reach = gap * 6;
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const x = ox + c * gap;
-          const y = oy + r * gap;
-          const d = Math.hypot(x - cx, y - cy) / R;
-          // Soft-edged disc, lit from the upper left.
-          const inside = Math.min(1, Math.max(0, ((1 - d) * R) / gap + 0.5));
+          const y = oy + r * rowGap;
+          const d = Math.hypot(c + 0.5 - firstCol - cells / 2, r + 0.5 - firstRow - cells / 2) * gap;
+          const cover = Math.min(1, Math.max(0, (R - d) / gap + 0.5));
+          const inside = cover > 0.25;
+          // Shade the disc as if lit from the upper left.
           const light = Math.min(1, Math.max(0, 0.5 + ((x - cx) * 0.6 + (y - cy) * 0.8) / (R * 2)));
-          const base = gap * 0.075;
-          let rad = base + inside * gap * (0.1 + 0.3 * light);
+          let rad = inside ? gap * (0.19 + 0.28 * light) * (0.45 + 0.55 * cover) : gap * 0.08;
           if (power > 0.01) {
             const m = Math.hypot(x - sx, y - sy) / reach;
             if (m < 1) rad += (1 - m) * (1 - m) * gap * 0.22 * power;
           }
-          ctx.fillStyle = inside > 0.3 ? "#ed422d" : "#c4c4be";
+          ctx.fillStyle = inside ? "#ed422d" : "#c2c2bc";
           ctx.beginPath();
           ctx.arc(x, y, Math.min(rad, gap * 0.48), 0, Math.PI * 2);
           ctx.fill();

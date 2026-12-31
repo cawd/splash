@@ -6,7 +6,7 @@ import s from "./halftone.module.css";
 
 export default function Halftone() {
   return (
-    <div className={`${s.page} ${schibsted.className}`}>
+    <div className={`${s.page} ${schibsted.className}`} data-grid>
       <header className={s.brand}>CAWD</header>
       <main className={s.main}>
         <h1 className={s.title}>Creativity first.</h1>

@@ -26,7 +26,6 @@ export default function Folio() {
               </li>
             ))}
             <li className={s.soon}>
-              <span className={s.num} aria-hidden="true">{projects.length + 1}</span>
               <span className={s.name}>{soon}</span>
             </li>
           </ol>

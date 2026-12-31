@@ -1,8 +1,9 @@
 :global(body):has(.page) {
-  background: #ed422d;
+  background: #ee5c43;
 }
 
 .page {
+  --field: #ee5c43;
   --ink: #140c0a;
   --pad: clamp(20px, 3vw, 48px);
   min-height: 100dvh;
@@ -11,14 +12,14 @@
   justify-content: space-between;
   gap: 48px;
   padding: var(--pad);
-  background: #ed422d;
+  background: var(--field);
   color: var(--ink);
   overflow: hidden;
 }
 
 .page ::selection {
   background: var(--ink);
-  color: #ed422d;
+  color: var(--field);
 }
 
 .main {
@@ -29,7 +30,7 @@
 }
 
 .title {
-  font-size: clamp(36px, min(4.6vw, 8dvh), 76px);
+  font-size: clamp(36px, min(4.8vw, 8.4dvh), 80px);
   font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.04em;
@@ -41,8 +42,8 @@
 }
 
 .list {
-  width: clamp(240px, 24vw, 360px);
-  font-size: clamp(17px, 1.4vw, 21px);
+  width: clamp(260px, 26vw, 400px);
+  font-size: clamp(19px, 1.65vw, 25px);
   font-weight: 500;
   letter-spacing: -0.015em;
 }
@@ -51,28 +52,26 @@
   border-top: 1.5px solid var(--ink);
 }
 
-.list a,
-.soon {
+.list a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 50px;
-}
-
-.list a {
+  min-height: 2.6em;
   transition: padding 220ms cubic-bezier(0.2, 0.7, 0.2, 1), background 160ms, color 160ms;
 }
 
 .list a:hover,
 .list a:focus-visible {
   background: var(--ink);
-  color: #ed422d;
+  color: var(--field);
   padding-inline: 12px;
   outline-offset: 2px;
 }
 
 .soon {
-  color: rgb(20 12 10 / 66%);
+  padding-top: 1.15em;
+  color: #3b1610;
+  font-weight: 400;
 }
 
 .mark svg {
@@ -91,10 +90,7 @@
   font-family: inherit;
 }
 
-.wide {
-  font-stretch: 125%;
-}
-
+.wide,
 .narrow {
   font-stretch: 125%;
 }
@@ -109,20 +105,29 @@
 
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .page {
-    padding-top: 28px;
-    gap: 36px;
+    padding-top: 32px;
+    gap: clamp(32px, 6dvh, 56px);
   }
   .main {
+    flex: 1;
     flex-direction: column;
+    justify-content: space-between;
     align-items: stretch;
     gap: 32px;
+    padding-top: clamp(0px, 3dvh, 32px);
   }
   .title {
-    font-size: clamp(40px, min(13vw, 7dvh), 96px);
+    font-size: clamp(44px, min(15vw, 7.6dvh), 110px);
   }
   .list {
     width: 100%;
-    font-size: 19px;
+    font-size: 20px;
+  }
+  .list a {
+    min-height: clamp(46px, 7dvh, 62px);
+  }
+  .soon {
+    padding-top: 18px;
   }
   .mark .wide {
     display: none;
@@ -131,9 +136,20 @@
     display: block;
     max-height: 40dvh;
   }
-  .list a,
+}
+
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) and (max-height: 600px) {
+  .page {
+    gap: 24px;
+  }
+  .list a {
+    min-height: 38px;
+  }
   .soon {
-    min-height: 46px;
+    padding-top: 10px;
+  }
+  .mark svg {
+    max-height: 34dvh;
   }
 }
 
@@ -144,15 +160,13 @@
   }
 }
 
-@media (min-width: 761px) and (min-aspect-ratio: 1/1) and (max-height: 600px) {
-  .list a,
-  .soon {
-    min-height: 38px;
-  }
+@media (max-width: 760px) and (max-height: 720px) {
   .page {
-    gap: 24px;
+    gap: 28px;
+    padding-top: 24px;
   }
-  .mark svg {
-    max-height: 34dvh;
+  .main {
+    gap: 24px;
+    padding-top: 0;
   }
 }

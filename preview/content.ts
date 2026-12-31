@@ -6,7 +6,7 @@ export const projects = [
 
 export const soon = "Coming soon";
 
-export type Dock = "bottom" | "top" | "bottom-left" | "bottom-right" | "top-right" | "below-top" | "middle-right";
+export type Dock = "bottom" | "top" | "bottom-left" | "top-right" | "below-top" | "middle-right" | "below-brand" | "beside-title";
 
 export const variations: {
   slug: string;
@@ -19,10 +19,10 @@ export const variations: {
   {
     slug: "horizon",
     name: "Horizon",
-    summary: "A single line and a rising sun.",
-    background: "#f7f7f5",
-    dock: "bottom",
-    mobileDock: "bottom",
+    summary: "A broad vermilion arc rising over a ruled row of projects.",
+    background: "#f7f6f2",
+    dock: "top-right",
+    mobileDock: "below-brand",
   },
   {
     slug: "folio",
@@ -36,22 +36,22 @@ export const variations: {
     slug: "signal",
     name: "Signal",
     summary: "A full vermilion field and an oversized wordmark.",
-    background: "#ed422d",
+    background: "#ee5c43",
     dock: "top",
-    mobileDock: "middle-right",
+    mobileDock: "beside-title",
   },
   {
     slug: "drift",
     name: "Drift",
     summary: "Fine moving lines on charcoal.",
     background: "#121211",
-    dock: "bottom-right",
+    dock: "top",
     mobileDock: "top-right",
   },
   {
     slug: "halftone",
     name: "Halftone",
-    summary: "Small, even type above a responsive field of dots.",
+    summary: "A crisp Swiss grid above a responsive field of dots.",
     background: "#ffffff",
     dock: "bottom-left",
     mobileDock: "top-right",

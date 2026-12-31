@@ -20,11 +20,12 @@ export function Lines({ className }: { className?: string }) {
 
     const draw = (t: number) => {
       ctx.clearRect(0, 0, w, h);
-      const portrait = w / h < 1;
-      const cx = portrait ? w * 0.5 : w * 0.68;
-      const cy = portrait ? h * 0.3 : h * 0.47;
-      const radius = portrait ? Math.min(w * 0.4, h * 0.19) : Math.min(w * 0.23, h * 0.37);
-      const count = portrait ? 30 : 40;
+      const portrait = innerWidth / innerHeight < 1;
+      const radius = portrait ? Math.min(w * 0.45, h * 0.52) : Math.min(w * 0.32, h * 0.52);
+      const cx = portrait ? w * 0.5 : Math.max(w * 0.74, w * 0.4 + radius);
+      // Keep the lower edge of the ring clear of the links on wide screens.
+      const cy = portrait ? h * 0.5 : Math.min(h * 0.38, h - 130 - radius * 0.92);
+      const count = portrait ? 28 : 38;
       const steps = 180;
 
       for (let i = 0; i < count; i++) {
@@ -46,8 +47,8 @@ export function Lines({ className }: { className?: string }) {
         }
         ctx.closePath();
         const hot = i === count - 1;
-        ctx.strokeStyle = hot ? "#f0533c" : `rgba(236, 232, 224, ${0.1 + 0.42 * u})`;
-        ctx.lineWidth = hot ? 1.75 : 1;
+        ctx.strokeStyle = hot ? "#f0533c" : `rgba(236, 232, 224, ${0.22 + 0.36 * u})`;
+        ctx.lineWidth = hot ? 2 : 1;
         ctx.stroke();
       }
     };
