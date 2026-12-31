@@ -293,5 +293,5 @@ const echo: Scene = {
   ...faces(echoPlace, 0.6),
 };
 
-export const scenes = { mirror, cutout, orb, cast, echo };
+export const scenes = { cutout, orb, mirror, cast, echo };
 export type SceneName = keyof typeof scenes;

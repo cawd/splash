@@ -18,13 +18,6 @@ export type Variation = {
 
 export const variations: Variation[] = [
   {
-    slug: "mirror",
-    name: "Mirror",
-    summary: "The wordmark stands on a waterline above a dithered reflection.",
-    background: "#7cc4e8",
-    dock: "top",
-  },
-  {
     slug: "cutout",
     name: "Cutout",
     summary: "The wordmark reverses as it crosses a hard diagonal edge.",
@@ -36,6 +29,13 @@ export const variations: Variation[] = [
     name: "Orb",
     summary: "A sphere shaded in dots sits behind the wordmark.",
     background: "#f4c430",
+    dock: "top",
+  },
+  {
+    slug: "mirror",
+    name: "Mirror",
+    summary: "The wordmark stands on a waterline above a dithered reflection.",
+    background: "#7cc4e8",
     dock: "top",
   },
   {
