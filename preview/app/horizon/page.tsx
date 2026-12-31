@@ -1,0 +1,33 @@
+import { Arrow } from "@/components/arrow";
+import { projects, soon } from "@/content";
+import { hanken } from "@/fonts";
+import s from "./horizon.module.css";
+
+export default function Horizon() {
+  return (
+    <div className={`${s.page} ${hanken.className}`}>
+      <header className={s.brand}>CAWD</header>
+      <main className={s.main}>
+        <div className={s.sky}>
+          <h1 className={s.title}>Creativity first.</h1>
+          <div className={s.rise} aria-hidden="true">
+            <div className={s.sun} />
+          </div>
+        </div>
+        <nav className={s.ground} aria-label="Projects">
+          <ul className={s.list}>
+            {projects.map((p) => (
+              <li key={p.repo}>
+                <a href={p.href}>
+                  {p.name}
+                  <Arrow className={s.arrow} />
+                </a>
+              </li>
+            ))}
+            <li className={s.soon}>{soon}</li>
+          </ul>
+        </nav>
+      </main>
+    </div>
+  );
+}

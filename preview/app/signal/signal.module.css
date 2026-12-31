@@ -1,0 +1,158 @@
+:global(body):has(.page) {
+  background: #ed422d;
+}
+
+.page {
+  --ink: #140c0a;
+  --pad: clamp(20px, 3vw, 48px);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: var(--pad);
+  background: #ed422d;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.page ::selection {
+  background: var(--ink);
+  color: #ed422d;
+}
+
+.main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.title {
+  font-size: clamp(36px, min(4.6vw, 8dvh), 76px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  margin-top: -0.08em;
+}
+
+.title span {
+  display: block;
+}
+
+.list {
+  width: clamp(240px, 24vw, 360px);
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.list li {
+  border-top: 1.5px solid var(--ink);
+}
+
+.list a,
+.soon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px;
+}
+
+.list a {
+  transition: padding 220ms cubic-bezier(0.2, 0.7, 0.2, 1), background 160ms, color 160ms;
+}
+
+.list a:hover,
+.list a:focus-visible {
+  background: var(--ink);
+  color: #ed422d;
+  padding-inline: 12px;
+  outline-offset: 2px;
+}
+
+.soon {
+  color: rgb(20 12 10 / 66%);
+}
+
+.mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 46dvh;
+  overflow: visible;
+  fill: currentColor;
+  animation: up 1000ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mark text {
+  font-size: 1000px;
+  font-weight: 800;
+  font-family: inherit;
+}
+
+.wide {
+  font-stretch: 125%;
+}
+
+.narrow {
+  font-stretch: 125%;
+}
+
+.second {
+  font-stretch: 106%;
+}
+
+.mark .narrow {
+  display: none;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .page {
+    padding-top: 28px;
+    gap: 36px;
+  }
+  .main {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+  .title {
+    font-size: clamp(40px, min(13vw, 7dvh), 96px);
+  }
+  .list {
+    width: 100%;
+    font-size: 19px;
+  }
+  .mark .wide {
+    display: none;
+  }
+  .mark .narrow {
+    display: block;
+    max-height: 40dvh;
+  }
+  .list a,
+  .soon {
+    min-height: 46px;
+  }
+}
+
+@keyframes up {
+  from {
+    transform: translateY(18%);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) and (max-height: 600px) {
+  .list a,
+  .soon {
+    min-height: 38px;
+  }
+  .page {
+    gap: 24px;
+  }
+  .mark svg {
+    max-height: 34dvh;
+  }
+}

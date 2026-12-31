@@ -1,0 +1,20 @@
+import localFont from "next/font/local";
+
+export const hanken = localFont({ src: "./fonts/hanken.woff2", weight: "100 900", preload: false });
+export const schibsted = localFont({ src: "./fonts/schibsted.woff2", weight: "400 900", preload: false });
+export const instrument = localFont({ src: "./fonts/instrument-sans.woff2", weight: "400 700", preload: false });
+export const mono = localFont({ src: "./fonts/geist-mono.woff2", weight: "100 900", preload: false, variable: "--mono" });
+export const archivo = localFont({
+  src: "./fonts/archivo.woff2",
+  weight: "100 900",
+  preload: false,
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+});
+export const newsreader = localFont({
+  src: [
+    { path: "./fonts/newsreader.woff2", weight: "200 800", style: "normal" },
+    { path: "./fonts/newsreader-italic.woff2", weight: "200 800", style: "italic" },
+  ],
+  preload: false,
+  adjustFontFallback: "Times New Roman",
+});

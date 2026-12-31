@@ -29,3 +29,16 @@ The TypeScript 7 CLI runs the type check. TypeScript 6 provides the compiler API
 - [page.tsx](src/app/page.tsx) contains the project names and GitHub repository paths. “Coming soon” is plain text.
 - [globals.css](src/app/globals.css) draws the `#ED422D` circle over the original [paper and ink](src/app/sweep.webp). The circle and heading share the same position and radius through `--dot`. The heading turns white inside the circle, which stays centered at 71% across and 35% down and never exceeds 226px in diameter.
 - [layout.tsx](src/app/layout.tsx) loads the [DM Sans font](public/dm-sans-license.txt) and sets the page metadata. The browser icons, Apple touch icon, and social preview live alongside it in `src/app`.
+
+## Landing variations preview
+
+[preview/](preview) is a separate static Next.js app with five alternative homepage designs. The root route shows all five, and each design has its own route. Every page is marked `noindex`.
+
+```sh
+npm run preview:dev
+npm run preview:build
+```
+
+Press `1`–`5` or the arrow keys to switch designs, `H` to hide the switcher, and `Esc` to return to the overview. Add `?clean` to any route to omit the switcher. Content and the list of designs live in [preview/content.ts](preview/content.ts).
+
+`npm run preview:deploy` publishes the build to the `cawd-landing-variations` Cloudflare Worker at `new-landing.parkersmith.io`, as configured in [preview/wrangler.jsonc](preview/wrangler.jsonc).
