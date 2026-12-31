@@ -348,29 +348,33 @@ function digits(s: Scene, host: HTMLElement, still: boolean): Riff {
   });
 }
 
-// 2. The shadow around the pointer turns into ASCII, denser and brighter at the center.
+// 2. The shadow close around the pointer turns into small ASCII characters.
 function ascii(s: Scene, host: HTMLElement, still: boolean): Riff {
   const set = ".:-=+*#%@";
   const { pal } = s.g;
-  const size = clamp(s.H / 16, 9, 16);
-  const [cw, ch] = [size * 0.66, size];
-  const tones = ramp(mix(pal.accent, pal.mute, 0.3), pal.ink, 6);
+  // Whole pixels keep the small characters crisp.
+  const size = Math.round(clamp(s.H / 27, 6, 10));
+  const [cw, ch] = [Math.max(4, Math.round(size * 0.64)), size];
+  const tones = ramp(mix(pal.accent, pal.mute, 0.5), pal.ink, 6);
   const a = new Atlas(set, tones, size * s.dpr);
-  const shown = (f: Field, k: number) => f.level[k] > 0.1 + f.noise[k] * 0.4;
+  const shown = (f: Field, k: number) => f.level[k] > 0.08 + f.noise[k] * 0.25;
   return field(s, host, still, {
-    cw, ch, R: clamp(s.H * 0.62, 72, 160), core: 0.3, cast: s.reach * 0.45, fade: 0.45, cool: 0.4, inside: false,
+    cw, ch, R: clamp(s.H * 0.36, 46, 92), core: 0.45, fade: 0.18, cool: 0.2, rate: 22, inside: false,
     fill: (x, y) => {
       const v = s.sample(x, y, cw, ch);
       return v >= 0.05 ? v : 0;
     },
     paint(ctx, f) {
-      cover(ctx, f, pal.bg, (k) => (shown(f, k) ? 1 : 0));
+      ctx.fillStyle = pal.bg;
+      ctx.beginPath();
+      for (const k of f.lit) if (shown(f, k)) ctx.rect(f.x(k), f.y(k), f.cw, f.ch);
+      ctx.fill();
       for (const k of f.lit) {
         if (!shown(f, k)) continue;
         const [v, l, h] = [f.val[k], f.level[k], f.heat[k]];
         const j = (hash(k, f.gen[k]) - 0.5) * (1.5 + h * 5);
-        const i = clamp(Math.round(1 + v * 5 + l * 2.5 + j), 0, set.length - 1);
-        ctx.globalAlpha = Math.min(1, 0.5 + 0.5 * v + 0.2 * l);
+        const i = clamp(Math.round(1.5 + v * 5 + l * 2.5 + j), 0, set.length - 1);
+        ctx.globalAlpha = Math.min(1, 0.65 + 0.4 * v + 0.2 * l);
         a.draw(ctx, i, Math.round(clamp(l * 0.85 + h * 0.3) * 5), f.cx(k), f.cy(k));
       }
     },
