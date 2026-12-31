@@ -23,3 +23,18 @@ export const mona = localFont({
   preload: false,
   declarations: [{ prop: "font-stretch", value: "75% 125%" }],
 });
+export const funnel = localFont({ src: "./fonts/funnel.woff2", weight: "300 800", preload: false });
+export const fraunces = localFont({
+  src: "./fonts/fraunces.woff2",
+  weight: "100 900",
+  preload: false,
+  adjustFontFallback: "Times New Roman",
+});
+export const instrumentSerif = localFont({
+  src: [
+    { path: "./fonts/instrument-serif.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" },
+  ],
+  preload: false,
+  adjustFontFallback: "Times New Roman",
+});

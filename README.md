@@ -32,7 +32,7 @@ The TypeScript 7 CLI runs the type check. TypeScript 6 provides the compiler API
 
 ## Landing variations preview
 
-[preview/](preview) is a separate static Next.js app with five alternative homepage designs. The root route shows all five, and each design has its own route. Every page is marked `noindex`.
+[preview/](preview) is a separate static Next.js app with nine alternative homepage designs. The root route shows all nine, and each design has its own route. Every page is marked `noindex`.
 
 ```sh
 npm run preview:dev

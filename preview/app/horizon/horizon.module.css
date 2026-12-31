@@ -7,8 +7,8 @@
   --mute: #67665f;
   --line: #d6d4cc;
   --red: #ec4029;
-  --sun: min(72vw, 116dvh);
-  --show: 0.3;
+  --arc: min(74vw, 120dvh);
+  --rise: 0.31;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -60,27 +60,27 @@
 .rise {
   align-self: stretch;
   position: relative;
-  height: calc(var(--sun) * (var(--show) + 0.04));
-  margin-top: calc(var(--sun) * -0.04);
+  height: calc(var(--arc) * (var(--rise) + 0.04));
+  margin-top: calc(var(--arc) * -0.04);
   overflow: hidden;
   pointer-events: none;
 }
 
 .sun {
   position: absolute;
-  top: calc(var(--sun) * 0.04);
+  top: calc(var(--arc) * 0.04);
   left: 50%;
-  width: var(--sun);
-  height: var(--sun);
-  margin-left: calc(var(--sun) / -2);
-  border-radius: 50%;
-  background: var(--red);
+  width: var(--arc);
+  height: calc(var(--arc) * var(--rise));
+  margin-left: calc(var(--arc) / -2);
+  overflow: visible;
+  fill: var(--red);
   animation: rise 1300ms cubic-bezier(0.16, 1, 0.3, 1) both;
   transition: translate 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .main:has(a:hover, a:focus-visible) .sun {
-  translate: 0 -3%;
+  translate: 0 -9%;
 }
 
 .list {
@@ -137,8 +137,8 @@
 
 @media (max-width: 760px) {
   .page {
-    --sun: min(94vw, 46dvh);
-    --show: 0.36;
+    --arc: min(94vw, 56dvh);
+    --rise: 0.5;
   }
   .brand {
     font-size: 17px;
@@ -146,8 +146,9 @@
   }
   .title {
     max-width: 5.4em;
-    padding-block: 28px;
-    font-size: clamp(44px, min(16.5vw, 8.6dvh), 96px);
+    margin-bottom: 0;
+    padding-block: 28px clamp(28px, 7dvh, 64px);
+    font-size: clamp(44px, min(18vw, 9.4dvh), 100px);
     font-stretch: 104%;
     line-height: 0.98;
   }
@@ -161,7 +162,7 @@
   }
   .list a,
   .soon {
-    min-height: clamp(48px, 7.4dvh, 66px);
+    min-height: clamp(48px, 8dvh, 72px);
     padding-inline: 22px;
   }
 }
@@ -185,7 +186,7 @@
 
 @keyframes rise {
   from {
-    transform: translateY(36%);
+    transform: translateY(100%);
   }
 }
 
@@ -197,8 +198,8 @@
 
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
   .page {
-    --sun: 90vw;
-    --show: 0.36;
+    --arc: 90vw;
+    --rise: 0.4;
   }
   .title {
     max-width: 5.4em;

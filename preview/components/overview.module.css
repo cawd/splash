@@ -130,7 +130,7 @@
   color: #6b6b67;
 }
 
-.grid[data-mode="mobile"] .keys {
+.grid .keys {
   grid-column: 1 / -1;
   justify-self: start;
 }

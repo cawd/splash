@@ -6,7 +6,7 @@ export const projects = [
 
 export const soon = "Coming soon";
 
-export type Dock = "bottom" | "top" | "bottom-left" | "top-right" | "below-top" | "middle-right" | "below-brand" | "beside-title";
+export type Dock = "bottom" | "top" | "bottom-left" | "top-right" | "below-top" | "middle-right" | "below-brand" | "beside-title" | "under-title";
 
 export const variations: {
   slug: string;
@@ -19,7 +19,7 @@ export const variations: {
   {
     slug: "horizon",
     name: "Horizon",
-    summary: "A broad vermilion arc rising over a ruled row of projects.",
+    summary: "A broad vermilion hill rising over a ruled row of projects.",
     background: "#f7f6f2",
     dock: "top-right",
     mobileDock: "below-brand",
@@ -55,5 +55,37 @@ export const variations: {
     background: "#ffffff",
     dock: "bottom-left",
     mobileDock: "top-right",
+  },
+  {
+    slug: "branch",
+    name: "Branch",
+    summary: "One line leaves the headline and forks into the projects.",
+    background: "#10382a",
+    dock: "top-right",
+    mobileDock: "below-top",
+  },
+  {
+    slug: "steps",
+    name: "Steps",
+    summary: "The projects form a staircase under the headline.",
+    background: "#ffd23f",
+    dock: "top",
+    mobileDock: "below-top",
+  },
+  {
+    slug: "tabs",
+    name: "Tabs",
+    summary: "Layered folder tabs in a soft serif.",
+    background: "#f1ece2",
+    dock: "top-right",
+    mobileDock: "below-top",
+  },
+  {
+    slug: "thread",
+    name: "Thread",
+    summary: "A single winding line that carries the projects.",
+    background: "#e9e5f6",
+    dock: "top-right",
+    mobileDock: "under-title",
   },
 ];

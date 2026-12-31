@@ -47,7 +47,7 @@ export function Overview() {
       <header className={s.head}>
         <div>
           <h1>CAWD landing variations</h1>
-          <p>Five directions for cawd.dev. Open one to explore it full screen.</p>
+          <p>{variations.length} directions for cawd.dev. Open one to explore it full screen.</p>
         </div>
         <div className={s.toggle} role="group" aria-label="Preview size">
           {(Object.keys(sizes) as Mode[]).map((m) => (
@@ -74,7 +74,7 @@ export function Overview() {
           <li className={s.keys}>
             <h2>Keyboard</h2>
             <dl>
-              <div><dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd>Open a variation</dd></div>
+              <div><dt><kbd>1</kbd>–<kbd>{variations.length}</kbd></dt><dd>Open a variation</dd></div>
               <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next</dd></div>
               <div><dt><kbd>H</kbd></dt><dd>Hide or show the switcher</dd></div>
               <div><dt><kbd>Esc</kbd></dt><dd>Back to this overview</dd></div>

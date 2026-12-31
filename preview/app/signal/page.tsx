@@ -28,9 +28,8 @@ export default function Signal() {
         <svg className={s.wide} viewBox="55 -699 3795 711" aria-hidden="true">
           <text x="0" y="0" dx="0 12 0 -47">CAWD</text>
         </svg>
-        <svg className={s.narrow} viewBox="0 -699 1788 1462" aria-hidden="true">
-          <text x="-55" y="0">CA</text>
-          <text x="-8" y="763" className={s.second} textLength="1828" lengthAdjust="spacingAndGlyphs">WD</text>
+        <svg className={s.narrow} viewBox="31 -703 2126 719" preserveAspectRatio="none" aria-hidden="true">
+          <text x="0" y="0">CAWD</text>
         </svg>
       </div>
     </div>

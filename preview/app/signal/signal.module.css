@@ -69,9 +69,11 @@
 }
 
 .soon {
-  padding-top: 1.15em;
+  padding-top: 1.5em;
   color: #3b1610;
-  font-weight: 400;
+  font-size: 0.75em;
+  font-weight: 350;
+  letter-spacing: 0;
 }
 
 .mark svg {
@@ -90,13 +92,12 @@
   font-family: inherit;
 }
 
-.wide,
-.narrow {
+.wide {
   font-stretch: 125%;
 }
 
-.second {
-  font-stretch: 106%;
+.narrow {
+  font-stretch: 62%;
 }
 
 .mark .narrow {
@@ -117,24 +118,25 @@
     padding-top: clamp(0px, 3dvh, 32px);
   }
   .title {
-    font-size: clamp(44px, min(15vw, 7.6dvh), 110px);
+    font-size: clamp(44px, min(17vw, 8.6dvh), 120px);
   }
   .list {
     width: 100%;
-    font-size: 20px;
+    font-size: 22px;
   }
   .list a {
-    min-height: clamp(46px, 7dvh, 62px);
+    min-height: clamp(46px, 7.6dvh, 68px);
   }
   .soon {
-    padding-top: 18px;
+    padding-top: 20px;
+    font-size: 16px;
   }
   .mark .wide {
     display: none;
   }
   .mark .narrow {
     display: block;
-    max-height: 40dvh;
+    height: min(44vw, 24dvh);
   }
 }
 

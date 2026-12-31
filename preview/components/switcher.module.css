@@ -20,6 +20,9 @@
 }
 
 @media (max-width: 760px) {
+  .item {
+    width: 28px;
+  }
   .dock[data-mobile-dock="below-top"] {
     inset: 96px 12px auto auto;
   }
@@ -27,7 +30,10 @@
     inset: 12px 12px auto auto;
   }
   .dock[data-mobile-dock="beside-title"] {
-    inset: calc(32px + min(3dvh, 32px) + 2.2 * clamp(44px, min(15vw, 7.6dvh), 110px)) 12px auto auto;
+    inset: calc(32px + min(3dvh, 32px) + 2.2 * clamp(44px, min(17vw, 8.6dvh), 120px)) 12px auto auto;
+  }
+  .dock[data-mobile-dock="under-title"] {
+    inset: auto 12px calc(32px + 4 * clamp(72px, 12.5dvh, 140px) + 16px) auto;
   }
   .dock[data-mobile-dock="below-brand"] {
     inset: 72px 0 auto 0;

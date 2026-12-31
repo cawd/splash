@@ -11,7 +11,9 @@ export default function Horizon() {
         <div className={s.sky}>
           <h1 className={s.title}>Creativity first.</h1>
           <div className={s.rise} aria-hidden="true">
-            <div className={s.sun} />
+            <svg className={s.sun} viewBox="0 0 1000 320" preserveAspectRatio="none">
+              <path d="M0 320C230 300 400 20 660 0C850 -14 975 120 1000 320V420H0Z" />
+            </svg>
           </div>
         </div>
         <nav className={s.ground} aria-label="Projects">
