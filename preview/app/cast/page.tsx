@@ -14,8 +14,8 @@ export default function Page() {
       <main className={s.main}>
         <Title />
         <div className={s.side}>
-          <PickerSlot className={s.pick} />
           <Links />
+          <PickerSlot className={s.pick} />
         </div>
       </main>
     </Stage>

@@ -11,7 +11,7 @@ export default function Page() {
   return (
     <Stage name="cutout" initial={colorOf("cutout")} className={`${s.page} ${archivo.className}`}>
       <main className={s.main}>
-        <Title />
+        <Title className={s.title} boxed />
         <div className={s.foot}>
           <Links className={s.links} />
           <PickerSlot className={s.pick} />

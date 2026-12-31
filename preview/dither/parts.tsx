@@ -1,9 +1,9 @@
 import { projects, soon } from "@/content";
 import s from "./parts.module.css";
 
-export function Title({ className }: { className?: string }) {
+export function Title({ className, boxed }: { className?: string; boxed?: boolean }) {
   return (
-    <h1 className={`${s.title} ${className ?? ""}`}>
+    <h1 className={`${s.title} ${className ?? ""}`} data-box={boxed ? "title" : undefined}>
       Creativity <span>first.</span>
     </h1>
   );

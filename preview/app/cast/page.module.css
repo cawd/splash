@@ -16,12 +16,9 @@
 
 .side {
   display: grid;
-  gap: 28px;
-  justify-items: end;
-}
-
-.page .pick {
-  margin-right: 4px;
+  gap: 12px;
+  justify-items: start;
+  padding-bottom: 4px;
 }
 
 .mark {
@@ -32,11 +29,15 @@
   .page {
     gap: 24px;
     padding-top: 28px;
-    padding-bottom: 26px;
   }
 
   .main, .side {
     display: contents;
+  }
+
+  .page .pick {
+    margin-top: -12px;
+    align-self: flex-start;
   }
 
   .mark {
@@ -44,12 +45,5 @@
     min-height: 180px;
     height: auto;
     order: 2;
-    margin-top: 12px;
-  }
-
-  .page .pick {
-    order: 3;
-    align-self: flex-start;
-    margin: 0;
   }
 }

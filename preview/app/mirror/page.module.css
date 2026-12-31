@@ -1,7 +1,7 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 40px;
   padding: var(--pad);
 }
 
@@ -43,6 +43,8 @@
 
   .mark {
     min-height: 240px;
+    max-height: 80vw;
+    margin-block: auto;
   }
 
   .page .links ul {

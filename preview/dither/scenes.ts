@@ -18,7 +18,7 @@ function measure(g: Grid, box: Box = g.boxes.mark, align?: Align, m = markFor(g)
 }
 
 // Solid letter faces with a clear margin cut out of the dots behind them.
-function faces(place: (g: Grid) => { box?: Box; align?: Align; m?: Mark } = () => ({}), scale = 1): Pick<Scene, "solid" | "clear"> {
+function faces(place: (g: Grid) => { box?: Box; align?: Align; m?: Mark }, scale = 1): Pick<Scene, "solid" | "clear"> {
   return {
     clear(ctx, g, gap) {
       const { box, align, m } = place(g);
@@ -32,73 +32,39 @@ function faces(place: (g: Grid) => { box?: Box; align?: Align; m?: Mark } = () =
   };
 }
 
-// Letters that start solid and open into dots along a diagonal, keeping a firm edge.
-const tall: Mark = { lines: ["CAWD"], stretch: "semi-expanded", weight: 900, track: -0.02 };
-const dStack: Mark = { lines: ["CA", "WD"], stretch: "semi-expanded", weight: 900, track: -0.02, lead: 0.1 };
-const dMark = (g: Grid) => (g.narrow ? dStack : tall);
-// k = base + wu * u + wv * v across the wordmark's box.
-const dAxis = (g: Grid) => (g.narrow ? [0.45, 0.65, 0] : [0.85, -0.3, 0.3]);
-const dStart = 0.28;
-const dissolve: Scene = {
-  cell: 3,
-  narrowCell: 2,
-  colors: ["ink", "accent"],
-  paint(g) {
-    const draw = (ctx: CanvasRenderingContext2D) => mark(g, ctx, g.boxes.mark, undefined, dMark(g));
-    const { mask, box } = measure(g, g.boxes.mark, undefined, dMark(g));
-    const core = g.mask(draw, g.narrow ? 3.5 : 6);
-    const [wu, wv, base] = dAxis(g);
-    g.each((x, y, i, t) => {
-      if (mask[i] <= 0.5) return 0;
-      const k = base + (wu * (x - box.x)) / box.w + (wv * (y - box.y)) / box.h;
-      if (k < dStart - 0.04) return 0;
-      const s = smooth(dStart, 1.0, k);
-      const rim = 1 - smooth(0.5, 0.8, core[i]);
-      const v = 1 - s * 0.62 * (1 - rim * 0.75);
-      return t < v ? 1 : 2;
-    });
-  },
-  solid(ctx, g) {
-    // Redraw the fully solid region with smooth edges.
-    const { box } = measure(g, g.boxes.mark, undefined, dMark(g));
-    const [wu, wv, base] = dAxis(g);
-    const at = (v: number) => box.x + ((dStart - base - wv * v) / wu) * box.w;
-    ctx.beginPath();
-    ctx.moveTo(-g.w * 4, box.y - box.h);
-    ctx.lineTo(at(-1), box.y - box.h);
-    ctx.lineTo(at(2), box.y + 2 * box.h);
-    ctx.lineTo(-g.w * 4, box.y + 2 * box.h);
-    ctx.clip();
-    ctx.fillStyle = g.pal.ink;
-    mark(g, ctx, g.boxes.mark, undefined, dMark(g));
-  },
-};
-
 // Solid letters throwing a long dithered shadow that ends on the margin.
-const castMark = (g: Grid): Mark => (g.narrow ? { ...stack, lead: 0.16 } : wide);
+const castMark = (g: Grid): Mark => (g.narrow ? { ...stack, lead: 0.2 } : wide);
 const castLen = (g: Grid) => (g.narrow ? g.boxes.mark.w * 0.1 : Math.min(g.boxes.mark.h * 0.36, g.boxes.mark.w * 0.1));
 const castBox = (g: Grid): Box => {
   const b = g.boxes.mark;
   const d = castLen(g) * 0.85;
   return { x: b.x, y: b.y, w: b.w - d, h: b.h - d };
 };
-const castAlign = (g: Grid) => ({ y: g.narrow ? 1 : 0 });
+const castAlign = (g: Grid) => ({ y: g.narrow ? 0.6 : 0 });
 const cast: Scene = {
   cell: 3,
   narrowCell: 2,
   colors: ["accent"],
   paint(g) {
-    const { mask } = measure(g, castBox(g), castAlign(g), castMark(g));
+    const { mask, box } = measure(g, castBox(g), castAlign(g), castMark(g));
     const len = castLen(g) / g.cell;
+    const split = Math.round((box.y + box.h / 2) / g.cell);
     const dist = new Float32Array(mask.length).fill(1e9);
+    const upper = new Uint8Array(mask.length);
     for (let cy = 0; cy < g.rows; cy++)
       for (let cx = 0; cx < g.cols; cx++) {
         const i = cy * g.cols + cx;
-        if (mask[i] > 0.5) dist[i] = 0;
-        else if (cx > 0 && cy > 0) dist[i] = dist[i - g.cols - 1] + 1;
+        if (mask[i] > 0.5) {
+          dist[i] = 0;
+          upper[i] = g.narrow && cy < split ? 1 : 0;
+        } else if (cx > 0 && cy > 0) {
+          dist[i] = dist[i - g.cols - 1] + 1;
+          upper[i] = dist[i - g.cols - 1] < 1e9 ? upper[i - g.cols - 1] : 0;
+        }
       }
     g.each((x, y, i, t) => {
-      const d = dist[i] / len;
+      // The upper row on mobile casts a shorter shadow so the rows stay apart.
+      const d = dist[i] / (upper[i] ? len * 0.55 : len);
       return d < 1 && t < 1 - d ? 1 : 0;
     });
   },
@@ -106,15 +72,37 @@ const cast: Scene = {
 };
 
 // A lit sphere rendered in diffused dots, behind solid letters.
+function orbPlace(g: Grid) {
+  const b = g.boxes.mark;
+  const m: Mark = g.narrow ? { lines: ["CAWD"], stretch: "condensed", weight: 900, track: 0 } : wide;
+  if (!g.narrow) return { box: b, align: { x: 0, y: 1 }, m };
+  const ink = measure(g, b, undefined, m).box;
+  const group = ink.h + Math.min(ink.w * 0.68, b.h) - ink.h * 0.3;
+  const box = { ...b, h: b.h - Math.max(0, b.h - group) * 0.4 };
+  return { box, align: { x: 0.5, y: 1 }, m };
+}
 const orb: Scene = {
   cell: 3,
   narrowCell: 2,
   colors: ["accent"],
   paint(g) {
+    const { box, align, m } = orbPlace(g);
+    const { mask, box: ink } = measure(g, box, align, m);
     const b = g.boxes.orb;
-    const r = Math.min(b.w, b.h) / 2;
-    const ox = b.x + b.w - r;
-    const oy = b.y + r;
+    // Find the W from the ink runs just below the cap line: C, A, three for W, D.
+    const row = Math.round((ink.y + ink.h * 0.12) / g.cell);
+    const runs: number[][] = [];
+    for (let col = 0; col < g.cols; col++) {
+      if (g.at(mask, col, row) <= 0.5) continue;
+      if (g.at(mask, col - 1, row) > 0.5) runs[runs.length - 1][1] = (col + 1) * g.cell;
+      else runs.push([col * g.cell, (col + 1) * g.cell]);
+    }
+    const wMid = runs.length === 6 ? (runs[2][0] + runs[4][1]) / 2 : ink.x + ink.w * 0.6;
+    const bottom = ink.y + ink.h * (g.narrow ? 0.3 : 0.4);
+    const r = Math.min(g.narrow ? ink.w * 0.34 : Math.min(b.w / 2, ink.w * 0.21), (bottom - b.y) / 2);
+    // Sit squarely behind the W on desktop, and behind the W and D on mobile.
+    const ox = g.narrow ? ink.x + ink.w * 0.97 - r : wMid;
+    const oy = bottom - r;
     const f = new Float32Array(g.cols * g.rows);
     g.each((x, y, i) => {
       const nx = (x - ox) / r;
@@ -129,64 +117,77 @@ const orb: Scene = {
     const d = diffuse(f, g.cols, g.rows);
     g.each((x, y, i) => (Math.hypot(x - ox, y - oy) < r ? d[i] : 0));
   },
-  ...faces((g) => ({ align: { x: g.narrow ? 0.5 : 0 } })),
+  ...faces(orbPlace),
 };
 
 // Letters cross a diagonal seam and reverse on the solid side.
 // The seam is crisp through the letters and opens into dots beyond them.
+const cutMark: Mark = { ...stack, lead: 0.16 };
 function cut(g: Grid) {
   const p = g.boxes.panel;
-  const align = g.narrow ? { x: 0.5, y: 1 } : { x: 1, y: 1 };
-  const box = measure(g, p, align, stack).box;
-  // (nx, ny) points across the seam into the solid side.
-  let [nx, ny] = g.narrow ? [0.6, -0.8] : [0.62, 0.785];
-  const cx = box.x + box.w * (g.narrow ? 0.5 : 0.5);
+  const align = g.narrow ? { x: 0.5, y: 1 } : { x: 1, y: 0.75 };
+  const { mask, box } = measure(g, p, align, cutMark);
+  // (nx, ny) points across the seam into the solid side. This route crosses
+  // the C and D and passes between the A and W.
+  const [nx, ny] = g.narrow ? [0.6, -0.8] : [0.65, -0.76];
+  const cx = box.x + box.w * 0.5;
   const cy = box.y + box.h * 0.5;
-  // Keep the solid side clear of the text beside or below the panel.
-  const nav = g.boxes.nav;
-  const keep = g.narrow ? { x: g.w + 60, y: p.y + p.h } : { x: nav.x + nav.w + 60, y: g.h };
-  const dx = keep.x - cx;
-  const dy = keep.y - cy;
-  if (dx * nx + dy * ny > 0) {
-    const len = Math.hypot(dx, dy);
-    [nx, ny] = [dy / len, -dx / len];
+  // The seam stays crisp only as far as it touches lettering in each direction.
+  const reach = [box.h * 0.3, box.h * 0.3];
+  for (let row = 0; row < g.rows; row++)
+    for (let col = 0; col < g.cols; col++) {
+      if (mask[row * g.cols + col] < 0.3) continue;
+      const x = (col + 0.5) * g.cell - cx;
+      const y = (row + 0.5) * g.cell - cy;
+      if (Math.abs(x * nx + y * ny) > g.cell * 5) continue;
+      const s = -x * ny + y * nx;
+      const k = s < 0 ? 0 : 1;
+      reach[k] = Math.max(reach[k], Math.abs(s) + g.cell * 3);
+    }
+  // On squarer screens the seam bends upward past the C to keep the headline clear.
+  let bend = 0;
+  if (!g.narrow) {
+    const h = g.boxes.title;
+    const kx = h.x + h.w - cx;
+    const ky = h.y + h.h * 0.5 - cy;
+    const beyond = -(-kx * ny + ky * nx) - reach[0];
+    if (beyond > 40) bend = Math.max(0, (kx * nx + ky * ny + 70) / beyond);
   }
-  return { p, align, box, cx, cy, nx, ny };
+  return { p, align, box, cx, cy, nx, ny, reach, bend };
 }
 const cutout: Scene = {
   cell: 4,
   narrowCell: 3,
   colors: ["ink"],
   paint(g) {
-    const { p, box, cx, cy, nx, ny } = cut(g);
-    const reach = (Math.abs(nx) * box.h + Math.abs(ny) * box.w) * (g.narrow ? 0.45 : 0.3);
-    const spread = g.narrow ? 90 : Math.min(260, g.w * 0.17);
-    const depth = (Math.abs(nx) * box.w + Math.abs(ny) * box.h) * (g.narrow ? 0.4 : 0.3);
+    const { p, box, cx, cy, nx, ny, reach, bend } = cut(g);
+    const spread = g.narrow ? 90 : Math.min(200, g.w * 0.13);
+    const depth = (Math.abs(nx) * box.w + Math.abs(ny) * box.h) * (g.narrow ? 0.42 : 0.4);
     g.each((x, y, i, t) => {
-      const d = (x - cx) * nx + (y - cy) * ny;
-      const along = Math.abs((x - cx) * -ny + (y - cy) * nx);
-      const w = spread * smooth(reach, reach + spread * 1.4, along);
-      if (g.narrow && y > p.y + p.h + 8) return 0;
-      const edge = g.narrow ? smooth(p.y + p.h + 8, p.y + p.h - 60, y) : 1;
-      const v = w < 1 ? (d > -g.cell * 2 ? 1 : 0) : clamp(0.5 + d / w);
-      // Deep inside, the solid side thins out in bands parallel to the seam.
+      const s = (x - cx) * -ny + (y - cy) * nx;
+      const along = Math.abs(s) - reach[s < 0 ? 0 : 1];
+      const d = (x - cx) * nx + (y - cy) * ny - (s < 0 && along > 0 ? bend * along : 0);
+      const w = along > 0 ? spread * (0.3 + 0.7 * smooth(0, spread * 1.2, along)) : 0;
+      if (g.narrow && y > p.y + p.h + 16) return 0;
+      const edge = g.narrow ? smooth(p.y + p.h + 16, p.y + p.h, y) : 1;
+      const v = w < 1 ? (d > -g.cell * 2 ? 1 : 0) : clamp((g.narrow ? 0.5 : 0.4) + d / w);
+      // Deep inside, the solid side thins out parallel to the seam.
       const out = Math.hypot(Math.max(box.x - x, x - box.x - box.w, 0), Math.max(box.y - y, y - box.y - box.h, 0));
-      const deep = 1 - smooth(depth, depth * 2.1, d) * 0.8 * smooth(0, depth * 0.6, out);
+      const deep = 1 - smooth(depth, depth * 2.2, d) * (g.narrow ? 0.7 : 0.8) * smooth(0, depth * 0.6, out);
       return t < v * edge * deep ? 1 : 0;
     });
   },
   solid(ctx, g) {
-    const { p, align, box, cx, cy, nx, ny } = cut(g);
-    const reach = (Math.abs(nx) * box.h + Math.abs(ny) * box.w) * (g.narrow ? 0.45 : 0.3);
+    const { p, align, cx, cy, nx, ny, reach } = cut(g);
     const L = 6000;
-    const side = (s: number, half = L) => {
-      const tx = -ny * half;
-      const ty = nx * half;
+    const side = (s: number, [back, ahead]: number[] = [L, L]) => {
+      const [x0, y0] = [cx + ny * back, cy - nx * back];
+      const [x1, y1] = [cx - ny * ahead, cy + nx * ahead];
       ctx.beginPath();
-      ctx.moveTo(cx - tx, cy - ty);
-      ctx.lineTo(cx + tx, cy + ty);
-      ctx.lineTo(cx + tx + nx * L * s, cy + ty + ny * L * s);
-      ctx.lineTo(cx - tx + nx * L * s, cy - ty + ny * L * s);
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.lineTo(x1 + nx * L * s, y1 + ny * L * s);
+      ctx.lineTo(x0 + nx * L * s, y0 + ny * L * s);
       ctx.closePath();
     };
     ctx.globalCompositeOperation = "destination-out";
@@ -195,46 +196,23 @@ const cutout: Scene = {
     ctx.save();
     side(1);
     ctx.clip();
-    mark(g, ctx, p, align, stack);
+    mark(g, ctx, p, align, cutMark);
     ctx.restore();
     ctx.globalCompositeOperation = "source-over";
     side(-1);
     ctx.clip();
     ctx.fillStyle = g.pal.ink;
-    mark(g, ctx, p, align, stack);
+    mark(g, ctx, p, align, cutMark);
   },
-};
-
-// A few rings of dithered light radiating from one corner, like a broadcast.
-const ripple: Scene = {
-  cell: 3,
-  narrowCell: 2,
-  colors: ["accent"],
-  paint(g) {
-    const b = g.boxes.mark;
-    const near = g.mask((ctx) => mark(g, ctx), g.narrow ? 30 : 60);
-    const ox = g.w;
-    const reach = g.narrow ? Math.min(g.w * 0.95, b.y + b.h) : Math.hypot(g.w, g.h) * 0.46;
-    const wave = reach / 4.2;
-    g.each((x, y, i, t) => {
-      const d = Math.hypot(x - ox, y);
-      if (d > reach) return 0;
-      const fall = (1 - smooth(reach * 0.35, reach, d)) * (1 - smooth(0.02, 0.3, near[i]) * 0.85);
-      const ring = (d / wave) % 1;
-      const v = d < wave * 1.2 ? 1 : clamp(1 - ring * 1.25) ** 1.4 * fall * 1.15;
-      return t < v ? 1 : 0;
-    });
-  },
-  ...faces(),
 };
 
 // Solid letters standing on a waterline, with a reflection that breaks into dots.
 const rMark = (g: Grid): Mark => (g.narrow ? { lines: ["CAWD"], stretch: "condensed", weight: 900, track: 0 } : wide);
-const rAlign = { x: 0.5, y: 1 };
+const rDepth = (g: Grid) => (g.narrow ? 1.1 : 0.75);
 function water(g: Grid) {
   const b = g.boxes.mark;
-  const box = { ...b, h: b.h * (g.narrow ? 0.52 : 0.58) };
-  return { box, align: rAlign, m: rMark(g) };
+  const box = { ...b, h: b.h / (1.08 + rDepth(g)) };
+  return { box, align: { x: 0.5, y: 1 }, m: rMark(g) };
 }
 const mirror: Scene = {
   cell: 3,
@@ -243,34 +221,43 @@ const mirror: Scene = {
   paint(g) {
     const { box, align, m } = water(g);
     const ink = measure(g, box, align, m).box;
-    const line = ink.y + ink.h + (g.narrow ? 6 : 10);
-    const depth = Math.min(ink.h * (g.narrow ? 1.5 : 0.8), g.boxes.mark.y + g.boxes.mark.h - line);
+    const top = Math.round((ink.y + ink.h + (g.narrow ? 6 : 10)) / g.cell);
+    const line = top * g.cell;
+    const depth = Math.min(ink.h * rDepth(g), g.boxes.mark.y + g.boxes.mark.h - line);
     const refl = g.mask((ctx) => {
       ctx.translate(0, line);
-      ctx.scale(1, g.narrow ? -1.5 : -1);
+      ctx.scale(1, g.narrow ? -1.2 : -1);
       ctx.translate(0, -(ink.y + ink.h));
       mark(g, ctx, box, align, m);
     });
-    const band = g.narrow ? 2 : 3;
+    const band = 4;
     g.each((x, y, i, t, cx, cy) => {
       const f = (y - line) / depth;
       if (f < 0 || f > 1) return 0;
-      const row = Math.floor(cy / band);
-      const shift = Math.round(Math.sin(row * 1.7) * f * f * (g.narrow ? 6 : 10));
-      if (row % 3 === 2 && f > 0.25) return 0;
-      return g.at(refl, cx + shift, cy) > 0.5 && t < 1 - f * 0.95 ? 1 : 0;
+      const row = Math.floor((cy - top) / band);
+      const k = (row * band * g.cell) / depth;
+      // Gaps between bands open gradually with depth.
+      const open = k < 0.2 ? 0 : k < 0.55 ? 1 : 2;
+      if ((cy - top) % band >= band - open) return 0;
+      const shift = Math.round(Math.sin(row * 1.3) * k * k * (g.narrow ? 3 : 6));
+      return g.at(refl, cx + shift, cy) > 0.5 && t < 1 - k * 0.78 ? 1 : 0;
     });
   },
   ...faces(water),
 };
 
-// Three copies of the wordmark recede upward, each in a lighter screen of dots.
-const eMark = (g: Grid): Mark => (g.narrow ? { lines: ["CAWD"], stretch: "condensed", weight: 900, track: 0.01 } : wide);
-const eStep = (g: Grid) => (g.narrow ? 0.36 : 0.26);
+// Two copies of the wordmark recede upward, each in a lighter screen of dots.
+const eMark = (g: Grid): Mark =>
+  g.narrow ? { lines: ["CAWD"], stretch: "semi-condensed", weight: 800, track: 0.02 } : { ...wide, track: 0.01 };
+const eStep = (g: Grid) => (g.narrow ? 0.32 : 0.3);
 function echoPlace(g: Grid) {
   const b = g.boxes.mark;
-  const h = b.h / (1 + 3 * eStep(g));
-  return { box: { ...b, y: b.y + b.h - h, h }, align: { x: 0.5, y: 1 }, m: eMark(g) };
+  const total = 1 + 2 * eStep(g);
+  const h = b.h / total;
+  if (!g.narrow) return { box: { ...b, y: b.y + b.h - h, h }, align: { x: 0.5, y: 1 }, m: eMark(g) };
+  const ink = measure(g, { ...b, h }, undefined, eMark(g)).box;
+  const y = b.y + (b.h - ink.h * total) * 0.4 + ink.h * (total - 1);
+  return { box: { ...b, y, h: ink.h }, align: { x: 0.5, y: 1 }, m: eMark(g) };
 }
 const echo: Scene = {
   cell: 3,
@@ -281,7 +268,7 @@ const echo: Scene = {
     const { mask, box: ink } = measure(g, box, align, m);
     const step = Math.round((ink.h * eStep(g)) / g.cell);
     const gap = 2;
-    const levels = [0.8, 0.5, 0.25];
+    const levels = [0.75, 0.375];
     // Only the upper silhouette echoes, which keeps the counters clean.
     const topRow = new Int32Array(g.cols).fill(g.rows);
     for (let cx = 0; cx < g.cols; cx++)
@@ -292,7 +279,7 @@ const echo: Scene = {
         }
     g.each((x, y, i, t, cx, cy) => {
       if (cy >= topRow[cx]) return 0;
-      for (let k = 0; k < 3; k++) {
+      for (let k = 0; k < levels.length; k++) {
         const o = step * (k + 1);
         if (g.at(mask, cx, cy + o) > 0.5) {
           // Leave a hairline between neighbouring copies.
@@ -306,5 +293,5 @@ const echo: Scene = {
   ...faces(echoPlace, 0.6),
 };
 
-export const scenes = { dissolve, cast, orb, cutout, ripple, mirror, echo };
+export const scenes = { mirror, cutout, orb, cast, echo };
 export type SceneName = keyof typeof scenes;
