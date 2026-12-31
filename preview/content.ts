@@ -6,7 +6,7 @@ export const projects = [
 
 export const soon = "Coming soon";
 
-export type Dock = "bottom" | "bottom-left" | "top-right" | "below-top" | "under-title";
+export type Dock = "top" | "top-right";
 
 export const variations: {
   slug: string;
@@ -14,7 +14,6 @@ export const variations: {
   summary: string;
   background: string;
   dock: Dock;
-  mobileDock: Dock;
 }[] = [
   {
     slug: "branch",
@@ -22,7 +21,6 @@ export const variations: {
     summary: "One line leaves the headline and forks into the projects.",
     background: "#10382a",
     dock: "top-right",
-    mobileDock: "below-top",
   },
   {
     slug: "thread",
@@ -30,7 +28,6 @@ export const variations: {
     summary: "A single winding line that carries the projects.",
     background: "#e9e5f6",
     dock: "top-right",
-    mobileDock: "under-title",
   },
   {
     slug: "tabs",
@@ -38,46 +35,19 @@ export const variations: {
     summary: "Layered folder tabs in a soft serif.",
     background: "#f1ece2",
     dock: "top-right",
-    mobileDock: "below-top",
   },
   {
-    slug: "balance",
-    name: "Balance",
-    summary: "The projects hang from CAWD like a balanced mobile.",
-    background: "#fbf3e4",
-    dock: "bottom-left",
-    mobileDock: "bottom",
-  },
-  {
-    slug: "layers",
-    name: "Layers",
-    summary: "The projects stack as layers of one body of work.",
-    background: "#eaf5f3",
+    slug: "horizon",
+    name: "Horizon",
+    summary: "A broad vermilion arc rising over a ruled row of projects.",
+    background: "#f7f6f2",
     dock: "top-right",
-    mobileDock: "bottom",
   },
   {
-    slug: "orbit",
-    name: "Orbit",
-    summary: "Rings around CAWD run out to each project.",
-    background: "#101d3a",
-    dock: "top-right",
-    mobileDock: "bottom",
-  },
-  {
-    slug: "lanes",
-    name: "Lanes",
-    summary: "Parallel lanes under the headline open into one rule per project.",
-    background: "#f6eee3",
-    dock: "top-right",
-    mobileDock: "bottom",
-  },
-  {
-    slug: "harp",
-    name: "Harp",
-    summary: "A curved neck holds one string for each project.",
-    background: "#e7eef6",
-    dock: "top-right",
-    mobileDock: "bottom",
+    slug: "signal",
+    name: "Signal",
+    summary: "A full vermilion field and an oversized wordmark.",
+    background: "#ee5c43",
+    dock: "top",
   },
 ];

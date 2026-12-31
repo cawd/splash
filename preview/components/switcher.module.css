@@ -8,25 +8,30 @@
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.dock[data-dock="bottom-left"] {
-  inset: auto auto 16px 16px;
+
+.dock[data-dock="top"] {
+  inset: 16px 0 auto 0;
 }
 .dock[data-dock="top-right"] {
   inset: 16px 16px auto auto;
 }
 
-@media (max-width: 760px) {
-  .item {
-    width: 28px;
+/* On phones the switcher gets its own strip above the page, so it never covers content.
+   It scrolls with the page, and hiding it gives the space back. */
+@media (max-width: 760px), (max-height: 500px) {
+  .dock,
+  .dock[data-dock] {
+    position: absolute;
+    inset: 10px 0 auto 0;
   }
-  .dock[data-mobile-dock="below-top"] {
-    inset: 96px 12px auto auto;
+  :global(html:not([data-switcher]) body):has(.dock) {
+    padding-top: 48px;
   }
-  .dock[data-mobile-dock="bottom"] {
-    inset: auto 0 10px 0;
+  :global(html:not([data-switcher]) body > div:not([hidden])):has(~ .dock) {
+    min-height: calc(100dvh - 48px);
   }
-  .dock[data-mobile-dock="under-title"] {
-    inset: auto 12px calc(44px + 4 * clamp(72px, 12.5dvh, 140px) + 14px) auto;
+  :global(html[data-switcher="hidden"]) .dock {
+    inset: 0 0 auto auto;
   }
 }
 

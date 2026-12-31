@@ -32,13 +32,13 @@ The TypeScript 7 CLI runs the type check. TypeScript 6 provides the compiler API
 
 ## Landing variations preview
 
-[preview/](preview) is a separate static Next.js app with eight alternative homepage designs. The root route shows all eight, and each design has its own route. Every page is marked `noindex`.
+[preview/](preview) is a separate static Next.js app with five alternative homepage designs. The root route shows all five, and each design has its own route. Every page is marked `noindex`.
 
 ```sh
 npm run preview:dev
 npm run preview:build
 ```
 
-Press `1`–`5` or the arrow keys to switch designs, `H` to hide the switcher, and `Esc` to return to the overview. Add `?clean` to any route to omit the switcher. Content and the list of designs live in [preview/content.ts](preview/content.ts).
+Press `1`–`5`, the arrow keys, or `J` and `L` to switch designs, `H` to hide or show the switcher, and `Esc`, `0`, or `O` to return to the overview. Add `?clean` to any route to omit the switcher. Content and the list of designs live in [preview/content.ts](preview/content.ts).
 
 `npm run preview:deploy` publishes the build to the `cawd-landing-variations` Cloudflare Worker at `new-landing.parkersmith.io`, as configured in [preview/wrangler.jsonc](preview/wrangler.jsonc).

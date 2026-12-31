@@ -55,7 +55,7 @@
   position: relative;
   isolation: isolate;
   /* Each step is a full tab tall, so no slivers of earlier sheets show above a tab. */
-  height: calc(var(--tab) * 4);
+  height: calc(var(--tab) * 4.5);
   font-size: clamp(18px, min(2vw, 3.5dvh), 32px);
   font-weight: 500;
   letter-spacing: -0.005em;
@@ -211,5 +211,12 @@ a:hover .arrow {
 @keyframes fade {
   from {
     opacity: 0;
+  }
+}
+
+/* Tighten the top while the phone switcher strip is shown. */
+@media (max-width: 760px) {
+  :global(html:not([data-switcher])) .page {
+    padding-top: 16px;
   }
 }

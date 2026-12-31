@@ -213,3 +213,10 @@
     clip-path: inset(-20px);
   }
 }
+
+/* Tighten the top while the phone switcher strip is shown. */
+@media (max-width: 760px) {
+  :global(html:not([data-switcher])) .page {
+    padding-top: 16px;
+  }
+}

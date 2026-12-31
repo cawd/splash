@@ -51,7 +51,7 @@ export function Switcher() {
   if (!current) return null;
 
   return (
-    <div className={s.dock} data-dock={current.dock} data-mobile-dock={current.mobileDock}>
+    <div className={s.dock} data-dock={current.dock}>
       <nav className={s.bar} aria-label="Variations">
         <Link href="/" className={s.item} title="All variations (Esc)" aria-label="All variations">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">

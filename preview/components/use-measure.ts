@@ -7,10 +7,9 @@ export type Measure = {
   h: number;
   left: number;
   viewport: number;
-  rows: { left: number; top: number; height: number; width: number }[];
+  rows: { top: number; height: number; width: number }[];
   narrow: boolean;
   origin: number;
-  originY: number;
 };
 
 // Measures the parent of the referenced element and the list rows inside it.
@@ -25,12 +24,11 @@ export function useMeasure<T extends Element>(query: string) {
       const box = host.getBoundingClientRect();
       const rows = [...host.querySelectorAll("li")].map((li) => {
         const r = li.getBoundingClientRect();
-        return { left: r.left - box.left, top: r.top - box.top, height: r.height, width: r.width };
+        return { top: r.top - box.top, height: r.height, width: r.width };
       });
       const origin = host.parentElement!.querySelector("[data-origin]")?.getBoundingClientRect();
       setM({
         origin: origin ? origin.left - box.left : 0,
-        originY: origin ? origin.top - box.top : 0,
         w: box.width,
         h: box.height,
         left: box.left,
