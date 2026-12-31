@@ -1,0 +1,52 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(340px, 42fr) 58fr;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: var(--pad);
+}
+
+.lead {
+  display: grid;
+  gap: 28px;
+  justify-items: start;
+}
+
+.page .links {
+  width: 100%;
+  max-width: 420px;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel {
+    order: -1;
+    min-height: 260px;
+    flex: 1;
+  }
+
+  .main {
+    gap: 24px;
+    padding-top: 12px;
+    padding-bottom: 8px;
+  }
+
+  .lead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .page .links {
+    max-width: none;
+  }
+}

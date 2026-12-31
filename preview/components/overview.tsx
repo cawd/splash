@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { variations } from "@/content";
+import { sets } from "@/content";
 import s from "./overview.module.css";
 
 const sizes = {
@@ -11,7 +11,7 @@ const sizes = {
 };
 type Mode = keyof typeof sizes;
 
-function Thumb({ slug, mode, background }: { slug: string; mode: Mode; background: string }) {
+function Thumb({ href, mode, background }: { href: string; mode: Mode; background: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const { w, h } = sizes[mode];
@@ -26,7 +26,7 @@ function Thumb({ slug, mode, background }: { slug: string; mode: Mode; backgroun
     <div ref={ref} className={s.thumb} style={{ aspectRatio: `${w} / ${h}`, background }}>
       {width > 0 && (
         <iframe
-          src={`/${slug}?clean`}
+          src={`${href}?clean`}
           title=""
           aria-hidden="true"
           tabIndex={-1}
@@ -39,15 +39,23 @@ function Thumb({ slug, mode, background }: { slug: string; mode: Mode; backgroun
   );
 }
 
-export function Overview() {
+export function Overview({ original = false }: { original?: boolean }) {
+  const { base, variations } = sets[original ? 1 : 0];
   const [mode, setMode] = useState<Mode>("desktop");
 
   return (
     <div className={s.page}>
       <header className={s.head}>
         <div>
-          <h1>CAWD landing variations</h1>
-          <p>{variations.length} directions for cawd.dev. Open one to explore it full screen.</p>
+          <h1>{original ? "CAWD landing variations, round 1" : "CAWD landing variations"}</h1>
+          <p>
+            {original
+              ? `The ${variations.length} original directions for cawd.dev.`
+              : `${variations.length} dithered takes on Signal. Open one to explore it and change its color.`}{" "}
+            <Link href={original ? "/" : "/round-1"} className={s.other}>
+              {original ? "Back to the new set" : "See the original five"}
+            </Link>
+          </p>
         </div>
         <div className={s.toggle} role="group" aria-label="Preview size">
           {(Object.keys(sizes) as Mode[]).map((m) => (
@@ -61,8 +69,8 @@ export function Overview() {
         <ol className={s.grid} data-mode={mode}>
           {variations.map((v, i) => (
             <li key={v.slug}>
-              <Link href={`/${v.slug}`} className={s.card}>
-                <Thumb slug={v.slug} mode={mode} background={v.background} />
+              <Link href={`${base}/${v.slug}`} className={s.card}>
+                <Thumb href={`${base}/${v.slug}`} mode={mode} background={v.background} />
                 <div className={s.caption}>
                   <span className={s.num}>{i + 1}</span>
                   <h2>{v.name}</h2>

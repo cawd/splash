@@ -8,13 +8,53 @@ export const soon = "Coming soon";
 
 export type Dock = "top" | "top-right";
 
-export const variations: {
+export type Variation = {
   slug: string;
   name: string;
   summary: string;
   background: string;
   dock: Dock;
-}[] = [
+};
+
+export const variations: Variation[] = [
+  {
+    slug: "dissolve",
+    name: "Dissolve",
+    summary: "The Signal wordmark breaks apart into dots.",
+    background: "#ee5c43",
+    dock: "top",
+  },
+  {
+    slug: "cast",
+    name: "Cast",
+    summary: "Solid letters throw a long dithered shadow.",
+    background: "#3550e8",
+    dock: "top-right",
+  },
+  {
+    slug: "orb",
+    name: "Orb",
+    summary: "A sphere shaded in dots sits behind the wordmark.",
+    background: "#f4c430",
+    dock: "top",
+  },
+  {
+    slug: "cutout",
+    name: "Cutout",
+    summary: "The wordmark reverses as it crosses a hard diagonal edge.",
+    background: "#f3b6cf",
+    dock: "top",
+  },
+  {
+    slug: "ripple",
+    name: "Ripple",
+    summary: "Dithered rings radiate from one corner behind the wordmark.",
+    background: "#2e9e6b",
+    dock: "top",
+  },
+];
+
+export const originals: Variation[] = [
   {
     slug: "branch",
     name: "Branch",
@@ -51,3 +91,10 @@ export const variations: {
     dock: "top",
   },
 ];
+
+export const sets = [
+  { base: "", variations },
+  { base: "/round-1", variations: originals },
+];
+
+export const colorOf = (slug: string) => variations.find((v) => v.slug === slug)!.background;

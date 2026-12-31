@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { variations } from "@/content";
+import { sets } from "@/content";
 import s from "./switcher.module.css";
 
 function setHidden(hidden: boolean) {
@@ -20,8 +20,10 @@ function setHidden(hidden: boolean) {
 export function Switcher() {
   const pathname = usePathname();
   const router = useRouter();
-  const slug = pathname.replace(/^\/|\.html$|\/$/g, "");
-  const index = variations.findIndex((v) => v.slug === slug);
+  const path = pathname.replace(/\.html$|\/$/g, "");
+  const { base, variations } = sets.find((set) => set.base && path.startsWith(set.base)) ?? sets[0];
+  const home = base || "/";
+  const index = variations.findIndex((v) => `${base}/${v.slug}` === path);
   const current = variations[index];
 
   useEffect(() => {
@@ -29,11 +31,12 @@ export function Switcher() {
 
     const go = (i: number) => {
       const next = variations[(i + variations.length) % variations.length];
-      router.push(`/${next.slug}`);
+      router.push(`${base}/${next.slug}`);
     };
 
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if ((e.target as HTMLElement).closest?.("input, [role=dialog]")) return;
       const n = Number(e.key);
       if (n >= 1 && n <= variations.length) return go(n - 1);
       if (index < 0) return;
@@ -41,19 +44,19 @@ export function Switcher() {
       if (key === "arrowright" || key === "l") go(index + 1);
       else if (key === "arrowleft" || key === "j") go(index - 1);
       else if (key === "h") setHidden(document.documentElement.dataset.switcher !== "hidden");
-      else if (key === "0" || key === "escape" || key === "o") router.push("/");
+      else if (key === "0" || key === "escape" || key === "o") router.push(home);
     };
 
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [index, router]);
+  }, [index, router, base, home, variations]);
 
   if (!current) return null;
 
   return (
     <div className={s.dock} data-dock={current.dock}>
       <nav className={s.bar} aria-label="Variations">
-        <Link href="/" className={s.item} title="All variations (Esc)" aria-label="All variations">
+        <Link href={home} className={s.item} title="All variations (Esc)" aria-label="All variations">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
             <path d="M1 1h4v4H1zM7 1h4v4H7zM1 7h4v4H1zM7 7h4v4H7z" />
           </svg>
@@ -62,7 +65,7 @@ export function Switcher() {
         {variations.map((v, i) => (
           <Link
             key={v.slug}
-            href={`/${v.slug}`}
+            href={`${base}/${v.slug}`}
             className={s.item}
             title={`${v.name} (${i + 1})`}
             aria-label={`${i + 1}. ${v.name}`}

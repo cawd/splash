@@ -1,0 +1,84 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: var(--pad);
+}
+
+.orb {
+  position: absolute;
+  right: 5vw;
+  top: 6dvh;
+  width: min(46vw, 74dvh);
+  aspect-ratio: 1;
+}
+
+.main {
+  display: grid;
+  gap: 40px;
+  justify-items: start;
+}
+
+.lead {
+  display: grid;
+  gap: 28px;
+  justify-items: start;
+}
+
+.page .title {
+  font-size: clamp(44px, min(6vw, 9.5dvh), 104px);
+}
+
+.mark {
+  height: min(18vw, 30dvh);
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .page {
+    gap: 24px;
+    padding-top: 28px;
+  }
+
+  .main {
+    gap: 22px;
+  }
+
+  .lead {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .page .title {
+    font-size: clamp(40px, min(13vw, 6.6dvh), 100px);
+  }
+
+  .art {
+    position: relative;
+    flex: 1;
+    min-height: 220px;
+  }
+
+  .orb {
+    right: -14vw;
+    top: 0;
+    width: auto;
+    height: 92%;
+  }
+
+  .mark {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 78%;
+    height: 70%;
+  }
+}
+
+@media (min-width: 761px) and (min-height: 501px) and (max-aspect-ratio: 1/1) {
+  :global(html:not([data-switcher])) .page {
+    padding-top: 76px;
+  }
+}
