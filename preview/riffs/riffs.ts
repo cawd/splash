@@ -22,7 +22,8 @@ const mix = (a: string, b: string, t: number) => {
   return hex(p.map((v, i) => v + (q[i] - v) * t) as RGB);
 };
 const ramp = (a: string, b: string, n: number) => Array.from({ length: n }, (_, i) => mix(a, b, i / (n - 1)));
-const typeSize = (s: Scene) => clamp(s.H / 15, 9, 17);
+// Whole pixels keep the small characters crisp.
+const typeSize = (s: Scene) => Math.round(clamp(s.H / 25, 6, 10));
 
 // Characters drawn once, one row per color, so each frame only copies them.
 class Atlas {
@@ -66,8 +67,6 @@ type Spec = {
   // Horizontal and vertical stretch of the reach.
   sx?: number;
   sy?: number;
-  // Extra reach down and to the right, along the shadow, in CSS pixels.
-  cast?: number;
   // Seconds for a cell to fade once passed, and for its churn to settle.
   fade: number;
   cool: number;
@@ -153,7 +152,6 @@ function field(s: Scene, host: HTMLElement, still: boolean, spec: Spec): Riff {
   const core = spec.core ?? 0.35;
   const sx = spec.sx ?? 1;
   const sy = spec.sy ?? 1;
-  const cast = (spec.cast ?? 0) * dpr;
   const rate = spec.rate ?? 16;
   const wide = R * Math.max(1, sx) * (spec.shape ? 2 : 1);
 
@@ -183,16 +181,15 @@ function field(s: Scene, host: HTMLElement, still: boolean, spec: Spec): Riff {
   const strength = (k: number, ax: number, ay: number, bx: number, by: number) => {
     const [x, y] = [f.cx(k), f.cy(k)];
     let d = seg(x / sx, y / sy, ax / sx, ay / sy, bx / sx, by / sy);
-    if (cast) d = Math.min(d, seg(x / sx, y / sy, bx / sx, by / sy, (bx + cast) / sx, (by + cast) / sy) * 1.15);
     d /= R;
     if (spec.shape) d = spec.shape((x - bx) / R, (y - by) / R, d);
     return d >= 1 ? 0 : clamp((1 - d) / (1 - core));
   };
   const each = (ax: number, ay: number, bx: number, by: number, fn: (k: number) => void) => {
     const c0 = Math.max(0, Math.floor((Math.min(ax, bx) - wide) / f.cw) - 1);
-    const c1 = Math.min(f.cols - 1, Math.ceil((Math.max(ax, bx) + wide + cast) / f.cw));
+    const c1 = Math.min(f.cols - 1, Math.ceil((Math.max(ax, bx) + wide) / f.cw));
     const r0 = Math.max(0, Math.floor((Math.min(ay, by) - R * sy) / f.ch));
-    const r1 = Math.min(f.rows - 1, Math.ceil((Math.max(ay, by) + R * sy + cast) / f.ch));
+    const r1 = Math.min(f.rows - 1, Math.ceil((Math.max(ay, by) + R * sy) / f.ch));
     for (let r = r0; r <= r1; r++)
       for (let q = c0; q <= c1; q++) {
         const k = r * f.cols + q;
@@ -307,9 +304,10 @@ function field(s: Scene, host: HTMLElement, still: boolean, spec: Spec): Riff {
 
 // Whether any part of a cell touches a letter.
 const touches = (s: Scene, cw: number, ch: number) => (x: number, y: number) => {
-  for (let j = 0; j <= ch; j += s.cell)
-    for (let i = 0; i <= cw; i += s.cell) {
-      const k = s.at(x + i, y + j);
+  const [n, m] = [Math.ceil(cw / s.cell), Math.ceil(ch / s.cell)];
+  for (let j = 0; j <= m; j++)
+    for (let i = 0; i <= n; i++) {
+      const k = s.at(x + (i * cw) / n, y + (j * ch) / m);
       if (k >= 0 && s.inside[k] >= 0) return 1;
     }
   return 0;
@@ -318,30 +316,36 @@ const touches = (s: Scene, cw: number, ch: number) => (x: number, y: number) => 
 // Covers the resting shadow beneath the lit cells.
 function cover(ctx: CanvasRenderingContext2D, f: Field, color: string, alpha: (k: number) => number) {
   ctx.fillStyle = color;
+  ctx.beginPath();
   for (const k of f.lit) {
     const a = alpha(k);
     if (a <= 0) continue;
-    ctx.globalAlpha = Math.min(1, a);
+    if (a >= 1) {
+      ctx.rect(Math.floor(f.x(k)), f.y(k), f.cw, f.ch);
+      continue;
+    }
+    ctx.globalAlpha = a;
     const [x, y] = [Math.floor(f.x(k)), f.y(k)];
     ctx.fillRect(x, y, f.cw, f.ch);
   }
   ctx.globalAlpha = 1;
+  ctx.fill();
 }
 
 // 1. A patch of white digits on black follows the pointer through the letters.
 function digits(s: Scene, host: HTMLElement, still: boolean): Riff {
   const size = typeSize(s);
-  const [cw, ch] = [size * 0.7, size * 1.08];
+  const [cw, ch] = [Math.round(size * 0.7), size + 1];
   const a = new Atlas("0123456789", [WHITE], size * s.dpr);
-  const shown = (f: Field, k: number) => f.level[k] > 0.15 + f.noise[k] * 0.35;
+  const shown = (f: Field, k: number) => f.level[k] > 0.1 + f.noise[k] * 0.25;
   return field(s, host, still, {
-    cw, ch, R: clamp(s.H * 0.5, 62, 130), core: 0.4, fade: 0.4, cool: 0.4, rate: 18, inside: true,
+    cw, ch, R: clamp(s.H * 0.3, 40, 78), core: 0.5, fade: 0.16, cool: 0.2, rate: 22, inside: true,
     fill: touches(s, cw, ch),
     paint(ctx, f) {
       cover(ctx, f, BLACK, (k) => (shown(f, k) ? 1 : 0));
       for (const k of f.lit) {
         if (!shown(f, k)) continue;
-        ctx.globalAlpha = Math.min(1, 0.35 + f.level[k] * 0.6 + f.heat[k] * 0.3);
+        ctx.globalAlpha = Math.min(1, 0.5 + f.level[k] * 0.5 + f.heat[k] * 0.3);
         a.draw(ctx, f.pick(k, 10), 0, f.cx(k), f.cy(k));
       }
     },
@@ -381,19 +385,19 @@ function ascii(s: Scene, host: HTMLElement, still: boolean): Riff {
   });
 }
 
-// 3. Bits grow toward the pointer, flip as it passes and linger in its wake.
+// 3. Bits grow toward the pointer and flip as it passes.
 function binary(s: Scene, host: HTMLElement, still: boolean): Riff {
-  const size = typeSize(s) * 1.15;
-  const [cw, ch] = [size * 0.68, size * 1.02];
+  const size = Math.round(clamp(s.H / 22, 7, 12));
+  const [cw, ch] = [Math.round(size * 0.68), size];
   const a = new Atlas("01", [BLACK, s.g.pal.bg], size * s.dpr);
   return field(s, host, still, {
-    cw, ch, R: clamp(s.H * 0.52, 64, 135), core: 0.25, fade: 0.5, cool: 0.4, rate: 12, inside: true,
+    cw, ch, R: clamp(s.H * 0.31, 42, 80), core: 0.4, fade: 0.22, cool: 0.2, rate: 16, inside: true,
     fill: touches(s, cw, ch),
     paint(ctx, f) {
       for (const k of f.lit) {
         const l = f.level[k];
         ctx.globalAlpha = Math.min(1, l * 2.2);
-        a.draw(ctx, f.gen[k] & 1, f.heat[k] > 0.55 ? 1 : 0, f.cx(k), f.cy(k), 0.45 + 0.55 * Math.sqrt(l));
+        a.draw(ctx, f.gen[k] & 1, f.heat[k] > 0.55 ? 1 : 0, f.cx(k), f.cy(k), l >= 1 ? 1 : 0.55 + 0.45 * Math.sqrt(l));
       }
     },
   });
@@ -414,18 +418,19 @@ const CODE = [
 // 4. Code decodes out of scrambled characters behind the letters, widest on the pointer's line.
 function code(s: Scene, host: HTMLElement, still: boolean): Riff {
   const { pal } = s.g;
-  const size = clamp(s.H / 16, 9, 16);
-  const [cw, ch] = [size * 0.62, size * 1.3];
+  // Kept a little larger than the others so it still reads as code.
+  const size = Math.round(clamp(s.H / 23, 8, 11));
+  const [cw, ch] = [Math.round(size * 0.62), Math.round(size * 1.25)];
   const line = CODE.join("  ") + "  ";
   const noise = "!<>-_/[]{}=+*^?#01";
   const a = new Atlas(noise + line.replace(/ /g, ""), [pal.ink, mix(pal.accent, pal.ink, 0.45)], size * s.dpr, 600);
   const text = (c: number, r: number) => line[(c + Math.floor(hash(r, 4) * line.length)) % line.length];
-  const R = clamp(s.H * 0.62, 70, 160);
+  const R = clamp(s.H * 0.38, 50, 98);
   const band = (ch * 0.75) / R;
   return field(s, host, still, {
-    cw, ch, R, core: 0.35, sx: 1.3, sy: 0.85, fade: 0.5, cool: 0.5, rate: 20, inside: false,
+    cw, ch, R, core: 0.45, sx: 1.2, sy: 0.9, fade: 0.2, cool: 0.25, rate: 24, inside: false,
     fill: (x, y) => (s.near(x + cw / 2, y + ch / 2, s.reach * 0.9) ? 1 : 0),
-    shape: (dx, dy, d) => (Math.abs(dy) < band ? Math.min(d, Math.abs(dx) / 1.9) : d),
+    shape: (dx, dy, d) => (Math.abs(dy) < band ? Math.min(d, Math.abs(dx) / 1.6) : d),
     paint(ctx, f) {
       cover(ctx, f, pal.bg, (k) => f.level[k] * 2.5);
       for (const k of f.lit) {
@@ -446,10 +451,10 @@ function code(s: Scene, host: HTMLElement, still: boolean): Riff {
 // 5. The shadow's dither swells into halftone dots around the pointer.
 function halftone(s: Scene, host: HTMLElement, still: boolean): Riff {
   const { pal } = s.g;
-  const step = clamp(s.H / 15, 8, 17);
+  const step = clamp(s.H / 25, 5, 10);
   const tones = ramp(pal.accent, pal.ink, 8);
   return field(s, host, still, {
-    cw: step, ch: step * 0.87, R: clamp(s.H * 0.62, 72, 160), core: 0.15, cast: s.reach * 0.45, fade: 0.5, cool: 0.4,
+    cw: step, ch: step * 0.87, R: clamp(s.H * 0.36, 46, 92), core: 0.3, fade: 0.2, cool: 0.2,
     stagger: true, inside: false,
     fill: (x, y) => {
       const v = s.sample(x, y, step, step * 0.87);
