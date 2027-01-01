@@ -1,14 +1,14 @@
 // Everything the site shows about releases. This file is public.
 window.RELEASE = {
   name: 'LipSync',
-  version: '1.0.0', // Matches the release tag
-  build: '1',     // Matches the app's build number
+  version: '1.0.3', // Matches the release tag
+  build: '1798846334', // Matches the app's build number
 
   // Set `url` to a public download to turn the button into a direct link.
   // While it is null, the button explains that the download is coming soon.
   download: {
     url: 'https://github.com/cawd/lipsync/releases/latest/download/LipSync.dmg',
-    size: null,   // e.g. '12 MB'
+    size: '119 MB', // Size of LipSync.dmg
     notify: null, // optional link for updates, e.g. 'mailto:…' or a waitlist URL
   },
 
@@ -25,6 +25,31 @@ window.RELEASE = {
 
   // Newest first. Each note is [lead, detail].
   changelog: [
+    {
+      version: '1.0.3',
+      date: '2027-01-01',
+      notes: [
+        ['Redesigned setup.', 'An illustrated iPhone guides each step.'],
+        ['Clearer errors.', 'Setup explains more clearly what went wrong.'],
+      ],
+    },
+    {
+      version: '1.0.2',
+      date: '2027-01-01',
+      notes: [
+        ['Quieter pill.', 'The floating pill now appears only while you read or review.'],
+        ['Menu bar icon.', 'Get quick access to LipSync from the menu bar.'],
+        ['Faster updates.', 'Updates are smaller, and future ones download in the background.'],
+      ],
+    },
+    {
+      version: '1.0.1',
+      date: '2027-01-01',
+      notes: [
+        ['Easier install.', 'The download now opens to a drag-and-drop installer.'],
+        ['Simpler setup.', 'The first setup screen is simpler.'],
+      ],
+    },
     {
       version: '1.0.0',
       date: '2027-01-01',

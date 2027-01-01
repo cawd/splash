@@ -12,7 +12,7 @@ const archivo = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.cawd.dev"),
   title: "CAWD — Creativity first.",
-  description: "Explore CodeWrap, MLX Chat, and Just Push from CAWD.",
+  description: "Explore LipSync, CodeWrap, MLX Chat, and Just Push from CAWD.",
   alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: "CAWD", url: "/" },
   twitter: { card: "summary_large_image" },
