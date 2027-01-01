@@ -1,0 +1,49 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: var(--pad);
+  padding-top: max(var(--pad), 72px);
+}
+
+.main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+}
+
+.side {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding-bottom: 4px;
+}
+
+.mark {
+  height: min(27vw, 44dvh);
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .page {
+    gap: 24px;
+    padding-top: 28px;
+  }
+
+  .main, .side {
+    display: contents;
+  }
+
+  .page .pick {
+    margin-top: -12px;
+    align-self: flex-start;
+  }
+
+  .mark {
+    flex: 1;
+    min-height: 180px;
+    height: auto;
+    order: 2;
+  }
+}

@@ -1,0 +1,159 @@
+:global(body):has(.page) {
+  background: #e9e5f6;
+}
+
+.page {
+  --ground: #e9e5f6;
+  --ink: #241a52;
+  --mute: #5c5185;
+  --pad: clamp(24px, 5vw, 84px);
+  --row: round(clamp(84px, 15dvh, 150px), 2px);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(26px, 5dvh, 52px) var(--pad) clamp(28px, 7dvh, 72px);
+  background: var(--ground);
+  color: var(--ink);
+  overflow: clip;
+}
+
+.page ::selection {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(64px, 9vw, 180px);
+}
+
+.title {
+  margin-left: -0.03em;
+  font-size: min(13.5vw, 25dvh);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  animation: fade 900ms ease-out both;
+}
+
+.title em {
+  display: block;
+  /* Negative tracking turns ligatures off, so restore the fi ligature. */
+  font-feature-settings: "liga" 1, "clig" 1;
+}
+
+.nav {
+  position: relative;
+  animation: fade 1000ms 250ms ease-out both;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.list {
+  position: relative;
+  display: grid;
+  grid-auto-rows: var(--row);
+  font-size: clamp(26px, min(2.8vw, 4.8dvh), 46px);
+  font-weight: 400;
+  font-variation-settings: "opsz" 48;
+  line-height: 1;
+}
+
+.list li {
+  display: flex;
+  padding: 0 calc(var(--row) * 0.6);
+}
+
+.list a,
+.soon {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+
+.list a {
+  transition: color 180ms;
+}
+
+.arrow {
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  stroke-width: 1.1;
+  transition: transform 240ms;
+}
+
+.list a:hover,
+.list a:focus-visible {
+  color: #5b3df5;
+}
+
+.list a:hover .arrow {
+  transform: translate(4px, -4px);
+}
+
+.soon {
+  color: var(--mute);
+  font-size: 0.8em;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .page {
+    --row: round(clamp(72px, 12.5dvh, 140px), 2px);
+    padding-bottom: 44px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 0;
+  }
+  .title {
+    margin: auto 0;
+    padding-block: 0.16em 0.08em;
+    font-size: min(27vw, 13dvh);
+    line-height: 0.88;
+  }
+  .list {
+    font-size: clamp(28px, 8vw, 52px);
+  }
+  .list li {
+    padding: 0 calc(var(--row) * 0.5);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Tighten the top while the phone switcher strip is shown. */
+@media (max-width: 760px) {
+  :global(html:not([data-switcher])) .page {
+    padding-top: 16px;
+  }
+}
