@@ -24,6 +24,18 @@ npm start
 
 The TypeScript 7 CLI runs the type check. TypeScript 6 provides the compiler API used by the lint tooling.
 
+## LipSync page
+
+[cawd.dev/lipsync](https://www.cawd.dev/lipsync) serves the standalone LipSync landing page. [public/lipsync](public/lipsync) is an unmodified copy of the `site/` folder from the `cawd/lipsync` repository. [route.ts](src/app/lipsync/route.ts) serves its `index.html` at `/lipsync` and points relative `href` and `src` values at `/lipsync/`. The page bypasses the root layout, so it shares no styles or scripts with the rest of the site.
+
+To publish later edits, replace the copy and commit the result:
+
+```sh
+rsync -a --delete ../lipsync/site/ public/lipsync/
+```
+
+Set `download.url` in `release.js` to a full `https://` URL, or to a path that starts with `/lipsync/`.
+
 ## Content and artwork
 
 - [page.tsx](src/app/page.tsx) contains the project names and GitHub repository paths. “Coming soon” is plain text.

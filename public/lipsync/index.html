@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LipSync: prompt in silence</title>
+<meta name="description" content="Silently mouth a prompt to your iPhone. LipSync types it at your cursor on your Mac. No microphone, runs locally.">
+<meta name="theme-color" content="#070713">
+<meta property="og:title" content="LipSync">
+<meta property="og:description" content="Silent dictation for your Mac. No microphone, runs locally.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hero" id="top">
+  <canvas id="light" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="#top"><img src="icon.svg" width="28" height="28" alt="">LipSync</a>
+  </header>
+
+  <main class="intro">
+    <h1 class="rise">Prompt in silence.</h1>
+    <p class="lede rise" style="--i:1">Mouth a prompt to your iPhone and LipSync types it on your Mac.</p>
+    <div class="cta rise" style="--i:2">
+      <a class="btn" id="download" href="#requirements"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8.5M4.5 7.2 8 10.7l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download for Mac</span></a>
+    </div>
+    <a class="meta rise" style="--i:3" id="meta" href="#requirements"></a>
+  </main>
+
+  <section class="stage" id="stage" data-phase="idle" aria-label="Demo of the LipSync Mac app">
+    <div class="win" id="win" data-sidebar="open">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button class="act toggle" id="toggle" aria-controls="side" aria-expanded="true" aria-label="Hide Sidebar"><span><i></i></span></button>
+      <div class="side" id="side" role="group" aria-label="Sidebar"></div>
+      <div class="detail">
+        <div class="head"><button class="conn" id="conn" aria-label="Disconnect iPhone"><i></i><span aria-hidden="true">Disconnect</span></button></div>
+        <div class="body">
+          <button class="plate" id="plate"></button>
+          <div class="review" id="review" role="group" aria-label="Check phrase" tabindex="-1" hidden></div>
+          <div class="scroller">
+            <div class="pane" id="pane"></div>
+            <i class="thumb" id="thumb" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="sr" id="live" aria-live="polite"></p>
+  </section>
+
+  <dl class="facts">
+    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.8 8.6V5.8a2.8 2.8 0 0 0-5.3-1.2M7.2 7.6v2.2a2.8 2.8 0 0 0 4.3 2.3M4.5 9.5a5.5 5.5 0 0 0 9 4.2M15.5 9.5c0 .8-.2 1.6-.5 2.3M10 15v2.5M3 3l14 14"/></svg>No microphone</dt><dd>No audio is ever captured</dd></div>
+    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="2"/><path d="M8 2.5V5m4-2.5V5M8 15v2.5m4-2.5v2.5M2.5 8H5m-2.5 4H5m10-4h2.5M15 12h2.5"/></svg>Runs locally</dt><dd>Models run on your Mac</dd></div>
+    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>Private</dt><dd>Camera frames are never saved</dd></div>
+  </dl>
+</div>
+
+<div class="below">
+  <section id="changelog" aria-labelledby="log-title">
+    <h2 id="log-title">Changelog</h2>
+    <ol id="log"></ol>
+  </section>
+  <section id="requirements" aria-labelledby="req-title">
+    <h2 id="req-title">Requirements</h2>
+    <dl class="req" id="req"></dl>
+  </section>
+</div>
+
+<footer><span><img src="icon.svg" width="20" height="20" alt="">LipSync</span></footer>
+
+<dialog id="soon" aria-labelledby="soon-title">
+  <img src="icon.svg" width="56" height="56" alt="">
+  <h2 id="soon-title">Coming soon</h2>
+  <p>LipSync isn’t available to download yet. Check back here for the first public release.</p>
+  <div class="soon-actions">
+    <a class="btn" id="notify" hidden>Get notified</a>
+    <button class="btn quiet" id="close" autofocus>Got it</button>
+  </div>
+</dialog>
+
+<noscript><p class="noscript">LipSync needs an Apple silicon Mac on macOS 15 or later and an iPhone with Face ID on iOS 18 or later.</p></noscript>
+
+<script src="release.js"></script>
+<script src="light.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

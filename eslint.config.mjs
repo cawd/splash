@@ -6,6 +6,7 @@ import tseslint from "typescript-eslint";
 
 export default defineConfig([
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores(["public/lipsync/**"]),
   js.configs.recommended,
   ...tseslint.configs.recommended,
   next.configs["core-web-vitals"],
