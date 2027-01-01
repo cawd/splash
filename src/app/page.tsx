@@ -4,9 +4,10 @@ import { Stage } from "@/cast/stage";
 const organization = "https://github.com/cawd";
 
 const projects = [
-  { name: "CodeWrap", repo: "codewrap-cli" },
-  { name: "MLX Chat", repo: "chat-with-mlx" },
-  { name: "Just Push", repo: "justpush" },
+  { name: "LipSync", href: "/lipsync" },
+  { name: "CodeWrap", href: `${organization}/codewrap-cli` },
+  { name: "MLX Chat", href: `${organization}/chat-with-mlx` },
+  { name: "Just Push", href: `${organization}/justpush` },
 ];
 
 // An arrow drawn on a 7x7 pixel grid.
@@ -31,9 +32,9 @@ export default function Home() {
         </h1>
         <nav aria-label="Projects" className={s.nav}>
           <ul>
-            {projects.map(({ name, repo }) => (
-              <li key={repo}>
-                <a href={`${organization}/${repo}`}>
+            {projects.map(({ name, href }) => (
+              <li key={href}>
+                <a href={href}>
                   <span className={s.label}>{name}</span>
                   <span className={s.sweep} aria-hidden="true">
                     <span className={s.window}>
