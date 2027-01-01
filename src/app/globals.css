@@ -1,191 +1,54 @@
-:root {
-  color-scheme: only light;
-  --ivory: #fcf5e9;
-  --ink: #100f0d;
-  --vermilion: #ed422d;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  color: var(--ink);
-  background: var(--ivory);
+  background: #3550e8;
+  color: #f6f8ff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-::selection {
-  color: var(--ivory);
-  background: var(--ink);
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
 }
 
-.poster {
-  --gutter: 6vw;
-  --dot: circle min(113px, 14.5vw, 16.5dvh) at 71% 35%;
-  /* Let the sweep rise gradually as the project links gain room. */
-  --sweep-height: clamp(66%, min(40% + 50vw, 66% + 100vw - 27rem), 100%);
-  position: relative;
-  height: 100dvh;
-  min-height: 20rem;
-  background:
-    radial-gradient(
-      var(--dot),
-      var(--vermilion) calc(100% - 0.5px),
-      transparent calc(100% + 0.5px)
-    ),
-    url("./sweep.webp") center bottom / 100% var(--sweep-height) no-repeat;
-}
-
-.wordmark {
-  position: absolute;
-  inset: 0 var(--gutter) auto;
-  height: 17%;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  font-size: max(1.75rem, min(2.9vw, 9dvh));
-  line-height: 1;
-  letter-spacing: -0.065em;
-  font-weight: 865;
+ul,
+ol {
+  list-style: none;
 }
 
 a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
-  min-height: clamp(2.125rem, 10dvh, 2.75rem);
   color: inherit;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-a:focus-visible {
-  outline: 2px solid;
-  outline-offset: 0.25rem;
-}
-
-a svg {
-  width: 0.9em;
-  height: 0.9em;
-  transition:
-    transform 180ms ease-out,
-    color 180ms ease-out;
-}
-
-a:is(:hover, :focus-visible) svg {
-  color: var(--vermilion);
-  transform: translate(0.12em, -0.12em);
-}
-
-/* Reserve one line for “first.” so the links follow the headline as it scales. */
-.poster main {
-  --height-limit: clamp(15dvh, 28dvh - 3rem, 20dvh);
-  position: absolute;
-  inset: 0;
-  display: grid;
-  /* Raise the headline on tall screens while keeping the dot fixed. */
-  grid-template-rows: clamp(33.5%, 26% + 0.85em, 38%) 1lh 1fr;
-  font-size: min(var(--height-limit), clamp(11.1vw, 4vw + 9.5dvh, 18.5vw));
-  line-height: 0.9;
-}
-
-/* Span the entire poster so both gradients share the same coordinates. */
-.poster h1 {
-  grid-area: 1 / 1 / -1;
-  display: grid;
-  grid-template-rows: subgrid;
-  align-items: end;
-  margin: 0;
-  padding-inline-start: calc(var(--gutter) - 0.045em);
-  font-size: inherit;
-  font-weight: 545;
-  letter-spacing: -0.05em;
-}
-
-@supports (background-clip: text) {
-  .poster h1 {
-    background-image: radial-gradient(
-      var(--dot),
-      white calc(100% - 0.5px),
-      var(--ink) calc(100% + 0.5px)
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-
-h1 span {
-  align-self: start;
-  margin-left: 0.014em;
-}
-
-nav {
-  grid-area: 3 / 1;
-  place-self: start;
-  margin: clamp(0.5rem, 0.21em, 3rem) 0 0 var(--gutter);
-}
-
-ul {
-  --divider-gap: clamp(0.95em, 5vw - 2rem, 1.2em);
-  --mobile-size: min(4.4vw, 0.24em, 2.25rem - 3vw);
-  display: flex;
-  column-gap: calc(2 * var(--divider-gap));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: clamp(0.9375rem, max(0.136em, var(--mobile-size)), 1.875rem);
-  line-height: 1.2;
-  font-weight: 550;
-  letter-spacing: -0.025em;
-}
-
-li {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-li + li::before {
-  content: "";
-  position: absolute;
-  left: calc(-1 * var(--divider-gap));
-  width: 1px;
-  height: 1em;
-  background: rgb(16 15 13 / 27%);
-}
-
-.soon {
-  color: #716a60;
-  font-weight: 450;
-}
-
-@media (max-width: 46rem) {
-  ul {
-    --divider-gap: 1.15em;
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
-  }
-
-  li a {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  li:nth-child(odd)::before {
-    display: none;
-  }
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a svg {
-    transition: none;
-  }
-}
-
-@media print, (forced-colors: active) {
-  .poster,
-  .poster h1 {
-    background-image: none;
-  }
-
-  .poster h1 {
-    color: inherit;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
