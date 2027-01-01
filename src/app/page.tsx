@@ -1,3 +1,6 @@
+import s from "@/cast/cast.module.css";
+import { Stage } from "@/cast/stage";
+
 const organization = "https://github.com/cawd";
 
 const projects = [
@@ -6,44 +9,49 @@ const projects = [
   { name: "Just Push", repo: "justpush" },
 ];
 
+// An arrow drawn on a 7x7 pixel grid.
 function Arrow() {
   return (
-    <svg
-      aria-hidden="true"
-      width="1em"
-      height="1em"
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-    >
-      <path d="M3.5 16.5 16 4M4 4h12v12" />
+    <svg className={s.arrow} aria-hidden="true" viewBox="0 0 7 7" fill="currentColor">
+      <path d="M2 0h5v5H6V2H5v1H4v1H3v1H2v1H1v1H0V6h1V5h1V4h1V3h1V2h1V1H2z" />
     </svg>
   );
 }
 
 export default function Home() {
   return (
-    <div className="poster">
-      <header className="wordmark">CAWD</header>
+    <Stage>
+      <header className={s.mark} data-box="mark">
+        <span>CAWD</span>
+      </header>
 
-      <main>
-        <h1>
+      <main className={s.main}>
+        <h1 className={s.title}>
           Creativity <span>first.</span>
         </h1>
-        <nav aria-label="Projects">
+        <nav aria-label="Projects" className={s.nav}>
           <ul>
             {projects.map(({ name, repo }) => (
               <li key={repo}>
                 <a href={`${organization}/${repo}`}>
-                  {name} <Arrow />
+                  <span className={s.label}>{name}</span>
+                  <span className={s.sweep} aria-hidden="true">
+                    <span className={s.window}>
+                      <span className={s.ramp} />
+                    </span>
+                  </span>
+                  <span className={s.go}>
+                    <Arrow />
+                  </span>
                 </a>
               </li>
             ))}
-            <li className="soon">Coming soon</li>
+            <li className={s.soon}>
+              <span>Coming soon</span>
+            </li>
           </ul>
         </nav>
       </main>
-    </div>
+    </Stage>
   );
 }

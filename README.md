@@ -1,6 +1,6 @@
 # CAWD
 
-The [CAWD homepage](https://www.cawd.dev) is a static Next.js App Router page. The font, icons, and Sweep artwork are served locally. The three repository links use standard HTML anchors.
+The [CAWD homepage](https://www.cawd.dev) is a static Next.js App Router page. The font and icons are served locally, and the wordmark is drawn on a canvas. The three repository links use standard HTML anchors.
 
 ## Local development
 
@@ -27,5 +27,5 @@ The TypeScript 7 CLI runs the type check. TypeScript 6 provides the compiler API
 ## Content and artwork
 
 - [page.tsx](src/app/page.tsx) contains the project names and GitHub repository paths. “Coming soon” is plain text.
-- [globals.css](src/app/globals.css) draws the `#ED422D` circle over the original [paper and ink](src/app/sweep.webp). The circle and heading share the same position and radius through `--dot`. The heading turns white inside the circle, which stays centered at 71% across and 35% down and never exceeds 226px in diameter.
-- [layout.tsx](src/app/layout.tsx) loads the [DM Sans font](public/dm-sans-license.txt) and sets the page metadata. The browser icons, Apple touch icon, and social preview live alongside it in `src/app`.
+- [src/cast](src/cast) draws the CAWD wordmark and its dithered shadow on cobalt. [binary.ts](src/cast/binary.ts) shows binary digits inside the letters around the pointer or a finger. [cast.module.css](src/cast/cast.module.css) holds the layout and the link hover sweep.
+- [layout.tsx](src/app/layout.tsx) loads the [Archivo font](public/archivo-license.txt) and sets the page metadata and icons. The favicon files and Apple touch icon live in `public`, and the social preview lives in `src/app`.
