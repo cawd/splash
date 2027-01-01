@@ -7,6 +7,14 @@ export const metadata: Metadata = {
   title: "CAWD — Creativity first.",
   description: "Explore CodeWrap, MLX Chat, and Just Push from CAWD.",
   robots: { index: false, follow: false },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
 };
 
 // Runs before first paint so a hidden switcher never flashes.
