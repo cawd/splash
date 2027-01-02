@@ -12,6 +12,11 @@ window.RELEASE = {
     notify: null, // optional link for updates, e.g. 'mailto:…' or a waitlist URL
   },
 
+  // Serves latest.json from the newest GitHub release. Newer versions found
+  // there replace the version, build and size above and top the changelog.
+  // What is written here shows until then, and whenever it can't be loaded.
+  feed: '/lipsync/latest.json',
+
   requirements: {
     summary: ['macOS 15+', 'iPhone with Face ID'], // Shown under the download button
     list: [

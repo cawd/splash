@@ -36,6 +36,8 @@ rsync -a --delete ../lipsync/site/ public/lipsync/
 
 Set `download.url` in `release.js` to a full `https://` URL, or to a path that starts with `/lipsync/`.
 
+[latest.json/route.ts](src/app/lipsync/latest.json/route.ts) serves `latest.json` from the newest LipSync release on GitHub and caches it for about five minutes. The page reads it to show newer versions and release notes without another deploy. When the file is missing or can't be loaded, the page shows what `release.js` holds.
+
 ## Content and artwork
 
 - [page.tsx](src/app/page.tsx) contains the project names and their links. “Coming soon” is plain text.
