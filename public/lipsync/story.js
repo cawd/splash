@@ -72,9 +72,8 @@
   const bars = [...el.bars.children];
 
   /* ---------- The iPhone ---------- */
-  const PW = 440, INSET = PW * 0.042, GW = PW - 2 * INSET, K = GW / 402, PH = 874 * K + 2 * INSET;
-  el.screen.style.transform = `scale(${K})`;
-  el.phone.querySelector('.glass').style.height = `${874 * K}px`;
+  // iphone-frame.svg is drawn in points around a 402 x 874 screen.
+  const PW = 433.88, PH = 905.87;
   el.device.style.width = `${PW}px`; el.device.style.height = `${PH}px`;
   const wave = Swarm.screen(el.wave, 280, 100, 2);
 

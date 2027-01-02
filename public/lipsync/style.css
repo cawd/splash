@@ -78,9 +78,10 @@ h1 { font-size: clamp(30px, 2.5vw, 42px); line-height: 1.1; font-weight: 500; le
 .fill.on, .carry { background: rgb(241,248,255); box-shadow: inset 0 0 0 .75px rgba(var(--tint), .24); }
 .idle-box { display: flex; align-items: center; gap: 18px; overflow: hidden; font-size: 14px; white-space: nowrap; }
 .lead { position: relative; flex: none; align-self: stretch; width: 104px; background: #fff; box-shadow: inset .75px 0 0 rgba(0,0,0,.09), inset 0 .75px 0 rgba(0,0,0,.09), inset 0 -.75px 0 rgba(0,0,0,.09), inset -1px 0 0 var(--hair); border-radius: 12px 0 0 12px; overflow: hidden; }
-.mini { position: absolute; left: 22px; top: 14px; width: 60px; height: 130px; border-radius: 12px; border: 2px solid #111; box-shadow: 0 0 0 1.5px #c9ccd1, 0 0 0 2px rgba(70,74,84,.6); background: radial-gradient(90% 40% at 10% 10%, #ffb3c8, transparent), radial-gradient(90% 45% at 100% 45%, #7fb2ff, transparent), linear-gradient(160deg, #c3a6ff, #8f9bff 45%, #a9d4ff); }
-.mini i { position: absolute; left: 50%; top: 3px; width: 17px; height: 5px; translate: -50% 0; border-radius: 9px; background: #000; }
-.mini img { position: absolute; left: 13px; top: 22px; width: 30px; height: 30px; border-radius: 7px; }
+.mini { position: absolute; left: 22px; top: 14px; width: 60px; height: 125.3px; }
+.mini::before { content: ""; position: absolute; inset: 2px; border-radius: 9px; background: radial-gradient(90% 40% at 10% 10%, #ffb3c8, transparent), radial-gradient(90% 45% at 100% 45%, #7fb2ff, transparent), linear-gradient(160deg, #c3a6ff, #8f9bff 45%, #a9d4ff); }
+.mini img { position: absolute; left: 15px; top: 22px; width: 30px; height: 30px; border-radius: 7px; }
+.mini .frame { top: 0; left: -0.97px; width: 61.94px; height: 125.3px; border-radius: 0; }
 .lead b { position: absolute; left: 70px; top: 54px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #30c759; color: #fff; box-shadow: 0 0 0 2px #fff; }
 .app .lead svg { width: 16px; height: 16px; stroke-width: 2.2; }
 .live { padding: 12px calc(var(--bleed) + 64px) 12px 14px; }
@@ -97,29 +98,19 @@ h1 { font-size: clamp(30px, 2.5vw, 42px); line-height: 1.1; font-weight: 500; le
 .carry { position: absolute; inset: 0 0 2px; border-radius: 12px; }
 
 .device { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-.device .phone { --w: 440px; }
 
-/* iPhone 17 Pro in silver. --w is the outer width. */
-.phone { --w: 290px; --ar: .46; position: relative; isolation: isolate; flex: none; width: var(--w); padding: calc(var(--w) * .016); border-radius: calc(var(--w) * .178);
-  background: linear-gradient(135deg, #fdfdfd 0%, #c9ccd1 9%, #f1f2f4 22%, #b4b8be 45%, #e6e8eb 62%, #a9adb4 82%, #eef0f2 93%, #c3c6cb 100%);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), inset 0 0 calc(var(--w) * .012) rgba(60,64,72,.6), 0 0 0 .75px rgba(70,74,84,.9), 0 6px 14px rgba(40,30,110,.12), 0 40px 70px -24px rgba(50,35,150,.4); }
-.phone::before { content: ""; position: absolute; inset: calc(var(--w) * .016); border-radius: calc(var(--w) * .162); background: #050506; box-shadow: 0 0 0 1px rgba(40,42,48,.8), inset 0 0 0 1px rgba(255,255,255,.08); }
-.glass { position: relative; margin: calc(var(--w) * .026); aspect-ratio: var(--ar); border-radius: calc(var(--w) * .138); overflow: hidden; background: #fff; isolation: isolate; transform: translateZ(0); }
-.island { position: absolute; left: 50%; top: 1.35%; width: 31%; height: 4.2%; translate: -50% 0; border-radius: 999px; background: #000; }
-.lens-dot { position: absolute; left: calc(50% + 9%); top: calc(1.35% + var(--w) * .022); width: calc(var(--w) * .04); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #5d6cff 0 9%, #1b1f4a 22%, #0b0c18 55%, #17171c 70%); }
-/* Action and volume buttons on the left; side button and Camera Control on the right. */
-.keys-l, .keys-r { position: absolute; width: calc(var(--w) * .014); z-index: -1; border-radius: 2px; }
-.keys-l { left: calc(var(--w) * -.009); top: 17%; height: 4.2%; background: linear-gradient(90deg, #9da1a8, #e9ebee); box-shadow: 0 calc(var(--w) * .17) 0 #c4c7cc, 0 calc(var(--w) * .23) 0 #c4c7cc, 0 calc(var(--w) * .36) 0 #c4c7cc, 0 calc(var(--w) * .42) 0 #c4c7cc; }
-.keys-r { right: calc(var(--w) * -.009); top: 26%; height: 11.5%; background: linear-gradient(270deg, #9da1a8, #e9ebee); }
-.keys-r::after { content: ""; position: absolute; top: calc(var(--w) * .62); right: calc(var(--w) * .004); width: 100%; height: 62%; border-radius: 2px; background: linear-gradient(270deg, #8d9198, #d5d8dc); }
+/* Silver iPhone 17 Pro. The frame lies over the screen, which reaches a little under the bezel. */
+.phone { position: relative; isolation: isolate; width: 433.88px; height: 905.87px; border-radius: 78px; box-shadow: 0 6px 14px rgba(40,30,110,.12), 0 40px 70px -24px rgba(50,35,150,.4); }
+.glass { position: absolute; inset: 12px; border-radius: 64px; overflow: hidden; background: #fff; isolation: isolate; transform: translateZ(0); }
+.frame { position: absolute; left: -3px; top: 0; width: 439.88px; height: 905.87px; max-width: none; display: block; }
 
 
 /* The iPhone's reading screen in its light appearance, in points. */
-.screen { position: absolute; left: 0; top: 0; width: 402px; height: 874px; transform-origin: 0 0; color: #1f1f1f; font: 500 15px/20px var(--font); letter-spacing: -.012em; }
+.screen { position: absolute; left: 3.94px; top: 3.94px; width: 402px; height: 874px; color: #1f1f1f; font: 500 15px/20px var(--font); letter-spacing: -.012em; }
 .screen > * { position: absolute; }
 #touch-art { left: 0; top: 0; width: 402px; height: 874px; }
 #wave { left: 61px; top: 332px; width: 280px; height: 100px; }
-.status { left: 0; right: 0; top: 20px; height: 22px; color: #000; }
+.status { left: 0; right: 0; top: 21.3px; height: 22px; color: #000; }
 .status b { position: absolute; left: 52px; font-size: 17px; line-height: 22px; font-weight: 600; }
 .status svg { position: absolute; right: 34px; top: 4px; width: 78px; height: 14px; }
 .app .status .solid { fill: #000; stroke: none; }
@@ -227,10 +218,10 @@ dialog p { margin-top: 8px; color: var(--mute); text-wrap: balance; }
   .fill { background: rgba(255,255,255,.025); box-shadow: inset 0 0 0 .75px rgba(255,255,255,.09); }
   .fill.on, .carry { background: rgb(35,42,49); box-shadow: inset 0 0 0 .75px rgba(var(--tint), .24); }
   .lead { background: #252525; box-shadow: inset .75px 0 0 rgba(255,255,255,.09), inset 0 .75px 0 rgba(255,255,255,.09), inset 0 -.75px 0 rgba(255,255,255,.09), inset -1px 0 0 var(--hair); }
-  .mini { background: radial-gradient(90% 40% at 5% 5%, #c0706a, transparent), radial-gradient(90% 45% at 100% 45%, #3a8fc4, transparent), linear-gradient(160deg, #9a5fc0, #6a50c0 40%, #4062c0); }
+  .mini::before { background: radial-gradient(90% 40% at 5% 5%, #c0706a, transparent), radial-gradient(90% 45% at 100% 45%, #3a8fc4, transparent), linear-gradient(160deg, #9a5fc0, #6a50c0 40%, #4062c0); }
   .lead b { background: #30d158; box-shadow: 0 0 0 2px #252525; }
 
-  .phone { box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), inset 0 0 calc(var(--w) * .012) rgba(60,64,72,.6), 0 0 0 .75px rgba(20,22,30,.9), 0 6px 14px rgba(0,0,0,.3), 0 40px 70px -24px rgba(0,0,10,.7); }
+  .phone { box-shadow: 0 6px 14px rgba(0,0,0,.3), 0 40px 70px -24px rgba(0,0,10,.7); }
   .glass { background: #000; }
   .screen, .status, .guide svg { color: #fff; }
   .app .status .solid { fill: #fff; }
