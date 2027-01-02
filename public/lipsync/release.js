@@ -18,7 +18,6 @@ window.RELEASE = {
   feed: '/lipsync/latest.json',
 
   requirements: {
-    summary: ['macOS 15+', 'iPhone with Face ID'], // Shown under the download button
     list: [
       ['Mac', 'Apple silicon, macOS 15 or later'],
       ['iPhone', 'iPhone with Face ID, iOS 18 or later'],

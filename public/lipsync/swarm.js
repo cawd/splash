@@ -1,5 +1,5 @@
 // A light canvas version of the particle wave in Mac/PillSwarmRenderer.swift,
-// in its colors for a white pill.
+// in its colors for a light or dark background.
 
 (function () {
   const { sin, cos, exp, sqrt, abs, min, max, floor, round } = Math;
@@ -9,16 +9,20 @@
   const mix = (a, b, t) => a.map((c, i) => c + (b[i] - c) * t);
 
   // Precomputed colors: 6 hues x 2 warmth x 4 focus levels.
-  const COLORS = [];
-  for (let h = 0; h < 6; h++) for (let w = 0; w < 2; w++) for (let f = 0; f < 4; f++) {
-    const c = mix(mix(mix([148, 110, 255], [46, 176, 255], h / 5), [255, 97, 79], w), [92, 84, 230], (f / 3) * 0.8);
-    COLORS.push(`rgb(${c.map(round)})`);
-  }
+  const palette = (core, depth) => {
+    const list = [];
+    for (let h = 0; h < 6; h++) for (let w = 0; w < 2; w++) for (let f = 0; f < 4; f++) {
+      const c = mix(mix(mix([148, 110, 255], [46, 176, 255], h / 5), [255, 97, 79], w), core, (f / 3) * depth);
+      list.push(`rgb(${c.map(round)})`);
+    }
+    return list;
+  };
+  const COLORS = palette([92, 84, 230], 0.8), NIGHT = palette([227, 251, 255], 0.75);
   const buckets = COLORS.map(() => []);
 
   const REST = { a: 0.22, open: 0.12 };
 
-  function wave(g, w, h, o) {
+  function wave(g, w, h, o, dark) {
     const { t, a, open, live } = o.m;
     const phase = 1.68 * t + 0.3 * sin(0.9 * t);
     const sx = w / 2 / o.ex, sy = h / 2 / o.ey;
@@ -40,7 +44,6 @@
         const n1 = hash(i, r), n2 = hash(r + 7, i);
         let y = env * ((0.185 + 0.18 * a + 0.025 * live) * v + (0.068 + 0.345 * a) * sin(crest) + (0.026 + 0.087 * a) * cos(curl));
         y += bell(1.25 * x) * lift + 0.034 * sin(5.4 * x - 0.73 * phase) * bell(0.74 * x) + (0.005 + 0.04 * v * v) * sin(t + 6.28 * n1) * env;
-        if (o.pill) y *= 1.95 / (1 + 0.93 * abs(y));
         const focus = (0.52 + 0.48 * cos(3.2 * x - 1.87 * v - 0.95 * phase)) * 0.51 + (0.5 + 0.5 * cos(crest + 0.36 * sin(curl))) * 0.49;
         const hue = round((0.5 + 0.5 * sin(1.7 * x - 2.7 * v - 0.83 * phase)) * 5);
         const warm = sin(2.5 * x + 2.8 * v + 0.52 * phase) > 0.8 ? 1 : 0;
@@ -49,12 +52,13 @@
       }
     }
     g.globalCompositeOperation = 'source-over';
-    for (const [k, alpha] of [[3.2, 0.07], [1, o.alpha]]) {
+    const colors = dark ? NIGHT : COLORS;
+    for (const [k, alpha] of [[3.2, dark ? 0.1 : 0.07], [1, dark ? 0.95 : o.alpha]]) {
       g.globalAlpha = alpha;
       for (let i = 0; i < buckets.length; i++) {
         const b = buckets[i];
         if (!b.length) continue;
-        g.fillStyle = COLORS[i];
+        g.fillStyle = colors[i];
         g.beginPath();
         for (let j = 0; j < b.length; j += k > 1 ? 9 : 3) {
           const s = b[j + 2] * k;
@@ -68,21 +72,20 @@
   }
 
   // The caller drives the motion, so any moment can be drawn on its own.
-  function add(canvas) {
-    const w = 94, h = 28, k = 4;
-    canvas.width = w * k; canvas.height = h * k;
+  // The wider, flatter wave on the iPhone's reading screen.
+  function screen(canvas, w, h, k) {
+    canvas.width = Math.round(w * k); canvas.height = Math.round(h * k);
     const g = canvas.getContext('2d');
     g.setTransform(k, 0, 0, k, 0, 0);
-    const o = { ex: 1.6, ey: 1.45, rows: 7, sp: 0.045, dot: 1, alpha: 0.85, pill: true, m: { t: 3.2, ...REST, live: 0 } };
+    const o = { ex: 1.6, ey: 1.9, rows: 13, sp: 0.022, dot: 1.7, alpha: 0.9, m: { t: 3.2, ...REST, live: 0 } };
     return {
-      draw(t, live) {
-        // Gentle, syllable-like movement.
+      draw(t, live, dark) {
         const syl = 0.5 + 0.5 * sin(t * 7.1) * sin(t * 2.3 + 1);
-        Object.assign(o.m, { t: 3.2 + t * 0.8, live, a: REST.a + (0.12 + 0.14 * syl) * live, open: REST.open + (0.02 + 0.14 * syl) * live });
-        g.clearRect(0, 0, w, h); wave(g, w, h, o);
+        Object.assign(o.m, { t: 3.2 + t * 0.8, live, a: REST.a + (0.14 + 0.16 * syl) * live, open: REST.open + (0.02 + 0.12 * syl) * live });
+        g.clearRect(0, 0, w, h); wave(g, w, h, o, dark);
       },
     };
   }
 
-  window.Swarm = { add };
+  window.Swarm = { screen };
 })();
