@@ -1,10 +1,10 @@
 // The demo: the iPhone reads a phrase and it lands in History on the Mac.
 // The Mac window and the iPhone each have a panel, and one field of light runs behind both.
-// Every frame is a pure function of time, so the loop can pause or jump.
+// Every frame is a pure function of time, except that the wave keeps drifting from loop to loop.
 // The iPhone screen follows Mobile/src and the landing follows Mac/PhraseLift.swift.
 
 (function () {
-  const { sin, exp, abs, min, max, hypot } = Math;
+  const { exp, min, max, hypot } = Math;
   const $ = (id) => document.getElementById(id);
   const clamp = (x, a = 0, b = 1) => min(b, max(a, x));
   const seg = (t, a, d) => clamp((t - a) / d);
@@ -29,17 +29,35 @@
     ['Cache the search results', '8:40 AM'],
     ['Looks good to me, ship it.', '8:21 AM'],
   ];
-  // Words arrive in small, uneven bursts that fill the given span.
-  const cues = (text, start, length) => {
-    let at = 0;
-    const list = text.split(' ').map((w, i) => { const c = { w, at }; at += 0.6 + 0.5 * abs(sin(i * 2.4 + 1)) + w.length * 0.05; return c; });
-    const k = length / list.at(-1).at;
-    return list.map((c) => ({ w: c.w, at: start + c.at * k }));
-  };
+  // How each word of the prompt is mouthed: [seconds to reach the shape, shape, sideways lean].
+  // A number between words is a pause.
+  const SPOKEN = [
+    [[0.14, 'ae', 0.12], [0.08, 'ae', 0.14], [0.12, 't', 0.1]],
+    [[0.08, 't', -0.04], [0.12, 'eh', -0.16], [0.05, 'eh', -0.16], [0.12, 's', -0.12], [0.12, 't', -0.1]],
+    [[0.08, 'f'], [0.12, 'oh', 0.1], [0.1, 'r', 0.12]],
+    [[0.08, 't', 0.06], [0.1, 'uh', 0.04]],
+    0.6,
+    [[0.1, 'ch', -0.1], [0.11, 'eh', -0.2], [0.1, 'k', -0.18], [0.13, 'aa', 0.05], [0.06, 'aa', 0.1], [0.13, 'oo', 0.2], [0.08, 't', 0.18]],
+    [[0.1, 'f', 0.1], [0.14, 'oh', -0.12], [0.18, 'oo', -0.16]],
+  ];
+  // Builds the mouth's path. Each word shows as its last sound ends.
+  function speak(text, start) {
+    const words = text.split(' '), keys = [[0, 'rest']], cues = [];
+    let at = start;
+    for (const part of SPOKEN) {
+      if (typeof part === 'number') { keys.push([at + 0.14, 'part'], [(at += part), 'part']); continue; }
+      for (const [d, shape, lean] of part) keys.push([(at += d), shape, lean]);
+      cues.push({ w: words[cues.length], at });
+    }
+    keys.push([at + 0.4, 'rest']);
+    return { keys, cues };
+  }
   // Each word shows on the iPhone first and reaches the Mac a moment later.
   const LAG = 0.25, LIFT = 0.6;
   const T = { hold: 0.7, release: 4.6, land: 5.3, back: 8.8, end: 10 };
-  const draft = cues(PROMPT, T.hold + 0.5, 2.5);
+  const speech = speak(PROMPT, T.hold + 0.2);
+  speech.keys.splice(1, 0, [T.hold, 'rest'], [T.hold + 0.2, 'part']);
+  const draft = speech.cues;
 
   const el = {};
   for (const n of document.querySelectorAll('#scene [id]')) el[n.id.replace(/-(\w)/g, (_, c) => c.toUpperCase())] = n;
@@ -75,7 +93,10 @@
   // iphone-frame.svg is drawn in points around a 402 x 874 screen.
   const PW = 433.88, PH = 905.87;
   el.device.style.width = `${PW}px`; el.device.style.height = `${PH}px`;
-  const wave = Swarm.screen(el.wave, 280, 100, 2);
+  const wave = Swarm.screen(el.wave, 308, 176);
+  const lips = Swarm.track(speech.keys, [T.hold, T.release], T.end);
+  // The wave keeps drifting across loops, so its clock carries on from one to the next.
+  let drift = 0, seenAt = 0;
 
   const g = el.touchArt.getContext('2d');
   el.touchArt.width = 201; el.touchArt.height = 437;
@@ -132,6 +153,7 @@
     // Show only the rows that fit, leaving one free for the new phrase.
     const fit = Math.floor((h / k - 42 - 96 - 8) / 44) - 1;
     [...el.rows.children].forEach((n, i) => { n.hidden = i >= fit; });
+    wave.resize(P);
     L = { rh: 44, drop: 96 };
     drawn = -1; lit = -1;
     $('scene').classList.add('ready');
@@ -149,12 +171,12 @@
     op(el.caption, out(seg(t, draft[0].at, 0.16)) * (1 - out(seg(t, T.land, 0.16))));
     const level = r3(still ? (t < T.release ? 1 : 0) : out(seg(t, T.hold, 0.45)) * (1 - inout(seg(t, T.release, 0.4))));
     if (level !== lit) { lit = level; drawTouch(level); }
-    const tick = still ? -2 : Math.floor(t * 30);
-    if (tick !== drawn) {
+    if (t < seenAt - T.end / 2) drift += lips.span;
+    seenAt = t;
+    const tick = still ? (t < T.release ? -2 : -3) : t;
+    if (tick !== drawn && (drawn < 0 || tick < drawn || tick - drawn > wave.step)) {
       drawn = tick;
-      // The wave rests between phrases, so the clock can jump back there unseen.
-      const clock = t < T.land + 1 ? t : t - T.end;
-      wave.draw(still ? 1.3 : 12 + clock, still ? (t < T.release ? 1 : 0) : span(t, T.hold, T.release, 0.4, 0.4), dark);
+      wave.draw(still ? Swarm.frozen(t < T.release ? 0.5 : 0) : lips.state(t, drift), dark);
     }
 
     // Mac: the draft fills the status box, then drops into History.
@@ -171,7 +193,7 @@
     draft.forEach((c, i) => op(live[i], still ? 1 : out(seg(t, c.at + LAG, 0.18))));
     const dec = still ? 0 : seg(t, T.release + 0.1, 0.15);
     op(el.bars, 1 - dec); op(el.spin, dec);
-    const lv = still ? 0.6 : 0.5 + 0.5 * sin(t * 9) * sin(t * 3.1), o = still ? 0.5 : 0.5 + 0.5 * sin(t * 7 + 1);
+    const lv = still ? 0.6 : lips.activity(t - 0.1), o = still ? 0.5 : min(1, 1.4 * lips.opening(t - 0.1));
     [4 + 3 * lv, 8 + 5 * lv, 12 + 5 * o, 7 + 3 * o + 4 * lv, 4 + 2 * lv].forEach((v, i) => px(bars[i], 'height', v));
     if (dec > 0 && !landed) tf(el.spin, `rotate(${Math.floor(t * 12) * 45}deg)`);
 
