@@ -17,7 +17,7 @@ window.RELEASE = {
     list: [
       ['Mac', 'Apple silicon, macOS 15 or later'],
       ['iPhone', 'iPhone with Face ID, iOS 18 or later'],
-      ['Storage', 'About 12 GB free for setup, including 6.8 GB of models'],
+      ['Storage', '12 GB for setup and local models'],
       ['Connection', 'Both devices on the same Wi-Fi'],
       ['Language', 'English'],
     ],
