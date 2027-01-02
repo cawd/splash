@@ -36,6 +36,7 @@ h1 span { display: block; color: var(--faint); }
 .cta { margin-top: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 550; font-size: 15px; white-space: nowrap; cursor: pointer; background: var(--ink); color: #fff; transition: transform .15s ease-out, background .15s; }
 .btn:hover { background: #2e2b52; }
+.btn svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .btn:active { transform: scale(.98); }
 .meta { min-height: 20px; font-size: 13px; line-height: 20px; color: var(--mute); font-variant-numeric: tabular-nums; transition: color .15s; }
 .meta:hover { color: var(--ink); }
@@ -46,7 +47,8 @@ h1 span { display: block; color: var(--faint); }
 .facts li { white-space: nowrap; }
 
 .stage { position: relative; isolation: isolate; overflow: hidden; border-radius: 22px; min-width: 0; background: linear-gradient(160deg, #dcd8ff, #c9d6ff 55%, #f3d9e6); }
-#light { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
+/* The canvas rounds its own corners; Chrome can punch holes in them otherwise. */
+#light { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; border-radius: inherit; }
 #light.no-gl { background: radial-gradient(50% 50% at 80% 15%, #a99bff, transparent), radial-gradient(40% 40% at 10% 85%, #8fb4ff, transparent), radial-gradient(25% 25% at 85% 90%, #ffb3a6, transparent); }
 .scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none; -webkit-user-select: none; }
 .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; visibility: hidden; }

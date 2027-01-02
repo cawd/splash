@@ -192,7 +192,8 @@
 
     // One fixed view. The pill keeps to the stage's right edge, or its bottom edge on narrow screens.
     const pad = narrow ? 18 : clamp(vw * 0.05, 24, 64), edge = 10, room = narrow ? 36 : 48;
-    const foot = still || (narrow && matchMedia('(hover: none)').matches) ? 36 : 0;
+    // On narrow screens the step picker needs its full height clear of the pill.
+    const foot = still ? (narrow ? 56 : 36) : narrow && matchMedia('(hover: none)').matches ? 36 : 0;
     const side = edge + 32 + room;
     const below = narrow ? max(0, L.top + ah + side - winH) : 0;
     const s = narrow ? min(1.6, (vw - 2 * pad) / winW, (vh - pad - foot) / (winH + below))
@@ -248,7 +249,9 @@
     op(el.cards, mix(1, L.narrow || still ? 0.2 : 0.45, won));
     set(el.cards, 'filter', won > 0 && !still ? `blur(${r3(5 * won)}px)` : 'none');
     const [held, other] = L.onPhone ? [el.phoneCard, null] : [el.macCard, el.phoneCard];
-    if (other) op(other, mix(1, 0.4, reading));
+    // Reset what the other layout left on the iPhone card.
+    op(el.phoneCard, other ? mix(1, 0.4, reading) : 1);
+    if (other) set(other, '--lit', 0);
     set(held, '--lit', r3(reading));
     const choice = 1 - out(seg(t, T.hold, 0.15));
     // Badges stay opaque and shrink away, so the cards never show through them.
