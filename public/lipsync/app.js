@@ -9,16 +9,40 @@
   const day = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
   /* ---------- Release info ---------- */
-  $('#meta').innerHTML = [D.url && `v${R.version}`, ...Q.summary].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join(' ');
-  $('#log').innerHTML = R.changelog.map((e) => `<li class="entry"><header><h3>v${esc(e.version)}</h3><time datetime="${esc(e.date)}">${day(e.date)}</time></header><ul>${e.notes.map(([lead, detail]) => `<li><b>${esc(lead)}</b> ${esc(detail)}</li>`).join('')}</ul></li>`).join('');
   $('#req').innerHTML = Q.list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   const older = $('#older');
-  older.hidden = R.changelog.length <= 2;
+  const showRelease = () => {
+    $('#meta').innerHTML = [D.url && `v${R.version}`, ...Q.summary].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join(' ');
+    $('#log').innerHTML = R.changelog.map((e) => `<li class="entry"><header><h3>v${esc(e.version)}</h3><time datetime="${esc(e.date)}">${day(e.date)}</time></header><ul>${e.notes.map(([lead, detail]) => `<li>${lead ? `<b>${esc(lead)}</b> ` : ''}${esc(detail)}</li>`).join('')}</ul></li>`).join('');
+    older.hidden = R.changelog.length <= 2;
+  };
+  showRelease();
   older.onclick = () => {
     const all = $('#log').classList.toggle('all');
     older.setAttribute('aria-expanded', all);
     older.textContent = all ? 'Show fewer releases' : 'Show earlier releases';
   };
+
+  // Pick up releases published since release.js was written.
+  const order = (v) => String(v).split('.').map(Number);
+  const newer = (a, b) => { const x = order(a), y = order(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+  const isVersion = (v) => typeof v === 'string' && /^\d+\.\d+\.\d+$/.test(v);
+  const isEntry = (e) => e && isVersion(e.version) && /^\d{4}-\d\d-\d\d$/.test(e.date) && Array.isArray(e.notes)
+    && e.notes.every((n) => Array.isArray(n) && n.length === 2 && n.every((t) => typeof t === 'string'));
+  if (R.feed && D.url && window.fetch) {
+    fetch(R.feed, { headers: { Accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((live) => {
+        if (!live || !isVersion(live.version) || !newer(live.version, R.version)) return;
+        const fresh = (Array.isArray(live.changelog) ? live.changelog : []).filter((e) => isEntry(e) && newer(e.version, R.version));
+        R.changelog = [...fresh.sort((a, b) => (newer(a.version, b.version) ? -1 : 1)), ...R.changelog];
+        R.version = live.version;
+        R.build = /^\d+$/.test(String(live.build)) ? String(live.build) : '';
+        D.size = typeof live.download?.size === 'string' ? live.download.size : '';
+        showRelease();
+      })
+      .catch(() => {});
+  }
 
   const dlg = $('#soon');
   for (const dl of $$('[data-download]')) {
