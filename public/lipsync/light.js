@@ -1,5 +1,6 @@
-// Procedural light: a pale wash with a few soft silk folds behind the demo.
-// All geometry is in CSS pixels, measured from the top left of the canvas.
+// Procedural light: a pale wash, or a deep one in dark mode, with a few soft silk folds behind the demo.
+// All geometry is in CSS pixels, measured from the top left of the whole field.
+// Each canvas shows one part of that field, so the light runs on across panels.
 
 (function () {
   const FRAG = `precision highp float;
@@ -64,26 +65,39 @@ void silk(inout vec3 col, vec2 p, vec2 o, float tilt, float w, vec2 len, float s
 
 void main(){
   vec2 frag = gl_FragCoord.xy;
-  vec2 p = vec2(frag.x/uK, uRes.y-frag.y/uK);
+  vec2 p = uPart.xy+vec2(frag.x/uK, uPart.z-frag.y/uK);
   vec2 uv = p/uRes;
   float S = max(uRes.x, uRes.y);
   float t = uTime;
   vec2 cool = vec2(0.);
 
+  vec3 col;
+  float k = S/1000.;
+  vec2 q = p/k;
+  vec2 R = uRes/k;
+  if (uDark > .5) {
+  // The same light at night.
+  col = mix(vec3(.13,.12,.28), vec3(.10,.13,.28), smoothstep(0.,1.,uv.y));
+  col = mix(col, vec3(.30,.22,.70), glow(uv, vec2(.92+.02*sin(t*.3), .02), vec2(.55,.45))*.8);
+  col = mix(col, vec3(.13,.28,.68), glow(uv, vec2(.02, .95+.02*cos(t*.27)), vec2(.5,.45))*.8);
+  col = mix(col, vec3(.66,.28,.32), glow(uv, vec2(.98, 1.02), vec2(.38,.3))*.7);
+  vec3 A = col;
+  silk(A,q,vec2(R.x*.30,R.y*.95), .25, 420., vec2(500.,900.), 5.6, DEEP, BLUE*.75, mix(BLUE,ICE,.5)*.8, .6,.35,cool);
+  silk(A,q,vec2(R.x*.95,R.y*.55), .2, 380., vec2(700.,800.), 2.2, DEEP, IRIS*.75, mix(IRIS,PEARL,.4)*.8, .6,.35,cool);
+  col = mix(col, A, .75+.1*uLive);
+  } else {
   // A pale wash of the same colors.
-  vec3 col = mix(vec3(.90,.89,1.), vec3(.84,.89,1.), smoothstep(0.,1.,uv.y));
+  col = mix(vec3(.90,.89,1.), vec3(.84,.89,1.), smoothstep(0.,1.,uv.y));
   col = mix(col, vec3(.70,.64,1.), glow(uv, vec2(.92+.02*sin(t*.3), .02), vec2(.55,.45))*.85);
   col = mix(col, vec3(.56,.70,1.), glow(uv, vec2(.02, .95+.02*cos(t*.27)), vec2(.5,.45))*.8);
   col = mix(col, vec3(1.,.74,.70), glow(uv, vec2(.98, 1.02), vec2(.38,.3))*.8);
   col = mix(col, PEARL, glow(uv, vec2(.45,.5), vec2(.45,.4))*.6);
 
   vec3 A = col;
-  float k = S/1000.;
-  vec2 q = p/k;
-  vec2 R = uRes/k;
   silk(A,q,vec2(R.x*.30,R.y*.95), .25, 420., vec2(500.,900.), 5.6, vec3(.75,.8,1.), mix(BLUE,ICE,.45), PEARL, .55,.35,cool);
   silk(A,q,vec2(R.x*.95,R.y*.55), .2, 380., vec2(700.,800.), 2.2, vec3(.8,.78,1.), mix(IRIS,vec3(.8,.78,1.),.45), PEARL, .6,.35,cool);
   col = mix(col, A, .75+.1*uLive);
+  }
 
   col += (hash(frag)-0.5)*uGrain;
   gl_FragColor = vec4(col,1.);
@@ -100,7 +114,7 @@ void main(){
     };
     const pr = gl.createProgram();
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG.replace('void main(){', 'uniform float uDark;\nuniform vec3 uPart; // left, top and height of this canvas\nvoid main(){')));
     gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
     gl.useProgram(pr);
@@ -109,20 +123,22 @@ void main(){
     const a = gl.getAttribLocation(pr, 'a');
     gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     const U = {};
-    const F = ['uTime', 'uLive'];
-    for (const n of ['uRes', 'uK', 'uGrain', ...F]) U[n] = gl.getUniformLocation(pr, n);
+    const F = ['uTime', 'uLive', 'uDark'];
+    for (const n of ['uRes', 'uPart', 'uK', 'uGrain', ...F]) U[n] = gl.getUniformLocation(pr, n);
     let budget = 1100000, grain = 0.02;
     const dbg = gl.getExtension('WEBGL_debug_renderer_info');
     if (dbg && /swiftshader|llvmpipe|software/i.test(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL))) { budget = 260000; grain = 0.012; }
     return {
       degrade() { if (budget <= 90000) return false; budget = Math.max(90000, budget * 0.6); return true; },
-      resize(w, h) {
+      // w and h size the whole field; part is the box this canvas covers.
+      resize(w, h, part) {
         const k = Math.min(1.5, Math.max(1, devicePixelRatio), Math.sqrt(budget / (w * h)));
-        canvas.width = Math.max(1, Math.round(w * k)); canvas.height = Math.max(1, Math.round(h * k));
+        canvas.width = Math.max(1, Math.round(part.w * k)); canvas.height = Math.max(1, Math.round(part.h * k));
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.uniform1f(U.uGrain, grain);
-        gl.uniform1f(U.uK, canvas.height / h);
+        gl.uniform1f(U.uK, canvas.height / part.h);
         gl.uniform2f(U.uRes, w, h);
+        gl.uniform3f(U.uPart, part.x, part.y, part.h);
       },
       draw(s) {
         for (const n of F) gl.uniform1f(U[n], s[n]);
