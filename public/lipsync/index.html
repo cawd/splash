@@ -13,61 +13,133 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<main>
 <div class="hero" id="top">
   <canvas id="light" aria-hidden="true"></canvas>
 
-  <header class="nav">
-    <a class="brand" href="#top"><img src="icon.svg" width="28" height="28" alt="">LipSync</a>
-  </header>
-
-  <main class="intro">
-    <h1 class="rise">Prompt in silence.</h1>
-    <p class="lede rise" style="--i:1">Mouth a prompt to your iPhone and LipSync types it on your Mac.</p>
+  <div class="intro" id="intro">
+    <h1 class="brand rise"><img src="icon.svg" width="56" height="56" alt="">LipSync</h1>
     <div class="cta rise" style="--i:2">
-      <a class="btn" id="download" href="#requirements"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8.5M4.5 7.2 8 10.7l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download for Mac</span></a>
+      <a class="btn" id="download" data-download href="#requirements"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8.5M4.5 7.2 8 10.7l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download for Mac</span></a>
     </div>
     <a class="meta rise" style="--i:3" id="meta" href="#requirements"></a>
-  </main>
+    <ul class="facts rise" style="--i:4">
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.8 8.6V5.8a2.8 2.8 0 0 0-5.3-1.2M7.2 7.6v2.2a2.8 2.8 0 0 0 4.3 2.3M4.5 9.5a5.5 5.5 0 0 0 9 4.2M15.5 9.5c0 .8-.2 1.6-.5 2.3M10 15v2.5M3 3l14 14"/></svg>No microphone</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="2"/><path d="M8 2.5V5m4-2.5V5M8 15v2.5m4-2.5v2.5M2.5 8H5m-2.5 4H5m10-4h2.5M15 12h2.5"/></svg>Runs locally</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>Private</li>
+    </ul>
+  </div>
 
-  <section class="stage" id="stage" data-phase="idle" aria-label="Demo of the LipSync Mac app">
-    <div class="win" id="win" data-sidebar="open">
-      <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
-      <button class="act toggle" id="toggle" aria-controls="side" aria-expanded="true" aria-label="Hide Sidebar"><span><i></i></span></button>
-      <div class="side" id="side" role="group" aria-label="Sidebar"></div>
-      <div class="detail">
-        <div class="head"><button class="conn" id="conn" aria-label="Disconnect iPhone"><i></i><span aria-hidden="true">Disconnect</span></button></div>
-        <div class="body">
-          <button class="plate" id="plate"></button>
-          <div class="review" id="review" role="group" aria-label="Check phrase" tabindex="-1" hidden></div>
-          <div class="scroller">
-            <div class="pane" id="pane"></div>
-            <i class="thumb" id="thumb" aria-hidden="true"></i>
+  <section class="stage app" id="stage" data-phase="idle" aria-label="LipSync on Mac and iPhone">
+    <div class="mac" id="mac">
+      <div class="desk" id="desk">
+        <div class="menubar" aria-hidden="true">
+          <span class="menus"><b>Agent</b><span>File</span><span>Edit</span><span>View</span><span>Window</span></span>
+          <span class="extras">
+            <span class="status-item"><svg viewBox="0 0 18 18" width="18" height="18"><rect x="1.25" y="4.75" width="15.5" height="8.5" rx="4.25" stroke-width="1.5"/><path d="M6.75 9h4.5" stroke-width="1.5"/></svg></span>
+            <svg class="wifi" viewBox="0 0 18 14" width="16" height="13" aria-hidden="true"><path d="M1.5 5a11 11 0 0 1 15 0M4.3 8a7 7 0 0 1 9.4 0M7.2 11a3 3 0 0 1 3.6 0" stroke-width="1.7"/></svg>
+            <time>9:41 AM</time>
+          </span>
+        </div>
+
+        <div class="agent" aria-hidden="true">
+          <div class="bar"><div class="lights"><i></i><i></i><i></i></div><span class="tab">storefront</span><span class="branch">main</span></div>
+          <div class="chat">
+            <div class="me">why is the build failing on main</div>
+            <div class="steps"><div><i>●</i>Run <code>pnpm build</code></div><div><i>●</i>Read <code>src/cart/total.ts</code></div></div>
+            <p><code>subtotal</code> can be undefined for an empty cart. I added a fallback.</p>
+          </div>
+          <div class="composer" id="composer">
+            <div class="fieldwrap" id="field"></div>
+            <div class="tools"><span>Agent</span><span>~/code/storefront</span><span id="send"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M4 7.5l4-4 4 4" stroke-width="1.8"/></svg></span></div>
           </div>
         </div>
+
+        <div class="win" id="win">
+          <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="toggle" aria-hidden="true"><span><i></i></span></span>
+          <div class="side" id="side" role="group" aria-label="Sidebar"></div>
+          <div class="detail">
+            <div class="head"><i class="conn" title="Connected"></i></div>
+            <div class="body">
+              <div class="plate" id="plate"></div>
+              <div class="scroller">
+                <div class="pane" id="pane"></div>
+                <i class="thumb" id="thumb" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="pill" id="pill" data-mode="hidden" aria-hidden="true"><canvas></canvas></span>
+      </div>
+    </div>
+
+    <div class="phone" id="phone">
+      <i class="keys-l" aria-hidden="true"></i><i class="keys-r" aria-hidden="true"></i>
+      <div class="glass">
+        <img src="media/iphone.jpg" alt="The LipSync iPhone app while dictating a phrase">
+        <video id="loop" src="media/iphone.mp4" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Recording of the LipSync iPhone app: hold the screen to dictate a phrase"></video>
+        <i class="island" aria-hidden="true"></i>
       </div>
     </div>
     <p class="sr" id="live" aria-live="polite"></p>
   </section>
-
-  <dl class="facts">
-    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.8 8.6V5.8a2.8 2.8 0 0 0-5.3-1.2M7.2 7.6v2.2a2.8 2.8 0 0 0 4.3 2.3M4.5 9.5a5.5 5.5 0 0 0 9 4.2M15.5 9.5c0 .8-.2 1.6-.5 2.3M10 15v2.5M3 3l14 14"/></svg>No microphone</dt><dd>No audio is ever captured</dd></div>
-    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="2"/><path d="M8 2.5V5m4-2.5V5M8 15v2.5m4-2.5v2.5M2.5 8H5m-2.5 4H5m10-4h2.5M15 12h2.5"/></svg>Runs locally</dt><dd>Models run on your Mac</dd></div>
-    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>Private</dt><dd>Camera frames are never saved</dd></div>
-  </dl>
 </div>
 
-<div class="below">
-  <section id="changelog" aria-labelledby="log-title">
-    <h2 id="log-title">Changelog</h2>
-    <ol id="log"></ol>
-  </section>
-  <section id="requirements" aria-labelledby="req-title">
-    <h2 id="req-title">Requirements</h2>
-    <dl class="req" id="req"></dl>
-  </section>
-</div>
+<div class="more">
+  <div class="tiles">
+    <section class="panel tile" aria-labelledby="t1">
+      <div class="art app" aria-hidden="true">
+        <div class="mini locked">
+          <div class="screen">
+            <canvas class="glow" id="glow2" width="180" height="380"></canvas>
+            <canvas class="swarm" data-swarm></canvas>
+            <p class="caption">refactor the checkout flow so the totals live in one place and add tests for discounts</p>
+            <div class="guide"><i data-icon="lock"></i><span>Tap anywhere to stop</span></div>
+          </div>
+        </div>
+      </div>
+      <h2 id="t1">Go hands-free. <span>Slide up to lock. No time limit.</span></h2>
+    </section>
 
-<footer><span><img src="icon.svg" width="20" height="20" alt="">LipSync</span></footer>
+    <section class="panel tile" aria-labelledby="t2">
+      <div class="art app">
+        <div class="expand">
+          <div class="chips" id="chips" role="group" aria-label="Shortcut phrases"></div>
+          <svg class="down" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+          <p class="out" id="out" aria-live="polite"></p>
+        </div>
+      </div>
+      <h2 id="t2">Shortcuts. <span>A few words become a full prompt.</span></h2>
+    </section>
+
+    <section class="panel tile" aria-labelledby="t3">
+      <div class="art app learn">
+        <div class="review" id="sample" role="group" aria-label="Example correction prompt" tabindex="-1"></div>
+        <span class="pill" data-mode="learning" aria-hidden="true"><i></i></span>
+      </div>
+      <h2 id="t3">Learns your words. <span>Fix a misread once. LipSync remembers.</span></h2>
+    </section>
+  </div>
+
+  <div class="info">
+    <section class="panel" id="requirements" aria-labelledby="req-title">
+      <h2 id="req-title">Requirements</h2>
+      <dl class="req" id="req"></dl>
+    </section>
+    <section class="panel" id="changelog" aria-labelledby="log-title">
+      <h2 id="log-title">Changelog</h2>
+      <ol id="log"></ol>
+      <button class="older" id="older" aria-expanded="false" aria-controls="log" hidden>Show earlier releases</button>
+    </section>
+  </div>
+
+  <footer>
+    <span><img src="icon.svg" width="28" height="28" alt="">LipSync</span>
+    <a class="btn" data-download href="#requirements"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8.5M4.5 7.2 8 10.7l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download for Mac</span></a>
+  </footer>
+</div>
+</main>
 
 <dialog id="soon" aria-labelledby="soon-title">
   <img src="icon.svg" width="56" height="56" alt="">
@@ -83,6 +155,8 @@
 
 <script src="release.js"></script>
 <script src="light.js"></script>
+<script src="loop.js"></script>
+<script src="swarm.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

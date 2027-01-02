@@ -67,55 +67,51 @@ void main(){
   vec2 p = vec2(frag.x/uK, uRes.y-frag.y/uK);
   float cx=uWin.x, top=uWin.y, hw=uWin.z, H=uWin.w, bot=top+H;
   float L=cx-hw, R=cx+hw;
-  float room = L;                                   // space beside the window
-  float wide = smoothstep(60.,120.,room);
-  float m = clamp(room,170.,420.);
+  float wide = uCopy.w;                             // 1 when the copy sits beside the demo
+  float m = clamp(hw*0.55,200.,320.);
   vec2 cool = vec2(0.);
 
   vec3 col = GROUND;
-  col = mix(col, DEEP*1.6, glow(p,vec2(cx,top+H*0.35),vec2(hw+m*1.2,H*1.1)));
+  col = mix(col, DEEP*1.6, glow(p,vec2(cx,top+H*0.45),vec2(hw+m*0.8,H*0.9)));
   col = mix(col, IRIS*0.75, glow(p,vec2(cx+hw*0.4,top+mix(140.,40.,wide)),vec2(hw*1.15,230.))*0.75);
   col = mix(col, BLUE*0.6, glow(p,vec2(L-40.,top+H*0.5),vec2(280.,280.))*0.55);
-  float by = uCopy.w;
 
   vec3 A = col, B = col;
   if (wide>0.) {
-    // Desktop composition, anchored to the window edges.
+    // Desktop composition, anchored to the edges of the demo.
     float up = 680., dn = 460.;
-    silk(A,p,vec2(R+m*0.85,top-40.), 0.16, m*1.0, vec2(dn*1.3,up), 1.2, DEEP,IRIS*0.7,BLUE, 0.9,0.45,cool);
-    silk(A,p,vec2(L-m*0.62,top+H*0.4), -0.14, m*0.8, vec2(dn,up*0.85), 4.4, DEEP,IRIS*0.75,BLUE*0.95, 0.9,0.35,cool);
-    silk(A,p,vec2(L-min(90.,room*0.3),top+H*0.45), -0.1, m*0.75, vec2(dn,300.), 5.6, IRIS*0.4,BLUE,ICE, 0.95,0.04,cool);
-    silk(A,p,vec2(R+min(m*0.36,room*0.45),top+H*0.4), 0.06, m*0.8, vec2(dn*1.1,up), 2.2, IRIS*0.4,mix(IRIS,BLUE,0.55),ICE, 0.95,0.04,vec2(-90.,1.));
-    silk(A,p,vec2(R+m*0.72,top+H*0.7), -0.15, 140., vec2(280.,440.), 4.0, IRIS*0.4,mix(IRIS,BLUE,0.3),mix(ICE,IRIS,0.35), 0.8,0.08,cool);
+    silk(A,p,vec2(R+m*0.5,top-40.), 0.16, m*1.0, vec2(dn*1.3,up), 1.2, DEEP,IRIS*0.7,BLUE, 0.9,0.45,cool);
+    silk(A,p,vec2(L-m*0.3,top+H*0.5), -0.14, m*0.8, vec2(dn,up*0.85), 4.4, DEEP,IRIS*0.75,BLUE*0.95, 0.9,0.35,cool);
+    silk(A,p,vec2(L-30.,top+H*0.62), -0.1, m*0.75, vec2(dn,380.), 5.6, IRIS*0.4,BLUE,ICE, 0.95,0.04,cool);
+    silk(A,p,vec2(cx+hw*0.42,top+H*0.45), 0.06, m*0.8, vec2(dn*1.2,up), 2.2, IRIS*0.4,mix(IRIS,BLUE,0.55),ICE, 0.95,0.04,vec2(-250.,1.));
+    silk(A,p,vec2(R+m*0.12,top+H*0.62), -0.15, 150., vec2(320.,520.), 4.0, IRIS*0.4,mix(IRIS,BLUE,0.3),mix(ICE,IRIS,0.35), 0.85,0.08,cool);
   }
   if (wide<1.) {
-    // Narrow composition: one fold beside the button, one below the window.
+    // Narrow composition around the stacked demo.
     silk(B,p,vec2(R+60.,top+H*0.5), 0.1, 220., vec2(380.,460.), 1.0, DEEP,IRIS*0.7,BLUE, 0.85,0.5,cool);
     silk(B,p,vec2(L+120.,top+H*0.6), -0.1, 200., vec2(380.,380.), 4.2, DEEP,IRIS*0.6,BLUE*0.9, 0.8,0.5,cool);
-    silk(B,p,vec2(cx+max(204.,hw*0.8),by+5.), -0.3, 100., vec2(320.,190.), 1.57, IRIS*0.4,mix(IRIS,BLUE,0.55),ICE, 0.95,0.05,cool);
-    silk(B,p,vec2(cx-hw*0.3,top+60.), 0.1, 150., vec2(220.,110.), 0.5, IRIS*0.4,BLUE,ICE, 0.85,0.07,cool);
-    silk(B,p,vec2(cx+hw*0.55,bot+14.), 0.5, 170., vec2(200.,260.), 1.57, IRIS*0.4,BLUE,ICE, 0.9,0.08,vec2(0.,1.));
+    silk(B,p,vec2(cx+max(204.,hw*0.8),top-60.), -0.3, 100., vec2(320.,190.), 1.57, IRIS*0.4,mix(IRIS,BLUE,0.55),ICE, 0.95,0.05,cool);
+    silk(B,p,vec2(cx-hw*0.62,top+H*0.78), 0.1, 150., vec2(240.,200.), 0.5, IRIS*0.4,BLUE,ICE, 0.85,0.07,cool);
+    silk(B,p,vec2(cx+hw*0.72,top+H*0.8), 0.3, 160., vec2(220.,240.), 1.57, IRIS*0.4,BLUE,ICE, 0.9,0.08,vec2(0.,1.));
   }
   col = mix(B,A,wide);
 
-  // A gentle lift near the window while reading.
+  // A gentle lift near the demo while reading.
   float dw = box(p,vec2(cx,top+H*0.5),vec2(hw,H*0.5));
   col *= 1.+0.07*uLive*exp(-max(dw,0.)/260.);
 
-  // Keep the copy on calm ground with soft elliptical falloffs.
-  float dc = box(p,vec2(cx,(uCopy.y+uCopy.z)*0.5-20.),vec2(uCopy.x*0.8,(uCopy.z-uCopy.y)*0.5));
-  float calm = smoothstep(0.,260.,dc);
-  vec2 mc = vec2(cx,uCopy.z-10.);
-  float meta = smoothstep(0.15,0.75,glow(p,mc,vec2(240.,mix(60.,70.,wide))));
-  float above = smoothstep(by-170.,by+20.,p.y);
-  float keep = mix(mix(0.1,1.,above)*mix(1.,0.5,meta), mix(0.15,1.,calm)*mix(1.,0.2,meta), wide);
+  // Keep the copy on calm ground.
+  float dc = box(p,vec2(uCopy.x*0.5,(uCopy.y+uCopy.z)*0.5),vec2(uCopy.x*0.5,(uCopy.z-uCopy.y)*0.5));
+  float calm = mix(0.08,1.,smoothstep(-10.,150.,dc));
+  float above = mix(0.1,1.,smoothstep(uCopy.z-120.,uCopy.z+60.,p.y));
+  float keep = mix(above, calm, wide);
 
-  // Long fade out below the window.
-  float down = 1.-smoothstep(bot-mix(10.,150.,wide), min(uRes.y-8.,bot+mix(70.,400.,wide)), p.y);
+  // Long fade out below the demo.
+  float down = 1.-smoothstep(bot-mix(40.,120.,wide), min(uRes.y-8.,bot+mix(160.,300.,wide)), p.y);
   down = mix(down, down*down, 0.6);
-  float navFade = smoothstep(20.,190.,p.y);
+  float topFade = smoothstep(0.,160.,p.y);
   float sides = 1.-smoothstep(hw+m*0.9,hw+m*1.9,abs(p.x-cx));
-  col = mix(GROUND,col,keep*down*mix(0.2,1.,navFade)*sides*uIntro);
+  col = mix(GROUND,col,keep*down*mix(0.2,1.,topFade)*sides*uIntro);
   col = col/(1.+max(col-0.92,0.)*0.8);
   col += (hash(frag)-0.5)*uGrain*smoothstep(0.,0.1,down);
   gl_FragColor = vec4(col,1.);
