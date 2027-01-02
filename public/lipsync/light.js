@@ -1,4 +1,4 @@
-// Procedural light: a few silk folds on one diagonal behind the demo.
+// Procedural light: a pale wash with a few soft silk folds behind the demo.
 // All geometry is in CSS pixels, measured from the top left of the canvas.
 
 (function () {
@@ -65,55 +65,27 @@ void silk(inout vec3 col, vec2 p, vec2 o, float tilt, float w, vec2 len, float s
 void main(){
   vec2 frag = gl_FragCoord.xy;
   vec2 p = vec2(frag.x/uK, uRes.y-frag.y/uK);
-  float cx=uWin.x, top=uWin.y, hw=uWin.z, H=uWin.w, bot=top+H;
-  float L=cx-hw, R=cx+hw;
-  float wide = uCopy.w;                             // 1 when the copy sits beside the demo
-  float m = clamp(hw*0.55,200.,320.);
+  vec2 uv = p/uRes;
+  float S = max(uRes.x, uRes.y);
+  float t = uTime;
   vec2 cool = vec2(0.);
 
-  vec3 col = GROUND;
-  col = mix(col, DEEP*1.6, glow(p,vec2(cx,top+H*0.45),vec2(hw+m*0.8,H*0.9)));
-  col = mix(col, IRIS*0.75, glow(p,vec2(cx+hw*0.4,top+mix(140.,40.,wide)),vec2(hw*1.15,230.))*0.75);
-  col = mix(col, BLUE*0.6, glow(p,vec2(L-40.,top+H*0.5),vec2(280.,280.))*0.55);
+  // A pale wash of the same colors.
+  vec3 col = mix(vec3(.90,.89,1.), vec3(.84,.89,1.), smoothstep(0.,1.,uv.y));
+  col = mix(col, vec3(.70,.64,1.), glow(uv, vec2(.92+.02*sin(t*.3), .02), vec2(.55,.45))*.85);
+  col = mix(col, vec3(.56,.70,1.), glow(uv, vec2(.02, .95+.02*cos(t*.27)), vec2(.5,.45))*.8);
+  col = mix(col, vec3(1.,.74,.70), glow(uv, vec2(.98, 1.02), vec2(.38,.3))*.8);
+  col = mix(col, PEARL, glow(uv, vec2(.45,.5), vec2(.45,.4))*.6);
 
-  vec3 A = col, B = col;
-  if (wide>0.) {
-    // Desktop composition, anchored to the edges of the demo.
-    float up = 680., dn = 460.;
-    silk(A,p,vec2(R+m*0.5,top-40.), 0.16, m*1.0, vec2(dn*1.3,up), 1.2, DEEP,IRIS*0.7,BLUE, 0.9,0.45,cool);
-    silk(A,p,vec2(L-m*0.3,top+H*0.5), -0.14, m*0.8, vec2(dn,up*0.85), 4.4, DEEP,IRIS*0.75,BLUE*0.95, 0.9,0.35,cool);
-    silk(A,p,vec2(L-30.,top+H*0.62), -0.1, m*0.75, vec2(dn,380.), 5.6, IRIS*0.4,BLUE,ICE, 0.95,0.04,cool);
-    silk(A,p,vec2(cx+hw*0.42,top+H*0.45), 0.06, m*0.8, vec2(dn*1.2,up), 2.2, IRIS*0.4,mix(IRIS,BLUE,0.55),ICE, 0.95,0.04,vec2(-250.,1.));
-    silk(A,p,vec2(R+m*0.12,top+H*0.62), -0.15, 150., vec2(320.,520.), 4.0, IRIS*0.4,mix(IRIS,BLUE,0.3),mix(ICE,IRIS,0.35), 0.85,0.08,cool);
-  }
-  if (wide<1.) {
-    // Narrow composition around the stacked demo.
-    silk(B,p,vec2(R+60.,top+H*0.5), 0.1, 220., vec2(380.,460.), 1.0, DEEP,IRIS*0.7,BLUE, 0.85,0.5,cool);
-    silk(B,p,vec2(L+120.,top+H*0.6), -0.1, 200., vec2(380.,380.), 4.2, DEEP,IRIS*0.6,BLUE*0.9, 0.8,0.5,cool);
-    silk(B,p,vec2(cx+max(204.,hw*0.8),top-60.), -0.3, 100., vec2(320.,190.), 1.57, IRIS*0.4,mix(IRIS,BLUE,0.55),ICE, 0.95,0.05,cool);
-    silk(B,p,vec2(cx-hw*0.62,top+H*0.78), 0.1, 150., vec2(240.,200.), 0.5, IRIS*0.4,BLUE,ICE, 0.85,0.07,cool);
-    silk(B,p,vec2(cx+hw*0.72,top+H*0.8), 0.3, 160., vec2(220.,240.), 1.57, IRIS*0.4,BLUE,ICE, 0.9,0.08,vec2(0.,1.));
-  }
-  col = mix(B,A,wide);
+  vec3 A = col;
+  float k = S/1000.;
+  vec2 q = p/k;
+  vec2 R = uRes/k;
+  silk(A,q,vec2(R.x*.30,R.y*.95), .25, 420., vec2(500.,900.), 5.6, vec3(.75,.8,1.), mix(BLUE,ICE,.45), PEARL, .55,.35,cool);
+  silk(A,q,vec2(R.x*.95,R.y*.55), .2, 380., vec2(700.,800.), 2.2, vec3(.8,.78,1.), mix(IRIS,vec3(.8,.78,1.),.45), PEARL, .6,.35,cool);
+  col = mix(col, A, .75+.1*uLive);
 
-  // A gentle lift near the demo while reading.
-  float dw = box(p,vec2(cx,top+H*0.5),vec2(hw,H*0.5));
-  col *= 1.+0.07*uLive*exp(-max(dw,0.)/260.);
-
-  // Keep the copy on calm ground.
-  float dc = box(p,vec2(uCopy.x*0.5,(uCopy.y+uCopy.z)*0.5),vec2(uCopy.x*0.5,(uCopy.z-uCopy.y)*0.5));
-  float calm = mix(0.08,1.,smoothstep(-10.,150.,dc));
-  float above = mix(0.1,1.,smoothstep(uCopy.z-120.,uCopy.z+60.,p.y));
-  float keep = mix(above, calm, wide);
-
-  // Long fade out below the demo.
-  float down = 1.-smoothstep(bot-mix(40.,120.,wide), min(uRes.y-8.,bot+mix(160.,300.,wide)), p.y);
-  down = mix(down, down*down, 0.6);
-  float topFade = smoothstep(0.,160.,p.y);
-  float sides = 1.-smoothstep(hw+m*0.9,hw+m*1.9,abs(p.x-cx));
-  col = mix(GROUND,col,keep*down*mix(0.2,1.,topFade)*sides*uIntro);
-  col = col/(1.+max(col-0.92,0.)*0.8);
-  col += (hash(frag)-0.5)*uGrain*smoothstep(0.,0.1,down);
+  col += (hash(frag)-0.5)*uGrain;
   gl_FragColor = vec4(col,1.);
 }
 `;
@@ -137,8 +109,8 @@ void main(){
     const a = gl.getAttribLocation(pr, 'a');
     gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     const U = {};
-    const F = ['uTime', 'uLive', 'uIntro'];
-    for (const n of ['uRes', 'uK', 'uWin', 'uCopy', 'uGrain', ...F]) U[n] = gl.getUniformLocation(pr, n);
+    const F = ['uTime', 'uLive'];
+    for (const n of ['uRes', 'uK', 'uGrain', ...F]) U[n] = gl.getUniformLocation(pr, n);
     let budget = 1100000, grain = 0.02;
     const dbg = gl.getExtension('WEBGL_debug_renderer_info');
     if (dbg && /swiftshader|llvmpipe|software/i.test(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL))) { budget = 260000; grain = 0.012; }
@@ -154,8 +126,6 @@ void main(){
       },
       draw(s) {
         for (const n of F) gl.uniform1f(U[n], s[n]);
-        gl.uniform4fv(U.uWin, s.win);
-        gl.uniform4fv(U.uCopy, s.copy);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       },
     };
