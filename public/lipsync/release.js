@@ -1,8 +1,8 @@
 // Everything the site shows about releases. This file is public.
 window.RELEASE = {
   name: 'LipSync',
-  version: '1.0.3', // Matches the release tag
-  build: '1798846334', // Matches the app's build number
+  version: '1.0.4', // Matches the release tag
+  build: '1798852974', // Matches the app's build number
 
   // Set `url` to a public download to turn the button into a direct link.
   // While it is null, the button explains that the download is coming soon.
@@ -25,6 +25,14 @@ window.RELEASE = {
 
   // Newest first. Each note is [lead, detail].
   changelog: [
+    {
+      version: '1.0.4',
+      date: '2027-01-01',
+      notes: [
+        ['Drag to allow typing.', 'Drag LipSync into System Settings to grant permission.'],
+        ['Hourly update checks.', 'LipSync checks for updates every hour and when you return to the app.'],
+      ],
+    },
     {
       version: '1.0.3',
       date: '2027-01-01',
